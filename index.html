@@ -832,6 +832,25 @@
         font: 700 15px var(--mono);
         margin-bottom: 10px;
       }
+      .quote {
+        margin: 32px 0 0;
+        padding: 4px 0 4px 20px;
+        border-left: 3px solid var(--accent);
+      }
+      .quote blockquote {
+        margin: 0;
+        font-family:
+          var(--display), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+          sans-serif;
+        font-size: 20px;
+        line-height: 1.45;
+        letter-spacing: -0.01em;
+      }
+      .quote figcaption {
+        margin-top: 8px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
       .fine {
         margin: 28px 0 0;
         font-size: 12.5px;
@@ -967,6 +986,10 @@
           <video id="vid" controls playsinline preload="none"></video>
         </section>
         <section class="cards" id="t-cards"></section>
+        <figure class="quote">
+          <blockquote id="t-quote"></blockquote>
+          <figcaption id="t-quote-by"></figcaption>
+        </figure>
         <section class="cta" id="t-cta" aria-live="polite"></section>
       </main>
       <footer>
@@ -1471,7 +1494,11 @@
               ],
               ["Start from GitHub", "The README has the details."],
             ],
-            fine: "The households, names and messages on this page and in the video are made up.",
+            quote: [
+              "\u201cIt seems useful especially from the point of view of multilingual parents.\u201d",
+              "Sari Haapakangas, translated from Finnish",
+            ],
+            fine: "The households, names and messages in the examples and the video are made up.",
             links: [
               "Source code",
               "MIT license",
@@ -1552,7 +1579,11 @@
               ],
               ["Aloita GitHubista", "README:ssä on lisätiedot."],
             ],
-            fine: "Perheet, nimet ja viestit tällä sivulla ja videolla ovat keksittyjä.",
+            quote: [
+              "\u201dSe vaikuttaa hyödylliseltä erityisesti monikielisten vanhempien näkökulmasta.\u201d",
+              "Sari Haapakangas",
+            ],
+            fine: "Esimerkkien ja videon perheet, nimet ja viestit ovat keksittyjä.",
             links: [
               "Lähdekoodi",
               "MIT-lisenssi",
@@ -1633,7 +1664,11 @@
               ],
               ["去 GitHub 看看", "README 里写得更详细。"],
             ],
-            fine: "页面和视频里的家庭、名字和消息都是虚构的。",
+            quote: [
+              "\u201c看起来很有用，尤其是从多语言家庭家长的角度来看。\u201d",
+              "Sari Haapakangas，译自芬兰语",
+            ],
+            fine: "示例和视频里的家庭、名字和消息都是虚构的。",
             links: ["源代码", "MIT 协议", "隐私", "问题与反馈"],
           },
         };
@@ -1843,6 +1878,8 @@
             "</ol>" +
             (onPhone ? '<p class="note">' + st.phone + "</p>" : "") +
             "</div>";
+          document.getElementById("t-quote").textContent = t.quote[0];
+          document.getElementById("t-quote-by").textContent = "\u2014 " + t.quote[1];
           document.getElementById("t-fine").textContent = t.fine;
           const LINKS = [
             REPO,
