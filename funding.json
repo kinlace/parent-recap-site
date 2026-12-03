@@ -1,0 +1,77 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "organisation",
+    "role": "steward",
+    "name": "VigorMinds Oy",
+    "email": "tdxiaoxi2@gmail.com",
+    "description": "VigorMinds Oy (Finnish business ID 3375193-5, https://vigorminds.com) is a small Finnish company that offers Salesforce consulting and AI services. It is the legal home for Parent Recap, which its founder Xi Xiao builds and maintains together with Zhao Hanbo, two immigrant parents with school-age kids in Finland.",
+    "webpageUrl": {
+      "url": "https://parentrecap.com"
+    }
+  },
+  "projects": [
+    {
+      "guid": "parent-recap",
+      "name": "Parent Recap",
+      "description": "Parent Recap is a free, open-source, local-first tool for parents in Finland. Every evening it reads the channels a family juggles (Wilma, eVaka, MyClub and Eepos, plus school email and class WhatsApp groups on the parent's own computer) and sends each parent one short email: what to know and what to do by when, for each child, in the parent's own language. It runs on the family's own Mac or Windows PC, keeps credentials in the operating system's keychain, and strips other people's names, phone numbers and links before anything leaves the machine. It includes open connectors for Finnish school and hobby systems that other projects can reuse.",
+      "webpageUrl": {
+        "url": "https://parentrecap.com"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/kinlace/parent-recap",
+        "wellKnown": "https://github.com/kinlace/parent-recap/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "education",
+        "parents",
+        "families",
+        "local-first",
+        "privacy",
+        "finland",
+        "multilingual",
+        "accessibility"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "description": "Bank transfer to VigorMinds Oy (Finland). Details on request."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "maintain-connectors",
+        "status": "active",
+        "name": "Maintain the connectors and the privacy filter",
+        "description": "Part-time work for one year: keep the Wilma, eVaka, MyClub and Eepos connectors working as those systems change, improve the on-device privacy filter, and support new families and languages.",
+        "amount": 25000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "bank"
+        ]
+      },
+      {
+        "guid": "new-countries",
+        "status": "active",
+        "name": "Connectors for school systems in more countries",
+        "description": "Part-time work for one year: finish the connector for SchoolSoft, the school system many families in Sweden use, extend the Social Schools connector for the Netherlands, and make sure the evening email reads well in Swedish and Dutch.",
+        "amount": 25000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "bank"
+        ]
+      }
+    ],
+    "history": []
+  }
+}
