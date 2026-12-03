@@ -1,0 +1,6 @@
+# Parent Recap welcomes search engines and AI agents.
+# A plain-text summary for agents is at https://parentrecap.com/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://parentrecap.com/sitemap.xml
