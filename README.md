@@ -2,7 +2,7 @@
 
 The homepage of [Parent Recap](https://github.com/kinlace/parent-recap) (by Kinlace): one static `index.html` and the 1-minute demo video in `media/` (English and Chinese, with their posters), no build step, no third-party requests. `walkthrough/` only redirects old links to the video.
 
-Pushing to `main` deploys it to GitHub Pages (`.github/workflows/pages.yml`). Preview locally with `python3 -m http.server` and open `http://localhost:8000/?lang=fi` (`fi`, `en` or `zh`).
+Pushing to `main` deploys it to GitHub Pages (`.github/workflows/pages.yml`). The deploy renders the page once in headless Chrome in English and serves that HTML, so AI agents and crawlers that don't run JavaScript still read the text; the script then re-renders it in the visitor's language. `robots.txt` lets every crawler in and `sitemap.xml` lists the page in each language. Preview locally with `python3 -m http.server` and open `http://localhost:8000/?lang=fi` (`fi`, `en` or `zh`).
 
 The page says what Parent Recap does in a few lines, and that the maintainers can run it for a few invited families who have no computer; the details of installing, privacy and what the AI sees belong to the [parent-recap README](https://github.com/kinlace/parent-recap#readme), which the page links to in its own language (`README.fi.md` and `README.zh-CN.md` for Finnish and Chinese). The install lines on the page are the same as the README's Install: change both together.
 
