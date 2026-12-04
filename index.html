@@ -17,6 +17,28 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232b2622'/%3E%3Cpath d='M13 17h38M19 28h26M25 39h14' fill='none' stroke='%23f4eee3' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='50' r='4.2' fill='%23efa24a'/%3E%3C/svg%3E"
     />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://parentrecap.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://parentrecap.com/" />
+    <meta property="og:title" content="Parent Recap" />
+    <meta property="og:description" content="One short email every evening about your kids' school and clubs in Finland, from Wilma, school mail, eVaka, WhatsApp parent groups, MyClub and Eepos. Free and open source." />
+    <meta property="og:image" content="https://parentrecap.com/media/poster-en.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Parent Recap",
+        "url": "https://parentrecap.com/",
+        "description": "One short email every evening about your kids' school and clubs in Finland, from Wilma, school mail, eVaka, WhatsApp parent groups, MyClub and Eepos, in Finnish, English or Chinese. Runs on the family's own Mac or Windows PC.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "macOS, Windows",
+        "inLanguage": ["fi", "en", "zh"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "license": "https://opensource.org/licenses/MIT",
+        "sameAs": ["https://github.com/kinlace/parent-recap"]
+      }
+    </script>
     <style>
       :root {
         --bg: #f4eee3;
@@ -288,11 +310,13 @@
       .mb p {
         margin: 0 0 9px;
       }
-      .mb h3 {
+      .mb .h3 {
+        font-weight: 700;
         font-size: 13.5px;
         margin: 13px 0 5px;
       }
-      .mb h4 {
+      .mb .h4 {
+        font-weight: 700;
         font-size: 12.8px;
         margin: 10px 0 4px;
       }
@@ -1320,15 +1344,15 @@
             const lines = dig.filter((d) => d.kid === kid);
             if (lines.length)
               h +=
-                "<h4>" +
+                '<div class="h4">' +
                 kid +
-                "</h4><ul>" +
+                "</div><ul>" +
                 lines.map((d) => "<li>" + d[lang] + "</li>").join("") +
                 "</ul>";
           }
           h += '<p><small class="fb">' + L.fbDigest + "</small></p>";
           if (acts.length) {
-            h += '<h3 data-a="actions">' + L.actions + "</h3><ul>";
+            h += '<div class="h3" data-a="actions">' + L.actions + "</div><ul>";
             for (const x of acts)
               h +=
                 "<li>" +
@@ -1351,9 +1375,9 @@
           }
           if (evs.length) {
             h +=
-              '<h3 data-a="events">' +
+              '<div class="h3" data-a="events">' +
               L.events +
-              "</h3>" +
+              "</div>" +
               (ics ? '<p class="hint">' + L.icsHint + "</p>" : "") +
               "<ul>";
             for (const e of evs)
