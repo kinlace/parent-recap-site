@@ -36,7 +36,16 @@
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
         "license": "https://opensource.org/licenses/MIT",
-        "sameAs": ["https://github.com/kinlace/parent-recap"]
+        "sameAs": ["https://github.com/kinlace/parent-recap"],
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://parentrecap.com/#publisher",
+          "name": "VigorMinds Oy",
+          "url": "https://parentrecap.com/about/",
+          "taxID": "3375193-5",
+          "address": { "@type": "PostalAddress", "addressLocality": "Espoo", "addressCountry": "FI" },
+          "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "url": "https://parentrecap.com/contact/" }
+        }
       }
     </script>
     <style>
@@ -1018,7 +1027,7 @@
       </main>
       <footer>
         <p class="fine" id="t-fine"></p>
-        <nav class="foot" id="t-links"></nav>
+        <nav class="foot" id="t-links"><a href="https://github.com/kinlace/parent-recap">Source code</a><a href="https://github.com/kinlace/parent-recap/blob/main/LICENSE">MIT license</a><a href="/privacy/">Privacy</a><a href="https://github.com/kinlace/parent-recap/issues">Questions and problems</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
       </footer>
     </div>
     <script>
@@ -1528,6 +1537,8 @@
               "MIT license",
               "Privacy",
               "Questions and problems",
+              "About",
+              "Contact",
             ],
           },
           fi: {
@@ -1613,6 +1624,8 @@
               "MIT-lisenssi",
               "Yksityisyys",
               "Kysymykset ja ongelmat",
+              "Tietoa meistä",
+              "Yhteystiedot",
             ],
           },
           zh: {
@@ -1693,7 +1706,7 @@
               "Sari Haapakangas，译自芬兰语",
             ],
             fine: "示例和视频里的家庭、名字和消息都是虚构的。",
-            links: ["源代码", "MIT 协议", "隐私", "问题与反馈"],
+            links: ["源代码", "MIT 协议", "隐私", "问题与反馈", "关于我们", "联系我们"],
           },
         };
         const REPO = "https://github.com/kinlace/parent-recap";
@@ -1908,8 +1921,10 @@
           const LINKS = [
             REPO,
             REPO + "/blob/main/LICENSE",
-            README[lang][0] + "#" + README[lang][2],
+            "/privacy/",
             REPO + "/issues",
+            "/about/",
+            "/contact/",
           ];
           document.getElementById("t-links").innerHTML = t.links
             .map((x, i) => '<a href="' + LINKS[i] + '">' + x + "</a>")
