@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Privacy · Parent Recap</title>
+    <meta name="description" content="What Parent Recap reads, what leaves the family's computer, what the maintainers' gateway and the hosted version keep, and for how long." />
+    <link rel="canonical" href="https://parentrecap.com/privacy/" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232b2622'/%3E%3Cpath d='M13 17h38M19 28h26M25 39h14' fill='none' stroke='%23f4eee3' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='50' r='4.2' fill='%23efa24a'/%3E%3C/svg%3E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://parentrecap.com/privacy/" />
+    <meta property="og:title" content="Privacy · Parent Recap" />
+    <meta property="og:description" content="What Parent Recap reads, what leaves the family's computer, what the maintainers' gateway and the hosted version keep, and for how long." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://parentrecap.com/#publisher",
+        "name": "VigorMinds Oy",
+        "url": "https://parentrecap.com/about/",
+        "taxID": "3375193-5",
+        "address": { "@type": "PostalAddress", "addressLocality": "Espoo", "addressCountry": "FI" },
+        "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "url": "https://parentrecap.com/contact/", "availableLanguage": ["fi", "en", "zh"] },
+        "sameAs": ["https://github.com/kinlace"]
+      }
+    </script>
+    <style>
+      :root { --bg: #f4eee3; --ink: #2b2622; --muted: #7a6e62; --line: #e4dacb; --link: #a85c10; }
+      body { margin: 0; background: var(--bg); color: var(--ink);
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      main { max-width: 38rem; margin: 0 auto;
+        padding: 8vh max(20px, env(safe-area-inset-right, 0px)) 48px max(20px, env(safe-area-inset-left, 0px)); }
+      h1 { font-size: 1.8rem; line-height: 1.25; margin: 0 0 0.4rem; text-wrap: balance; }
+      h2 { font-size: 1.15rem; margin: 2rem 0 0.4rem; }
+      .meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.5rem; }
+      a { color: var(--link); }
+      li { margin-bottom: 0.35rem; }
+      dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; }
+      dt { color: var(--muted); }
+      dd { margin: 0; }
+      nav.top { font-size: 0.95rem; margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+      footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav class="top"><a href="/">Parent Recap</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav>
+      <h1>Privacy</h1>
+      <p class="meta">Last updated: 4 December 2026 · Full technical details: <a href="https://github.com/kinlace/parent-recap/blob/main/SECURITY.md">SECURITY.md</a></p>
+      <p>This page is a plain summary. Where it and SECURITY.md differ, SECURITY.md is right, because it changes together with the code.</p>
+      <h2>In short</h2>
+      <ul>
+        <li>Parent Recap runs on your own computer. Your messages, your Briefs and your logins stay there.</li>
+        <li>Each evening the day's messages go to the AI you chose (Claude or ChatGPT, under your own account) to be summarised. A filter on your computer first replaces your children's names with Kid A, Kid B, and other people's names, phone numbers, email addresses and links with placeholders, and holds back messages that look sensitive, such as health or special support.</li>
+        <li>The finished Brief is sent to your family through our email gateway, which keeps no copy of it.</li>
+        <li>We have no analytics, no advertising and no tracking, on this website or in the program.</li>
+      </ul>
+      <h2>What stays on your computer</h2>
+      <p>Your settings, the messages each Brief was built from, every Brief, and the logs. Passwords and sign-ins are kept in your computer's keychain. Everything Parent Recap writes can be read only by your own user account.</p>
+      <h2>What goes to the AI</h2>
+      <p>The evening's messages after the filter above, your children's grade and class, and the names of the chat groups you picked. How long Anthropic or OpenAI keep this, and whether they train on it, is set by your account with them. The setup page shows where to turn training off.</p>
+      <h2>What our gateway sees and keeps</h2>
+      <p>Every household has a Gateway Key to the gateway we run on a server in Stockholm, Sweden (EU).</p>
+      <ul>
+        <li><strong>Sending the Brief.</strong> The Brief passes through the gateway with the recipients' addresses and is sent from brief@parentrecap.com. The gateway keeps nothing of it: no subject, text, attachments or addresses. You can choose to send from your own Gmail instead.</li>
+        <li><strong>Writing the Brief</strong> (invited households without a Claude or ChatGPT subscription only). The filtered messages pass through to Anthropic under our API account, whose terms don't allow training on them. The gateway keeps per call only the key, model, token count, cost, status and time, for 90 days, never the text.</li>
+        <li><strong>Run Report.</strong> After each evening run, a short report of fixed words and numbers (version, how long it took, whether each source could be read, whether the Brief was sent), never message text. Kept 30 days. You can read it on your computer and turn it off.</li>
+        <li><strong>Problem Report.</strong> Sent only when you say yes in Parent Recap Check. Kept 30 days.</li>
+      </ul>
+      <h2>The hosted version</h2>
+      <p>For invited families without a computer, Parent Recap runs on our server in Stockholm. Then we hold that household's Wilma login and its Briefs, and we process its school messages on its behalf under the GDPR. It reads Wilma, MyClub, and if asked Eepos and eVaka. It does not read WhatsApp or email. Everything is kept until the household asks to leave, and then it is deleted.</p>
+      <h2>Your rights</h2>
+      <p>You can ask what we hold about your household, and have it corrected or deleted. Uninstalling Parent Recap removes it and its keychain entries from your computer. See <a href="/contact/">Contact</a>.</p>
+      <h2>Who is responsible</h2>
+      <p>VigorMinds Oy (business ID 3375193-5), Espoo, Finland. For the hosted version and the gateway we are the processor of your household's data. For the AI you chose, your agreement with Anthropic or OpenAI applies.</p>
+      <h2>辅导锦囊 (Finland Homework Coach)</h2>
+      <p>Our homework skill for ChatGPT and Claude has its own policy: <a href="/privacy/homework-coach/">Privacy Policy · Finland Homework Coach</a>.</p>
+      <footer><span>© 2026 VigorMinds Oy · Espoo, Finland</span><a href="https://github.com/kinlace/parent-recap">Source code</a><a href="/llms.txt">llms.txt</a></footer>
+    </main>
+  </body>
+</html>

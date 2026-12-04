@@ -63,6 +63,9 @@ Parent Recap is not affiliated with or endorsed by Visma (Wilma), Eepos, myClub,
 
 - Home page with a 1-minute demo: https://parentrecap.com
 - README: https://github.com/kinlace/parent-recap#readme
-- Security and privacy: https://github.com/kinlace/parent-recap/blob/main/SECURITY.md
+- Privacy summary: https://parentrecap.com/privacy/
+- Security and privacy in full: https://github.com/kinlace/parent-recap/blob/main/SECURITY.md
+- About and publisher (VigorMinds Oy, Espoo): https://parentrecap.com/about/
+- Contact: https://parentrecap.com/contact/
 - Sources and how to set each up: https://github.com/kinlace/parent-recap/blob/main/docs/sources.md
 - Changelog: https://github.com/kinlace/parent-recap/blob/main/CHANGELOG.md
