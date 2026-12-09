@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <title>隐私说明 · 辅导锦囊 / Privacy Policy · Homework Sidekick</title>
-    <meta name="description" content="Privacy policy of 辅导锦囊 (Homework Sidekick), a skill for ChatGPT and Claude: no personal data collected, generated files deleted after 24 hours." />
+    <title>Privacy Policy · Homework Sidekick</title>
+    <meta name="description" content="Privacy policy of Homework Sidekick, a homework helper for ChatGPT and Claude: no personal data collected, generated files deleted after 24 hours." />
     <link rel="canonical" href="https://parentrecap.com/privacy/homework-coach/" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232b2622'/%3E%3Cpath d='M13 17h38M19 28h26M25 39h14' fill='none' stroke='%23f4eee3' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='50' r='4.2' fill='%23efa24a'/%3E%3C/svg%3E" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://parentrecap.com/privacy/homework-coach/" />
-    <meta property="og:title" content="隐私说明 · 辅导锦囊 / Privacy Policy · Homework Sidekick" />
-    <meta property="og:description" content="Privacy policy of 辅导锦囊 (Homework Sidekick), a skill for ChatGPT and Claude: no personal data collected, generated files deleted after 24 hours." />
+    <meta property="og:title" content="Privacy Policy · Homework Sidekick" />
+    <meta property="og:description" content="Privacy policy of Homework Sidekick, a homework helper for ChatGPT and Claude: no personal data collected, generated files deleted after 24 hours." />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -40,55 +40,23 @@
       dd { margin: 0; }
       nav.top { font-size: 0.95rem; margin-bottom: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
       footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+      .langs { display: flex; gap: 0.4rem; margin: 0 0 1.5rem; }
+      .langs button { font: inherit; font-size: 0.9rem; padding: 0.25rem 0.8rem; border-radius: 999px;
+        border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+      .langs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
     </style>
   </head>
   <body>
     <main>
-      <nav class="top"><a href="/">Parent Recap</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="https://claude.ai/artifact/1m8Adq2t7QzwyFmWL2wtMd">辅导锦囊</a></nav>
-      <h1>隐私说明 · 辅导锦囊</h1>
-      <p class="meta">辅导锦囊（Homework Sidekick）· 最后更新：2026 年 12 月 9 日 · <a href="#en">English below</a></p>
-      <h2>一句话</h2>
-      <p>辅导锦囊不收集、不分享你的任何个人信息。生成打印小卷和复习日历的 MCP 服务器只临时保存生成的文件，24 小时后自动删除。</p>
-      <h2>这是什么</h2>
-      <p>辅导锦囊是一组写给 AI 助手的说明（Agent Skill），有三种形式：一段可以复制粘贴的提示词、一个 ChatGPT 插件包、一个 Claude Skill 包。包里只有说明文字、参考资料和两个在 AI 助手自己的运行环境里执行的小脚本（生成打印小卷和日历文件）。ChatGPT 插件和 Claude 插件还会连接我们运行的辅导锦囊 MCP 服务器，用它生成打印小卷和复习日历，见下面“MCP 服务器”一节。</p>
-      <h2>我们收集什么</h2>
-      <ul>
-        <li>不收集任何个人信息。没有数据库、账号系统或后台。</li>
-        <li>除了 AI 助手发给 MCP 服务器的题目和复习卡，插件和脚本不会把任何数据发给我们或任何第三方。</li>
-        <li>除了 MCP 服务器生成的文件（24 小时后自动删除），我们不保存数据。</li>
-        <li>本网站是静态网页，没有统计、广告或追踪代码，不设置 Cookie。托管平台（GitHub Pages）可能按自己的政策记录基础访问日志。</li>
-      </ul>
-      <h2>MCP 服务器</h2>
-      <p>在手机上或没有代码运行环境时，AI 助手会用辅导锦囊 MCP 服务器生成打印小卷和复习日历。服务器有两个工具：</p>
-      <ul>
-        <li>打印小卷：只接收 AI 助手发来的练习题，包括题目、答案、易错答案和给家长的提示。</li>
-        <li>复习日历：只接收 AI 助手发来的复习卡，包括知识点、问题和要点，以及开始日期和提醒时间。</li>
-      </ul>
-      <ul>
-        <li>生成的文件用一个随机链接保存，24 小时后自动删除。</li>
-        <li>不需要登录，没有账号。</li>
-        <li>调用方的 IP 地址只用来限制同一个调用方的调用频率，不会被保存。</li>
-        <li>我们不记录发来的内容，只统计每个工具每天被调用的次数。</li>
-        <li>服务器运行在 Cloudflare 上。VigorMinds Oy 是数据控制者，Cloudflare 作为我们的数据处理者代我们处理这些数据。</li>
-        <li>AI 助手被要求不要在题目或复习卡里写孩子的名字。</li>
-      </ul>
-      <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隐私政策</a></p>
-      <h2>你发给 AI 的内容</h2>
-      <p>你上传的作业照片、Wilma 消息和输入的文字，直接发给你自己的 ChatGPT 或 Claude，由 OpenAI 或 Anthropic 按各自的隐私政策处理、保存和删除。我们看不到这些内容。对话记录、记忆、是否用于训练模型，请在 ChatGPT 或 Claude 的设置里管理。</p>
-      <p><a href="https://openai.com/policies/privacy-policy/">OpenAI 隐私政策</a> · <a href="https://www.anthropic.com/legal/privacy">Anthropic 隐私政策</a></p>
-      <h2>给家长的建议</h2>
-      <ul>
-        <li>上传前遮住或裁掉孩子的姓名、学校、班级，以及老师和同学的名字。Wilma 截图里通常有全名，请先遮住。</li>
-        <li>不需要提供孩子的姓名、生日、身份证号或住址，AI 助手也被要求不要索要这些信息。</li>
-      </ul>
-      <h2>儿童</h2>
-      <p>辅导锦囊面向家长，不面向儿童，不针对 13 岁以下的儿童。孩子在纸上做题，由家长口头辅导，不需要屏幕或账号。ChatGPT 要求用户满 13 岁（未成年需监护人同意），Claude 要求用户满 18 岁。</p>
-      <h2>发布方和联系</h2>
-      <p>VigorMinds Oy（芬兰商业编号 3375193-5，埃斯波）。辅导锦囊与 OpenAI、Anthropic、任何学校或教育部门都没有关联。联系邮箱：<a href="mailto:hello@parentrecap.com">hello@parentrecap.com</a>。这份说明有变化时，会更新本页面和上面的日期。</p>
-
-      <h1 id="en" lang="en" style="margin-top:3rem">Privacy Policy · Homework Sidekick</h1>
-      <div lang="en">
-      <p class="meta">Homework Sidekick (辅导锦囊) · Last updated: 9 December 2026</p>
+      <nav class="top"><a href="/">Parent Recap</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-set="en" aria-pressed="true">English</button>
+        <button type="button" data-set="zh" aria-pressed="false">中文</button>
+        <button type="button" data-set="fi" aria-pressed="false">Suomi</button>
+      </div>
+      <section lang="en" data-lang="en">
+      <h1>Privacy Policy · Homework Sidekick</h1>
+      <p class="meta">Last updated: 9 December 2026</p>
       <h2>In short</h2>
       <p>Homework Sidekick does not collect or share any personal data. The MCP server that makes the printable worksheet and the review calendar keeps each generated file only for a short time and deletes it automatically after 24 hours.</p>
       <h2>What it is</h2>
@@ -125,10 +93,116 @@
       </ul>
       <h2>Children</h2>
       <p>Homework Sidekick is designed for parents. It is not directed at children and does not target children under 13. Children work on paper with a parent's help and need no screen or account. ChatGPT requires users to be 13 or older (with parental consent for minors); Claude requires users to be 18 or older.</p>
+      <h2>Language</h2>
+      <p>This policy is also available in Chinese and Finnish. If the versions differ, the English version applies.</p>
       <h2>Publisher and contact</h2>
       <p>VigorMinds Oy (business ID 3375193-5), Espoo, Finland. Homework Sidekick is not affiliated with OpenAI, Anthropic, or any school or education authority. Email: <a href="mailto:hello@parentrecap.com">hello@parentrecap.com</a>. If this policy changes, this page and the date above will be updated.</p>
-      </div>
+      </section>
+      <section lang="zh-Hans" data-lang="zh" hidden>
+      <h1>隐私说明 · 辅导锦囊</h1>
+      <p class="meta">最后更新：2026 年 12 月 9 日</p>
+      <h2>一句话</h2>
+      <p>辅导锦囊不收集、不分享你的任何个人信息。生成打印小卷和复习日历的服务器只临时保存生成的文件，24 小时后自动删除。</p>
+      <h2>这是什么</h2>
+      <p>辅导锦囊是一组写给 AI 助手的说明，有三种形式：一段可以复制粘贴的提示词、一个 ChatGPT 插件、一个 Claude 插件。里面只有说明文字、参考资料和两个在 AI 助手自己的运行环境里执行的小程序（生成打印小卷和日历文件）。ChatGPT 插件和 Claude 插件还会连接我们运行的辅导锦囊服务器，用它生成打印小卷和复习日历，见下面“服务器”一节。</p>
+      <h2>我们收集什么</h2>
+      <ul>
+        <li>不收集任何个人信息。没有数据库、账号系统或后台。</li>
+        <li>除了 AI 助手发给服务器的题目和复习卡，插件和小程序不会把任何数据发给我们或任何第三方。</li>
+        <li>除了服务器生成的文件（24 小时后自动删除），我们不保存数据。</li>
+        <li>本网站是静态网页，没有统计、广告或追踪代码，不设置 Cookie。托管平台 GitHub Pages 可能按自己的政策记录基础访问日志。</li>
+      </ul>
+      <h2>服务器</h2>
+      <p>在手机上或没有代码运行环境时，AI 助手会用辅导锦囊服务器生成打印小卷和复习日历。服务器有两个工具：</p>
+      <ul>
+        <li>打印小卷：只接收 AI 助手发来的练习题，包括题目、答案、易错答案和给家长的提示。</li>
+        <li>复习日历：只接收 AI 助手发来的复习卡，包括知识点、问题和要点，以及开始日期和提醒时间。</li>
+      </ul>
+      <ul>
+        <li>生成的文件用一个随机链接保存，24 小时后自动删除。</li>
+        <li>不需要登录，没有账号。</li>
+        <li>调用方的 IP 地址只用来限制同一个调用方的调用频率，不会被保存。</li>
+        <li>我们不记录发来的内容，只统计每个工具每天被调用的次数。</li>
+        <li>服务器运行在 Cloudflare 上。VigorMinds Oy 是数据控制者，Cloudflare 作为我们的数据处理者代我们处理这些数据。</li>
+        <li>AI 助手被要求不要在题目或复习卡里写孩子的名字。</li>
+      </ul>
+      <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隐私政策</a></p>
+      <h2>你发给 AI 的内容</h2>
+      <p>你上传的作业照片、Wilma 消息和输入的文字，直接发给你自己的 ChatGPT 或 Claude，由 OpenAI 或 Anthropic 按各自的隐私政策处理、保存和删除。我们看不到这些内容。对话记录、记忆、是否用于训练模型，请在 ChatGPT 或 Claude 的设置里管理。</p>
+      <p><a href="https://openai.com/policies/privacy-policy/">OpenAI 隐私政策</a> · <a href="https://www.anthropic.com/legal/privacy">Anthropic 隐私政策</a></p>
+      <h2>给家长的建议</h2>
+      <ul>
+        <li>上传前遮住或裁掉孩子的姓名、学校、班级，以及老师和同学的名字。Wilma 截图里通常有全名，请先遮住。</li>
+        <li>不需要提供孩子的姓名、生日、身份证号或住址，AI 助手也被要求不要索要这些信息。</li>
+      </ul>
+      <h2>儿童</h2>
+      <p>辅导锦囊面向家长，不面向儿童，不针对 13 岁以下的儿童。孩子在纸上做题，由家长口头辅导，不需要屏幕或账号。ChatGPT 要求用户满 13 岁（未成年需监护人同意），Claude 要求用户满 18 岁。</p>
+      <h2>语言</h2>
+      <p>本说明另有英文版和芬兰语版，各版本不一致时以英文版为准。</p>
+      <h2>发布方和联系</h2>
+      <p>VigorMinds Oy（芬兰商业编号 3375193-5，埃斯波）。辅导锦囊与 OpenAI、Anthropic、任何学校或教育部门都没有关联。联系邮箱：<a href="mailto:hello@parentrecap.com">hello@parentrecap.com</a>。这份说明有变化时，会更新本页面和上面的日期。</p>
+      </section>
+      <section lang="fi" data-lang="fi" hidden>
+      <h1>Tietosuojaseloste · Homework Sidekick</h1>
+      <p class="meta">Päivitetty viimeksi 9.12.2026</p>
+      <h2>Lyhyesti</h2>
+      <p>Homework Sidekick ei kerää eikä jaa henkilötietojasi. MCP-palvelin, joka tekee tulostettavat harjoitustehtävät ja kertauskalenterin, säilyttää jokaisen tiedoston vain hetken ja poistaa sen automaattisesti 24 tunnin kuluttua.</p>
+      <h2>Mikä se on</h2>
+      <p>Homework Sidekick on joukko ohjeita tekoälyavustajille. Se on saatavilla kopioitavana kehotteena, ChatGPT-lisäosana ja Claude-lisäosana. Ne sisältävät vain ohjetekstiä, taustamateriaalia ja kaksi pientä ohjelmaa, jotka ajetaan tekoälyavustajan omassa ympäristössä (tulostettavan harjoitustehtävän ja kalenteritiedoston tekemiseen). ChatGPT- ja Claude-lisäosat käyttävät lisäksi ylläpitämäämme Homework Sidekick -MCP-palvelinta harjoitustehtävien ja kertauskalenterin tekemiseen. Katso kohta ”MCP-palvelin”.</p>
+      <h2>Mitä keräämme</h2>
+      <ul>
+        <li>Emme kerää henkilötietoja. Meillä ei ole tietokantaa, käyttäjätilejä eikä taustajärjestelmää.</li>
+        <li>Tekoälyavustajan MCP-palvelimelle lähettämiä tehtäviä ja kertauskortteja lukuun ottamatta lisäosa ja sen ohjelmat eivät lähetä tietoja meille eivätkä kolmansille osapuolille.</li>
+        <li>MCP-palvelimen tekemiä tiedostoja lukuun ottamatta, jotka poistetaan automaattisesti 24 tunnin kuluttua, emme säilytä tietoja.</li>
+        <li>Tämä verkkosivusto on staattinen. Siinä ei ole analytiikkaa, mainontaa eikä seurantakoodia, eikä se aseta evästeitä. Palveluntarjoaja GitHub Pages voi tallentaa perustason käyttölokeja omien käytäntöjensä mukaisesti.</li>
+      </ul>
+      <h2>MCP-palvelin</h2>
+      <p>Puhelimessa tai kun koodiympäristöä ei ole, tekoälyavustaja tekee harjoitustehtävät ja kertauskalenterin Homework Sidekick -MCP-palvelimella. Palvelimella on kaksi työkalua:</p>
+      <ul>
+        <li>Harjoitustehtävät: vastaanottaa vain tekoälyavustajan lähettämät harjoitustehtävät vastauksineen, tyypillisine virhevastauksineen ja vanhemmille tarkoitettuine vihjeineen.</li>
+        <li>Kertauskalenteri: vastaanottaa vain tekoälyavustajan lähettämät kertauskortit (aihe, kysymys ja ydinasia) sekä aloituspäivän ja muistutuksen kellonajan.</li>
+      </ul>
+      <ul>
+        <li>Tehty tiedosto tallennetaan satunnaisen linkin taakse ja poistetaan automaattisesti 24 tunnin kuluttua.</li>
+        <li>Ei kirjautumista eikä käyttäjätilejä.</li>
+        <li>Kutsujan IP-osoitetta käytetään vain saman kutsujan kutsumäärän rajoittamiseen. Sitä ei tallenneta.</li>
+        <li>Emme tallenna lähetettyä sisältöä. Laskemme vain kunkin työkalun kutsujen määrän päivässä.</li>
+        <li>Palvelin toimii Cloudflaren alustalla. VigorMinds Oy on rekisterinpitäjä, ja Cloudflare käsittelee näitä tietoja puolestamme henkilötietojen käsittelijänä.</li>
+        <li>Tekoälyavustajaa on ohjeistettu olemaan kirjoittamatta lapsen nimeä tehtäviin tai kertauskortteihin.</li>
+      </ul>
+      <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflaren tietosuojakäytäntö</a></p>
+      <h2>Tekoälylle lähettämäsi sisältö</h2>
+      <p>Lataamasi läksykuvat, Wilma-viestit ja kirjoittamasi teksti menevät suoraan omalle ChatGPT- tai Claude-tilillesi, ja OpenAI tai Anthropic käsittelee, säilyttää ja poistaa ne omien tietosuojakäytäntöjensä mukaisesti. Emme näe tätä sisältöä. Keskusteluhistoriaa, muistia ja mallin koulutusta koskevia asetuksia hallitaan ChatGPT:n tai Clauden asetuksissa.</p>
+      <p><a href="https://openai.com/policies/privacy-policy/">OpenAI:n tietosuojakäytäntö</a> · <a href="https://www.anthropic.com/legal/privacy">Anthropicin tietosuojakäytäntö</a></p>
+      <h2>Vinkkejä vanhemmille</h2>
+      <ul>
+        <li>Peitä tai rajaa ennen lataamista pois lapsesi nimi, koulu ja luokka sekä opettajien ja luokkatovereiden nimet. Wilma-kuvakaappauksissa näkyy yleensä koko nimi.</li>
+        <li>Lapsen nimeä, syntymäaikaa, henkilötunnusta tai osoitetta ei tarvita koskaan, ja avustajaa on ohjeistettu olemaan kysymättä niitä.</li>
+      </ul>
+      <h2>Lapset</h2>
+      <p>Homework Sidekick on tarkoitettu vanhemmille. Sitä ei ole suunnattu lapsille eikä alle 13-vuotiaille. Lapsi tekee tehtävät paperilla vanhemman avulla, eikä tarvitse näyttöä tai käyttäjätiliä. ChatGPT edellyttää, että käyttäjä on vähintään 13-vuotias (alaikäiseltä huoltajan suostumus), ja Claude, että käyttäjä on vähintään 18-vuotias.</p>
+      <h2>Kieli</h2>
+      <p>Tämä seloste on saatavilla myös englanniksi ja kiinaksi. Jos kieliversiot poikkeavat toisistaan, sovelletaan englanninkielistä versiota.</p>
+      <h2>Julkaisija ja yhteystiedot</h2>
+      <p>VigorMinds Oy (Y-tunnus 3375193-5), Espoo. Homework Sidekick ei ole OpenAI:n, Anthropicin eikä minkään koulun tai opetusviranomaisen palvelu. Sähköposti: <a href="mailto:hello@parentrecap.com">hello@parentrecap.com</a>. Jos tämä seloste muuttuu, päivitämme tämän sivun ja yllä olevan päivämäärän.</p>
+      </section>
       <footer><span>© 2026 VigorMinds Oy · Espoo, Finland</span><a href="/terms/homework-coach/">Terms</a><a href="https://github.com/kinlace/parent-recap">Source code</a><a href="/llms.txt">llms.txt</a></footer>
     </main>
+    <script>
+      (function () {
+        var langs = ["en", "zh", "fi"];
+        function show(l) {
+          document.querySelectorAll("section[data-lang]").forEach(function (s) { s.hidden = s.dataset.lang !== l; });
+          document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === l)); });
+          document.documentElement.lang = l === "zh" ? "zh-Hans" : l;
+        }
+        document.querySelectorAll(".langs button").forEach(function (b) {
+          b.addEventListener("click", function () { show(b.dataset.set); history.replaceState(null, "", "#" + b.dataset.set); });
+        });
+        var h = location.hash.slice(1);
+        var nav = (navigator.language || "").toLowerCase();
+        show(langs.indexOf(h) >= 0 ? h : nav.indexOf("zh") === 0 ? "zh" : nav.indexOf("fi") === 0 ? "fi" : "en");
+      })();
+    </script>
   </body>
 </html>
