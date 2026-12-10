@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # Only the page goes out, not the workflow or README
-      - run: mkdir _site && cp -R index.html 404.html apple-touch-icon.png llms.txt funding.json robots.txt sitemap.xml media walkthrough about contact privacy terms homework-sidekick _site/
+      - run: mkdir _site && cp -R index.html 404.html apple-touch-icon.png llms.txt funding.json robots.txt sitemap.xml media walkthrough about contact privacy terms homework-sidekick .well-known _site/
       # Agents and crawlers that don't run JavaScript would see an empty page:
       # serve the English page as rendered once, and the script re-renders it
       # in the visitor's language as before (kinlace/parent-recap#1099)
