@@ -46,7 +46,7 @@
     <main>
       <nav class="top"><a href="/">Parent Recap</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a></nav>
       <h1>Privacy</h1>
-      <p class="meta">Last updated: 5 December 2026 · Full technical details: <a href="https://github.com/kinlace/parent-recap/blob/main/SECURITY.md">SECURITY.md</a></p>
+      <p class="meta">Last updated: 10 December 2026 · Full technical details: <a href="https://github.com/kinlace/parent-recap/blob/main/SECURITY.md">SECURITY.md</a></p>
       <p>This page is a plain summary. Where it and SECURITY.md differ, SECURITY.md is right, because it changes together with the code.</p>
       <h2>In short</h2>
       <ul>
@@ -68,7 +68,17 @@
         <li><strong>Problem Report.</strong> Sent only when you say yes in Parent Recap Check. Kept 30 days.</li>
       </ul>
       <h2>The hosted version</h2>
-      <p>For invited families without a computer, Parent Recap runs on our server in Stockholm. Then we hold that household's Wilma login and its Briefs, and we process its school messages on its behalf under the GDPR. It reads Wilma, MyClub, and if asked Eepos and eVaka. It does not read WhatsApp or email. Everything is kept until the household asks to leave, and then it is deleted.</p>
+      <p>For invited families without a computer, Parent Recap runs on our server in Stockholm. Then we hold that household's Wilma login and its Briefs, and we process its school messages on its behalf under the GDPR. It reads Wilma, MyClub, and if asked Eepos and eVaka. It does not read WhatsApp or email. Briefs, the messages they were built from and the logs are kept 30 days, then deleted after the evening run; of a message held back from the AI we keep only what the Brief lists about it, never its text. The Wilma login and the settings are kept until the household asks to leave, and then everything is deleted.</p>
+      <h2>If you connect an AI agent</h2>
+      <p>You can let your own AI agent, such as Claude, Codex or ChatGPT, ask Parent Recap things like "what does each kid need tomorrow?". Nothing goes to an AI company this way unless you connect an agent yourself.</p>
+      <ul>
+        <li><strong>What the agent gets.</strong> The messages and Briefs it asks about, through the same filter as the evening run, with one difference: your children appear by their names. Other children, parents and teachers appear as "classmate A" or "teacher C", phone numbers, email addresses and links stay placeholders, and sensitive messages stay out: the agent only learns how many there are and where to read them. It never gets your passwords or sign-ins. It can only read: it can't send, reply or change anything.</li>
+        <li><strong>What its company does with it.</strong> What your agent reads goes to its AI company, such as Anthropic or OpenAI, under the terms of the account your agent signs in with. That company decides how long it keeps it and whether it trains on it. In ChatGPT's Free, Go, Plus and Pro plans, it may be used for training while "Improve the model for everyone" is on (Settings &gt; Data controls), and ChatGPT's memory may keep what it learned. The filter reduces what that company gets and guarantees nothing.</li>
+        <li><strong>On your own computer</strong> (Claude Code, Claude Desktop or Codex). Installing Parent Recap adds it to them. Nothing passes through our servers. Parent Recap only counts how often each tool was used each day, which <code>parent-recap doctor</code> shows you. There you can also let your agent see other people's names.</li>
+        <li><strong>On the hosted version</strong> (an agent such as ChatGPT, for invited households). You connect by typing an address that gets your household's Brief and the 6-digit code we email to it, and the agent can read the last 30 days. About each connection we keep the address that confirmed it, the agent's name, when it was made, when it was last used and when it ends (30 days after it was made), plus how many times each tool was used each day. We never keep a question or an answer. A connection is deleted when you disconnect it or your household leaves, and an ended one at the next sign-in. Our server backups keep it for as long as they are kept.</li>
+        <li><strong>How to disconnect.</strong> Remove Parent Recap in your agent's settings, use the link in the email we send whenever an agent is connected, or write to <a href="mailto:hello@parentrecap.com">hello@parentrecap.com</a>.</li>
+      </ul>
+      <p>The agent's company is not our processor: you choose to send your household's information to it, and it handles that as its own controller, under your agreement with it.</p>
       <h2>Your rights</h2>
       <p>You can ask what we hold about your household, and have it corrected or deleted: email <a href="mailto:hello@parentrecap.com">hello@parentrecap.com</a>. Uninstalling Parent Recap removes it and its keychain entries from your computer.</p>
       <h2>Who is responsible</h2>
