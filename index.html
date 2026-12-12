@@ -792,6 +792,11 @@
         outline: 2px solid var(--accent);
         outline-offset: 2px;
       }
+      .cta .note {
+        margin: 12px 0 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
       .hero-go {
         display: flex;
         flex-wrap: wrap;
@@ -1019,6 +1024,7 @@
           <video id="vid" controls playsinline preload="none"></video>
         </section>
         <section class="cards" id="t-cards"></section>
+        <section class="cta" id="t-agent"></section>
         <figure class="quote">
           <blockquote id="t-quote"></blockquote>
           <figcaption id="t-quote-by"></figcaption>
@@ -1516,6 +1522,19 @@
                 ],
               ],
             ],
+            agent: {
+              k: "ChatGPT",
+              h: "Ask ChatGPT about your kids’ school",
+              p: "Add Parent Recap to ChatGPT and ask in your own words: what exams are coming up, what the evening Brief said, or what to prepare before Friday.",
+              items: [
+                "It only reads. It never sends messages or replies to teachers.",
+                "Other people’s names become placeholders such as “teacher A”, and sensitive messages stay out. This reduces what ChatGPT sees.",
+                "It answers from the last 30 days, as of the last evening run.",
+              ],
+              invited: "For now, connecting is for families invited to the hosted version.",
+              local: "On your own computer, the install adds the same read-only connection to Claude Code, Claude Desktop and Codex.",
+              btn: ["Add to ChatGPT", "Opens Parent Recap on chatgpt.com"],
+            },
             more: "More languages to come",
             cta: [
               "Get started",
@@ -1603,6 +1622,19 @@
                 ],
               ],
             ],
+            agent: {
+              k: "ChatGPT",
+              h: "Kysy ChatGPT:ltä lastesi koulusta",
+              p: "Lisää Parent Recap ChatGPT:hen ja kysy omin sanoin: mitä kokeita on tulossa, mitä illan kooste kertoi tai mitä pitää valmistella ennen perjantaita.",
+              items: [
+                "Se vain lukee. Se ei lähetä viestejä eikä vastaa opettajille.",
+                "Muiden ihmisten nimet korvataan merkinnöillä kuten ”opettaja A”, ja arkaluonteiset viestit jätetään pois. Näin ChatGPT näkee vähemmän.",
+                "Se vastaa viimeisten 30 päivän viesteistä sellaisina kuin ne olivat edellisenä iltana.",
+              ],
+              invited: "Yhdistäminen on toistaiseksi kutsutuille perheille, jotka käyttävät Parent Recapin ylläpidettyä versiota.",
+              local: "Omalla tietokoneella asennus lisää saman, vain lukevan yhteyden Claude Codeen, Claude Desktopiin ja Codexiin.",
+              btn: ["Lisää ChatGPT:hen", "Avaa Parent Recapin chatgpt.comissa"],
+            },
             more: "Lisää kieliä tulossa",
             cta: [
               "Aloita",
@@ -1690,6 +1722,19 @@
                 ],
               ],
             ],
+            agent: {
+              k: "ChatGPT",
+              h: "在 ChatGPT 里问孩子学校的事",
+              p: "把 Parent Recap 加到 ChatGPT，直接用中文问：最近有什么考试、昨晚的日报说了什么、周五前要准备什么。",
+              items: [
+                "它只读，不发消息，也不回老师。",
+                "其他人的名字会换成“老师 A”这样的代称，敏感的消息不会给 ChatGPT。这能减少 ChatGPT 看到的内容。",
+                "能问最近 30 天的内容，以前一晚读到的为准。",
+              ],
+              invited: "目前只对受邀使用托管版的家庭开放。",
+              local: "装在自己电脑上的话，安装时会把同样只读的连接加到 Claude Code、Claude Desktop 和 Codex。",
+              btn: ["添加到 ChatGPT", "在 chatgpt.com 打开 Parent Recap"],
+            },
             more: "更多语言会陆续加上",
             cta: [
               "开始使用",
@@ -1710,6 +1755,9 @@
           },
         };
         const REPO = "https://github.com/kinlace/parent-recap";
+        // Parent Recap's listing in ChatGPT's directory (the hosted Agent Connector)
+        const CHATGPT =
+          "https://chatgpt.com/plugins/plugin_asdk_app_6b1abf3137f081919faf4357406b2eec";
         // Each language's README, with its Install and Privacy headings' anchors.
         const README = {
           en: [REPO, "install", "privacy"],
@@ -1862,6 +1910,32 @@
             )
             .join("");
           document.getElementById("t-more").textContent = t.more;
+          const ag = t.agent;
+          document.getElementById("t-agent").innerHTML =
+            '<div><div class="mono">' +
+            ag.k +
+            "</div><h2>" +
+            ag.h +
+            '</h2><p class="lede">' +
+            ag.p +
+            '</p><ul class="steps">' +
+            ag.items.map((x) => "<li>" + x + "</li>").join("") +
+            "</ul></div>" +
+            '<div class="links"><a class="cta-btn primary" href="' +
+            CHATGPT +
+            '"><b>' +
+            ag.btn[0] +
+            " →</b><span>" +
+            ag.btn[1] +
+            "</span></a>" +
+            // Only invited hosted families can connect for now. Drop this
+            // line when the hosted version opens sign-up (kinlace/parent-recap#1176).
+            '<p class="note">' +
+            ag.invited +
+            "</p>" +
+            '<p class="note">' +
+            ag.local +
+            "</p></div>";
           const [ck, ch, steps, gh] = t.cta;
           const st = START[lang];
           document.getElementById("t-cta").innerHTML =
