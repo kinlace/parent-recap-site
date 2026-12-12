@@ -593,6 +593,9 @@
         box-shadow: var(--shadow);
         padding: 16px 18px;
       }
+      .card .cta-btn {
+        margin-top: 14px;
+      }
       .card:last-child:nth-child(odd) {
         grid-column: 1 / -1;
       }
@@ -1513,13 +1516,14 @@
                 "No computer?",
                 "We can run it for you",
                 [
-                  "We run Parent Recap for a few invited families. Nothing to install.",
+                  "We run Parent Recap for you. Nothing to install.",
                   "Sign up with one form on your phone, in about 5 minutes.",
                   "Reads Wilma, MyClub and Eepos (music and art schools). Not WhatsApp, and not Gmail for now.",
                   "You don’t need ChatGPT or Claude of your own.",
                   "Your Wilma password is kept on our server, only to read Wilma.",
-                  "Free for now. To get an invite link, ask the person who sent you this page.",
+                  "Free for now, while there are places.",
                 ],
+                ["Sign up", "One form on your phone"],
               ],
             ],
             agent: {
@@ -1531,7 +1535,7 @@
                 "Other people’s names become placeholders such as “teacher A”, and sensitive messages stay out. This reduces what ChatGPT sees.",
                 "It answers from the last 30 days, as of the last evening run.",
               ],
-              invited: "For now, connecting is for families invited to the hosted version.",
+              invited: "For now, connecting is for families on the hosted version.",
               local: "On your own computer, the install adds the same read-only connection to Claude Code, Claude Desktop and Codex.",
               btn: ["Add to ChatGPT", "Opens Parent Recap on chatgpt.com"],
             },
@@ -1613,13 +1617,14 @@
                 "Ei tietokonetta?",
                 "Voimme hoitaa sen puolestasi",
                 [
-                  "Ylläpidämme Parent Recapia muutamalle kutsutulle perheelle. Mitään ei tarvitse asentaa.",
+                  "Ylläpidämme Parent Recapia puolestasi. Mitään ei tarvitse asentaa.",
                   "Rekisteröidy yhdellä lomakkeella puhelimella, noin 5 minuutissa.",
                   "Lukee Wilmaa, MyClubia ja Eeposta (musiikki- ja taidekoulut). Ei WhatsAppia eikä toistaiseksi Gmailia.",
                   "Et tarvitse omaa ChatGPT:tä tai Claudea.",
                   "Wilma-salasanasi säilytetään palvelimellamme vain Wilman lukemista varten.",
-                  "Toistaiseksi maksuton. Pyydä kutsulinkkiä siltä, joka lähetti sinulle tämän sivun.",
+                  "Toistaiseksi maksuton, niin kauan kuin paikkoja riittää.",
                 ],
+                ["Rekisteröidy", "Yksi lomake puhelimella"],
               ],
             ],
             agent: {
@@ -1631,7 +1636,7 @@
                 "Muiden ihmisten nimet korvataan merkinnöillä kuten ”opettaja A”, ja arkaluonteiset viestit jätetään pois. Näin ChatGPT näkee vähemmän.",
                 "Se vastaa viimeisten 30 päivän viesteistä sellaisina kuin ne olivat edellisenä iltana.",
               ],
-              invited: "Yhdistäminen on toistaiseksi kutsutuille perheille, jotka käyttävät Parent Recapin ylläpidettyä versiota.",
+              invited: "Yhdistäminen on toistaiseksi perheille, jotka käyttävät Parent Recapin ylläpidettyä versiota.",
               local: "Omalla tietokoneella asennus lisää saman, vain lukevan yhteyden Claude Codeen, Claude Desktopiin ja Codexiin.",
               btn: ["Lisää ChatGPT:hen", "Avaa Parent Recapin chatgpt.comissa"],
             },
@@ -1713,13 +1718,14 @@
                 "没有电脑？",
                 "我们可以替你运行",
                 [
-                  "我们替少数受邀的家庭运行 Parent Recap，你什么都不用装。",
+                  "我们替你运行 Parent Recap，你什么都不用装。",
                   "用手机填一张表就开通了，大约 5 分钟。",
                   "能读 Wilma、MyClub 和 Eepos（音乐和艺术学校）；读不了 WhatsApp，Gmail 暂时也不行。",
                   "不用自己准备 ChatGPT 或 Claude。",
                   "你的 Wilma 密码会存在我们的服务器上，只用来读 Wilma。",
-                  "现在免费。想要邀请链接，找把这个页面发给你的人就行。",
+                  "现在免费，名额有限。",
                 ],
+                ["注册", "用手机填一张表"],
               ],
             ],
             agent: {
@@ -1731,7 +1737,7 @@
                 "其他人的名字会换成“老师 A”这样的代称，敏感的消息不会给 ChatGPT。这能减少 ChatGPT 看到的内容。",
                 "能问最近 30 天的内容，以前一晚读到的为准。",
               ],
-              invited: "目前只对受邀使用托管版的家庭开放。",
+              invited: "目前只对使用托管版的家庭开放。",
               local: "装在自己电脑上的话，安装时会把同样只读的连接加到 Claude Code、Claude Desktop 和 Codex。",
               btn: ["添加到 ChatGPT", "在 chatgpt.com 打开 Parent Recap"],
             },
@@ -1758,6 +1764,9 @@
         // Parent Recap's listing in ChatGPT's directory (the hosted Agent Connector)
         const CHATGPT =
           "https://chatgpt.com/plugins/plugin_asdk_app_6b1abf3137f081919faf4357406b2eec";
+        // Public sign-up link for the hosted version (ADR 0059 in kinlace/parent-recap)
+        const JOIN =
+          "https://gateway.parentrecap.com/join/gFa0CrfRbooRKsC22KS8Llo84-qPM0zv";
         // Each language's README, with its Install and Privacy headings' anchors.
         const README = {
           en: [REPO, "install", "privacy"],
@@ -1895,7 +1904,7 @@
           document.getElementById("t-cap").textContent = t.cap;
           document.getElementById("t-cards").innerHTML = t.cards
             .map(
-              ([k, h, body]) =>
+              ([k, h, body, join]) =>
                 '<div class="card"><div class="mono">' +
                 k +
                 "</div><h2>" +
@@ -1906,6 +1915,15 @@
                     body.map((x) => "<li>" + x + "</li>").join("") +
                     "</ul>"
                   : "<p>" + body + "</p>") +
+                (join
+                  ? '<a class="cta-btn primary" href="' +
+                    JOIN +
+                    '"><b>' +
+                    join[0] +
+                    " →</b><span>" +
+                    join[1] +
+                    "</span></a>"
+                  : "") +
                 "</div>",
             )
             .join("");
@@ -1928,8 +1946,8 @@
             " →</b><span>" +
             ag.btn[1] +
             "</span></a>" +
-            // Only invited hosted families can connect for now. Drop this
-            // line when the hosted version opens sign-up (kinlace/parent-recap#1176).
+            // Connecting is for families on the hosted version, who sign up
+            // through JOIN (kinlace/parent-recap#1176).
             '<p class="note">' +
             ag.invited +
             "</p>" +
