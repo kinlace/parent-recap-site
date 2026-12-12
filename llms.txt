@@ -35,7 +35,7 @@ On Windows 11, paste into PowerShell:
 
 A setup page opens in the browser and walks through the rest. Other ways to install (Claude Code plugin, Codex skills, release zip): https://github.com/kinlace/parent-recap/blob/main/docs/install.md
 
-For families with no computer that stays on, the maintainers host Parent Recap for a few invited families. Hosted, it reads Wilma, MyClub, Eepos and eVaka only, and the maintainers keep the family's Wilma login on their server in Stockholm (EU). Details: https://github.com/kinlace/parent-recap/blob/main/SECURITY.md#the-hosted-version
+For families with no computer that stays on, the maintainers host Parent Recap, and families in Finland can sign up through one form on their phone while there are places (sign-up link: https://gateway.parentrecap.com/join/gFa0CrfRbooRKsC22KS8Llo84-qPM0zv). Hosted, it reads Wilma, MyClub, Eepos and eVaka only, and the maintainers keep the family's Wilma login on their server in Stockholm (EU). Details: https://github.com/kinlace/parent-recap/blob/main/SECURITY.md#the-hosted-version
 
 ## Passwords and privacy
 
@@ -77,7 +77,7 @@ To add it:
 
 The connection lasts 30 days, then the parent types a new code. To disconnect, use the link in the email Parent Recap sent when it was connected, or write to hello@parentrecap.com.
 
-For now, connecting is for families invited to Parent Recap's hosted version.
+For now, connecting is for families on Parent Recap's hosted version (sign up: https://gateway.parentrecap.com/join/gFa0CrfRbooRKsC22KS8Llo84-qPM0zv).
 
 On the family's own computer, the install adds the same read-only connector to Claude Code, Claude Desktop and Codex. Nothing passes through Parent Recap's servers that way.
 
@@ -91,7 +91,7 @@ Each page is in English, with Finnish (`fi/`) and Chinese (`zh/`) versions at th
 - A summary of a child's class WhatsApp group: how the WhatsApp link works, what goes into the Brief, the optional few-line summary of a group's other talk, and limits (own computer only): https://parentrecap.com/answers/whatsapp-group-summary/
 - Wilma and other school messages in English or another language: one Brief per parent in their own language, which languages are reviewed and which are best effort: https://parentrecap.com/answers/school-messages-in-your-language/
 - eVaka daycare messages, closed days and reservation deadlines: what Parent Recap reads in eVaka, which cities, and how to sign in without Suomi.fi: https://parentrecap.com/answers/evaka-daycare/
-- Can ChatGPT or Meta Muse read Wilma? Their own cloud browser compared with connecting Parent Recap's read-only Agent Connector (in ChatGPT's plugin directory, for invited hosted families for now, Muse in review), what each sends to the AI company, and how to connect: https://parentrecap.com/answers/wilma-chatgpt-muse/
+- Can ChatGPT or Meta Muse read Wilma? Their own cloud browser compared with connecting Parent Recap's read-only Agent Connector (in ChatGPT's plugin directory, for hosted families for now, Muse in review), what each sends to the AI company, and how to connect: https://parentrecap.com/answers/wilma-chatgpt-muse/
 - Keeping up with Wilma, eVaka, Eepos, MyClub, school email and class WhatsApp groups: what Parent Recap reads and what the evening Brief looks like: https://parentrecap.com/answers/school-messages/
 - Is it safe? What stays on the family's computer and what the hosted version keeps, what the AI sees, held-back sensitive messages and the 30-day hosted archive: https://parentrecap.com/answers/is-it-safe/
 - Which systems are supported, on the local and the hosted version: https://parentrecap.com/answers/supported-systems/
