@@ -57,11 +57,36 @@ Once it's installed:
 - In Codex, `$parent-recap-manage` and `$parent-recap-setup`
 - `~/ParentRecap/app/.venv/bin/parent-recap doctor` shows what works and what to fix, without printing any message text
 
+A family on the hosted version that uses ChatGPT can also connect Parent Recap to ChatGPT, as the next section says.
+
+## Parent Recap in ChatGPT
+
+Parent Recap is listed in ChatGPT: https://chatgpt.com/plugins/plugin_asdk_app_6b1abf3137f081919faf4357406b2eec
+
+Once it's connected, a parent asks ChatGPT in their own words, for example "What exams do my kids have in the next two weeks?", "What did yesterday's Parent Recap Brief say?" or "What do I need to prepare or reply to before Friday?". ChatGPT answers from the family's Parent Recap archive: the evening Briefs and the messages of the last 30 days, as of the last evening run. It can't read a source again from ChatGPT.
+
+- It only reads. It never sends messages or replies to teachers.
+- The family's own children appear by name. Other people become placeholders such as "teacher A" or "classmate B", phone numbers, email addresses and links stay placeholders, and messages that look sensitive (health, special support, bullying, child welfare) are left out and only counted, with where to read them. This reduces what ChatGPT sees and guarantees nothing.
+- Its tools are list_sources, recent_messages, brief and upcoming: https://github.com/kinlace/parent-recap/blob/main/docs/agent-connector-tools.md
+
+To add it:
+
+1. Open the listing above in ChatGPT and connect Parent Recap.
+2. On Parent Recap's sign-in page, type an email address the family's evening Brief goes to.
+3. Type the 6-digit code Parent Recap emails to that address, and approve.
+
+The connection lasts 30 days, then the parent types a new code. To disconnect, use the link in the email Parent Recap sent when it was connected, or write to hello@parentrecap.com.
+
+For now, connecting is for families invited to Parent Recap's hosted version.
+
+On the family's own computer, the install adds the same read-only connector to Claude Code, Claude Desktop and Codex. Nothing passes through Parent Recap's servers that way.
+
 Parent Recap is not affiliated with or endorsed by Visma (Wilma), Eepos, myClub, Meta (WhatsApp) or Google.
 
 ## Links
 
 - Home page with a 1-minute demo: https://parentrecap.com
+- Parent Recap in ChatGPT: https://chatgpt.com/plugins/plugin_asdk_app_6b1abf3137f081919faf4357406b2eec
 - README: https://github.com/kinlace/parent-recap#readme
 - Privacy summary: https://parentrecap.com/privacy/
 - Security and privacy in full: https://github.com/kinlace/parent-recap/blob/main/SECURITY.md
