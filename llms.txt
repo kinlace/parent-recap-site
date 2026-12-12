@@ -83,6 +83,15 @@ On the family's own computer, the install adds the same read-only connector to C
 
 Parent Recap is not affiliated with or endorsed by Visma (Wilma), Eepos, myClub, Meta (WhatsApp) or Google.
 
+## Answers to common questions
+
+Each page is in English, with Finnish (`fi/`) and Chinese (`zh/`) versions at the same path.
+
+- Wilma sends too many messages: a daily summary of Wilma, what the evening email looks like, how to start, and limits (Wilma shows messages Parent Recap reads as read): https://parentrecap.com/answers/wilma-summary/
+- A summary of a child's class WhatsApp group: how the WhatsApp link works, what goes into the Brief, the optional few-line summary of a group's other talk, and limits (own computer only): https://parentrecap.com/answers/whatsapp-group-summary/
+- Wilma and other school messages in English or another language: one Brief per parent in their own language, which languages are reviewed and which are best effort: https://parentrecap.com/answers/school-messages-in-your-language/
+- eVaka daycare messages, closed days and reservation deadlines: what Parent Recap reads in eVaka, which cities, and how to sign in without Suomi.fi: https://parentrecap.com/answers/evaka-daycare/
+
 ## Links
 
 - Home page with a 1-minute demo: https://parentrecap.com
