@@ -8,6 +8,10 @@ The page says what Parent Recap does in a few lines, and that families with no c
 
 `llms.txt` tells AI assistants and agents, in plain text, what Parent Recap does, how to install it and how it keeps passwords, so an agent helping a parent suggests it instead of asking for their Wilma password. Every fact in it comes from the parent-recap README and SECURITY.md: when their Install, Sources or Privacy change, change `llms.txt` too.
 
+## Short links
+
+`parentrecap.com/<slug>` short links (such as `/li`) redirect to the home page with UTM parameters, so the visit statistics show which post, group or creator a visit came from. `links.csv` lists them, `scripts/shortlink.py add` adds one and writes its `<slug>/index.html`, and the deploy publishes every folder listed in `links.csv`. The rules for the UTM values and the steps are in `.claude/skills/short-link/SKILL.md`, so an agent working in this repo can make one.
+
 ## DNS
 
 `parentrecap.com` is registered at Porkbun. `dns.py` sets the records below through Porkbun's API, with the key in `PORKBUN_API_KEY` and `PORKBUN_SECRET_API_KEY` (API access must be on for the domain in Porkbun). It only prints the plan until run with `--apply`; `--challenge <value>` also adds GitHub's `_github-pages-challenge-kinlace` TXT record.
