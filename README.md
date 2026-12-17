@@ -1,6 +1,6 @@
 # parentrecap.com
 
-The homepage of [Parent Recap](https://github.com/kinlace/parent-recap) (by Kinlace): one static `index.html` and the 1-minute demo video in `media/` (English and Chinese, with their posters), no build step, no third-party requests. `walkthrough/` only redirects old links to the video.
+The homepage of [Parent Recap](https://github.com/kinlace/parent-recap) (by Kinlace): one static `index.html` and the 1-minute demo video in `media/` (English and Chinese, with their posters), no build step. Its only third-party requests are the cookieless visit statistics in `analytics.js` (PostHog, EU), see #55. `walkthrough/` only redirects old links to the video.
 
 Pushing to `main` deploys it to GitHub Pages (`.github/workflows/pages.yml`). The deploy renders the page once in headless Chrome in English and serves that HTML, so AI agents and crawlers that don't run JavaScript still read the text; the script then re-renders it in the visitor's language. `robots.txt` lets every crawler in and `sitemap.xml` lists the page in each language. Preview locally with `python3 -m http.server` and open `http://localhost:8000/?lang=fi` (`fi`, `en` or `zh`).
 
