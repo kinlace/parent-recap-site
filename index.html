@@ -536,6 +536,23 @@
         outline: 2px solid var(--accent);
         outline-offset: 2px;
       }
+      .nopc {
+        display: inline-block;
+        margin: 0 0 18px;
+        color: var(--ink-2);
+        font-size: 15px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--line);
+      }
+      .nopc:hover {
+        color: var(--ink);
+        text-decoration-color: var(--ink-2);
+      }
+      .nopc:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
       .badges {
         display: flex;
         flex-wrap: wrap;
@@ -1013,6 +1030,7 @@
               <a class="go" id="t-go" href="#t-cta"></a>
               <a class="watch" id="t-video" href="#demo"></a>
             </div>
+            <a class="nopc" id="t-nopc" href=""></a>
             <div class="badges" id="t-badges"></div>
           </div>
           <div class="phone-wrap">
@@ -1492,6 +1510,7 @@
             ],
             cap: "What lands in your inbox. Scroll it.",
             video: "Watch the 1-minute video",
+            nopc: "No computer? Sign up on your phone in about 5 minutes",
             demo: "Parent Recap in one minute",
             cards: [
               [
@@ -1593,6 +1612,7 @@
             ],
             cap: "Näin se saapuu sähköpostiisi. Voit vierittää.",
             video: "Katso minuutin video (englanniksi)",
+            nopc: "Ei tietokonetta? Rekisteröidy puhelimella noin 5 minuutissa",
             demo: "Parent Recap minuutissa (englanniksi)",
             cards: [
               [
@@ -1694,6 +1714,7 @@
             ],
             cap: "收到的日报长这样，可以上下滑动看看。",
             video: "看 1 分钟视频",
+            nopc: "没有电脑？用手机注册托管版，大约 5 分钟",
             demo: "一分钟看懂 Parent Recap",
             cards: [
               [
@@ -1871,6 +1892,10 @@
           document.getElementById("t-video").innerHTML =
             '<i aria-hidden="true">▶</i>' + t.video;
           document.getElementById("t-go").textContent = t.go;
+          // Families with no computer go straight to the hosted sign-up.
+          const nopc = document.getElementById("t-nopc");
+          nopc.textContent = t.nopc + " →";
+          nopc.href = JOIN + "?lang=" + lang;
           document.getElementById("t-srcs").innerHTML =
             "<h2>" +
             t.srcsH +
