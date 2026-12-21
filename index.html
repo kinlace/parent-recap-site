@@ -49,1740 +49,316 @@
       }
     </script>
     <style>
-      :root {
-        --bg: #f4eee3;
-        --panel: #ffffff;
-        --panel-2: #faf6ef;
-        --ink: #2b2622;
-        --ink-2: #4a423a;
-        --muted: #7a6e62;
-        --line: #e4dacb;
-        --accent: #c8731a;
-        --accent-soft: #fbead5;
-        --bad: #b8392b;
-        --bad-soft: #f8e1dd;
-        --good: #2c7a57;
-        --chip: #eadfcc;
-        --chip-on: #2b2622;
-        --chip-on-ink: #ffffff;
-        --bezel: #0d0f12;
-        --shadow:
-          0 1px 0 rgba(18, 22, 27, 0.04),
-          0 12px 32px -18px rgba(18, 22, 27, 0.35);
-        --display:
-          ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-          sans-serif;
-        --body:
-          ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-          sans-serif;
-        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        --sys:
-          -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
-          Helvetica, Arial, sans-serif;
-        --pw: clamp(250px, 23vw, 300px);
-        color-scheme: light;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg: #0d1014;
-          --panel: #161a20;
-          --panel-2: #1c2128;
-          --ink: #e8ebef;
-          --ink-2: #c3c9d1;
-          --muted: #8b94a0;
-          --line: #2a3139;
-          --accent: #efa24a;
-          --accent-soft: #3a2913;
-          --bad: #e2705f;
-          --bad-soft: #3a1e1a;
-          --good: #5dbb8e;
-          --chip: #232930;
-          --chip-on: #e8ebef;
-          --chip-on-ink: #0d1014;
-          --bezel: #000000;
-          --shadow:
-            0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 36px -20px rgba(0, 0, 0, 0.8);
-          color-scheme: dark;
-        }
-      }
-      :root[data-theme="dark"] {
-        --bg: #0d1014;
-        --panel: #161a20;
-        --panel-2: #1c2128;
-        --ink: #e8ebef;
-        --ink-2: #c3c9d1;
-        --muted: #8b94a0;
-        --line: #2a3139;
-        --accent: #efa24a;
-        --accent-soft: #3a2913;
-        --bad: #e2705f;
-        --bad-soft: #3a1e1a;
-        --good: #5dbb8e;
-        --chip: #232930;
-        --chip-on: #e8ebef;
-        --chip-on-ink: #0d1014;
-        --bezel: #000000;
-        --shadow:
-          0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 36px -20px rgba(0, 0, 0, 0.8);
-        color-scheme: dark;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      [hidden] {
-        display: none !important;
-      }
-      html,
-      body {
-        margin: 0;
-      }
-      body {
-        background: var(--bg);
-        color: var(--ink);
-        font-family: var(--body);
-        font-size: 15px;
-        line-height: 1.5;
-        -webkit-font-smoothing: antialiased;
-      }
-      button,
-      select,
-      input {
-        font: inherit;
-        color: inherit;
-      }
-      /* phone */
-      .phone {
-        width: var(--pw);
-        aspect-ratio: 300/620;
-        background: var(--bezel);
-        border-radius: 46px;
-        padding: 11px;
-        box-shadow:
-          0 30px 60px -30px rgba(10, 14, 20, 0.55),
-          inset 0 0 0 2px #2a2e34;
-      }
-      .screen {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        border-radius: 36px;
-        overflow: hidden;
-        background: #fff;
-        font-family: var(--sys);
-        color: #111;
-        container-type: inline-size;
-      }
-      .island {
-        position: absolute;
-        top: 9px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 30%;
-        height: 22px;
-        background: #000;
-        border-radius: 14px;
-        z-index: 9;
-      }
-      .view {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-      }
-      .view.enter {
-        animation: enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-      }
-      .sb {
-        height: 40px;
-        flex: none;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0 22px 0 26px;
-        font-size: 12px;
-        font-weight: 600;
-      }
-      .sb .ic2 {
-        display: flex;
-        gap: 4px;
-        align-items: center;
-      }
-      .bars {
-        display: flex;
-        gap: 1.5px;
-        align-items: flex-end;
-        height: 9px;
-      }
-      .bars i {
-        width: 2.5px;
-        background: currentColor;
-        border-radius: 1px;
-      }
-      .batt {
-        width: 19px;
-        height: 9px;
-        border: 1.3px solid currentColor;
-        border-radius: 3px;
-        position: relative;
-        opacity: 0.9;
-      }
-      .batt::after {
-        content: "";
-        position: absolute;
-        inset: 1.2px;
-        right: 5px;
-        background: currentColor;
-        border-radius: 1px;
-      }
-
-      /* mail */
-      .mail {
-        background: #fff;
-      }
-      .mail .sb {
-        color: #111;
-      }
-      .mnav {
-        flex: none;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 2px 14px 6px;
-        color: #2f7bf0;
-        font-size: 14px;
-      }
-      .mscroll {
-        position: absolute;
-        top: 66px;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        overflow-y: auto;
-        scrollbar-width: none;
-        padding: 0 14px 24px;
-      }
-      .mscroll::-webkit-scrollbar {
-        display: none;
-      }
-      .mhead {
-        display: grid;
-        grid-template-columns: 30px 1fr auto;
-        gap: 8px;
-        align-items: center;
-        padding: 6px 0 8px;
-        border-bottom: 1px solid #eceef1;
-      }
-      .av {
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        background: #c8cdd4;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 700;
-        font-size: 13px;
-      }
-      .mfrom {
-        font-size: 12.5px;
-        font-weight: 600;
-        line-height: 1.2;
-        word-break: break-all;
-      }
-      .mto {
-        font-size: 11px;
-        color: #77808b;
-      }
-      .mtime {
-        font-size: 11px;
-        color: #77808b;
-      }
-      .msubj {
-        font-size: 15px;
-        font-weight: 700;
-        margin: 9px 0 2px;
-        line-height: 1.25;
-      }
-      .mb {
-        font-family: -apple-system, Helvetica, Arial, sans-serif;
-        font-size: 12.3px;
-        line-height: 1.42;
-        color: #111;
-      }
-      .mb .h2 {
-        font-size: 15.5px;
-        font-weight: 700;
-        margin: 10px 0 8px;
-        line-height: 1.25;
-      }
-      .mb p {
-        margin: 0 0 9px;
-      }
-      .mb .h3 {
-        font-weight: 700;
-        font-size: 13.5px;
-        margin: 13px 0 5px;
-      }
-      .mb .h4 {
-        font-weight: 700;
-        font-size: 12.8px;
-        margin: 10px 0 4px;
-      }
-      .mb ul {
-        margin: 0 0 8px;
-        padding-left: 17px;
-      }
-      .mb li {
-        margin-bottom: 5px;
-      }
-      .mb small {
-        font-size: 11px;
-        color: #666;
-      }
-      .mb .fb {
-        color: #888;
-        font-size: 10.5px;
-        white-space: nowrap;
-      }
-      .mb .warn {
-        color: #a33;
-      }
-      .mb .hint {
-        color: #666;
-      }
-      .mb .cov,
-      .mb .ftr {
-        color: #888;
-        font-size: 10.5px;
-        margin-bottom: 5px;
-      }
-      .mb a {
-        color: #1a5fd0;
-      }
-      .mb .hl {
-        background: #fdebd2;
-        border-radius: 4px;
-        box-shadow: 0 0 0 3px #fdebd2;
-      }
-      .att {
-        display: grid;
-        grid-template-columns: 34px 1fr;
-        gap: 9px;
-        align-items: center;
-        border: 1px solid #e3e6ea;
-        border-radius: 12px;
-        padding: 8px 10px;
-        margin: 12px 0 6px;
-        background: #f8f9fb;
-      }
-      .att.hl {
-        animation: ring 1.2s ease-in-out infinite;
-      }
-      .att .cal {
-        width: 34px;
-        height: 38px;
-        border-radius: 7px;
-        background: #fff;
-        border: 1px solid #e0e3e8;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        font-size: 8px;
-        color: #e5483b;
-        font-weight: 700;
-        line-height: 1;
-      }
-      .att .cal b {
-        font-size: 16px;
-        color: #111;
-        margin-top: 2px;
-      }
-      .att .fn {
-        font-size: 11.5px;
-        font-weight: 600;
-        word-break: break-all;
-        line-height: 1.25;
-      }
-      .att .fs {
-        font-size: 10.5px;
-        color: #77808b;
-      }
-
-      :root {
-        --pw: min(300px, 78vw);
-      }
-      body {
-        font-family:
-          var(--body), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-          sans-serif;
-      }
-      .mono {
-        font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .page {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 20px 20px 44px;
-      }
-      .top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px 20px;
-        flex-wrap: wrap;
-        margin-bottom: 34px;
-      }
-      .brand {
-        font-family: var(--display);
-        font-weight: 700;
-        font-size: 20px;
-        letter-spacing: -0.01em;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .brand svg {
-        width: 26px;
-        height: 26px;
-        flex: none;
-      }
-      .segs {
-        display: inline-flex;
-        background: var(--chip);
-        border-radius: 999px;
-        padding: 3px;
-      }
-      .seg {
-        border: 0;
-        background: none;
-        border-radius: 999px;
-        padding: 6px 16px;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-        color: var(--ink-2);
-        min-height: 36px;
-      }
-      .seg[aria-pressed="true"] {
-        background: var(--chip-on);
-        color: var(--chip-on-ink);
-      }
-      .seg:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 44px;
-        align-items: center;
-      }
-      .hero h1 {
-        font-family:
-          var(--display), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-          sans-serif;
-        font-weight: 700;
-        font-size: clamp(32px, 5vw, 56px);
-        line-height: 1.08;
-        letter-spacing: -0.02em;
-        margin: 8px 0 14px;
-        text-wrap: balance;
-      }
-      .lede {
-        font-size: 17px;
-        color: var(--ink-2);
-        max-width: 56ch;
-        margin: 0 0 18px;
-      }
-      .watch {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin: 0;
-        padding: 9px 16px 9px 10px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--panel);
-        color: var(--ink);
-        text-decoration: none;
-        font-size: 15px;
-        font-weight: 600;
-        min-height: 44px;
-        box-sizing: border-box;
-      }
-      .watch i {
-        display: grid;
-        place-items: center;
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        background: var(--accent);
-        color: #fff;
-        font-style: normal;
-        font-size: 11px;
-        padding-left: 2px;
-        box-sizing: border-box;
-      }
-      .watch:hover {
-        border-color: var(--ink-2);
-      }
-      .watch:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      .nopc {
-        display: inline-block;
-        margin: 0 0 18px;
-        color: var(--ink-2);
-        font-size: 15px;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        text-decoration-color: var(--line);
-      }
-      .nopc:hover {
-        color: var(--ink);
-        text-decoration-color: var(--ink-2);
-      }
-      .nopc:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      .badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 0 0 24px;
-      }
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        border: 1px solid var(--line);
-        background: var(--panel);
-        border-radius: 999px;
-        padding: 5px 13px;
-        font-size: 13.5px;
-        font-weight: 600;
-        color: var(--ink);
-        text-decoration: none;
-      }
-      .badge::before {
-        content: "✓";
-        color: var(--good);
-        font-weight: 700;
-      }
-      a.badge:hover {
-        border-color: var(--ink-2);
-      }
-      a.badge:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      .phone-wrap {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-        min-width: 0;
-      }
-      .cap {
-        font-size: 13px;
-        color: var(--muted);
-        text-align: center;
-        max-width: 300px;
-      }
-      .cards {
-        margin-top: 48px;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-      }
-      .card {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        box-shadow: var(--shadow);
-        padding: 16px 18px;
-      }
-      .card .cta-btn {
-        margin-top: 14px;
-      }
-      .card:last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-      }
-      .card h2 {
-        font-family:
-          var(--display), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-          sans-serif;
-        font-size: 18px;
-        margin: 6px 0 8px;
-        letter-spacing: -0.01em;
-      }
-      .card ul {
-        margin: 0;
-        padding-left: 18px;
-        color: var(--ink-2);
-        font-size: 14.5px;
-      }
-      .card li {
-        margin-bottom: 6px;
-      }
-      .card p {
-        margin: 0;
-        color: var(--ink-2);
-        font-size: 14.5px;
-      }
-      .lang {
-        display: flex;
-        align-items: center;
-        gap: 10px 14px;
-        flex-wrap: wrap;
-      }
-      .more {
-        font-size: 13px;
-        color: var(--muted);
-      }
-      .cta {
-        margin-top: 16px;
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-        gap: 22px 36px;
-        align-items: center;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        box-shadow: var(--shadow);
-        padding: 22px 24px;
-      }
-      .cta h2 {
-        font-family:
-          var(--display), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-          sans-serif;
-        font-size: 24px;
-        margin: 6px 0 12px;
-        letter-spacing: -0.015em;
-      }
-      .steps {
-        margin: 0;
-        padding-left: 22px;
-        color: var(--ink-2);
-        font-size: 15px;
-        display: grid;
-        gap: 8px;
-      }
-      .steps li::marker {
-        font-family: var(--mono);
-        color: var(--accent);
-        font-weight: 500;
-      }
-      .links {
-        display: grid;
-        gap: 12px;
-      }
-      button.cta-btn {
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
-        width: 100%;
-      }
-      .start {
-        grid-column: 1/-1;
-        border-top: 1px solid var(--line);
-        padding-top: 18px;
-        display: grid;
-        gap: 14px;
-        min-width: 0;
-      }
-      .os {
-        display: inline-flex;
-        justify-self: start;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 3px;
-        gap: 2px;
-      }
-      .os button {
-        border: 0;
-        background: none;
-        padding: 5px 14px;
-        border-radius: 999px;
-        cursor: pointer;
-        color: var(--ink-2);
-        font-size: 14px;
-      }
-      .os button[aria-pressed="true"] {
-        background: var(--chip-on);
-        color: var(--chip-on-ink);
-      }
-      .start ol {
-        margin: 0;
-        padding-left: 22px;
-        display: grid;
-        gap: 10px;
-        color: var(--ink-2);
-        font-size: 15px;
-        min-width: 0;
-      }
-      .start ol li {
-        min-width: 0;
-      }
-      .start ol li::marker {
-        font-family: var(--mono);
-        color: var(--accent);
-        font-weight: 500;
-      }
-      .cmd {
-        display: flex;
-        gap: 8px;
-        margin-top: 8px;
-        min-width: 0;
-      }
-      .cmd code {
-        flex: 1;
-        min-width: 0;
-        white-space: pre-wrap;
-        word-break: break-all;
-        font-family: var(--mono);
-        font-size: 13.5px;
-        line-height: 1.5;
-        background: var(--panel-2);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 10px 12px;
-        color: var(--ink);
-      }
-      .cmd button {
-        flex: none;
-        border: 1px solid var(--chip-on);
-        background: var(--chip-on);
-        color: var(--chip-on-ink);
-        border-radius: 10px;
-        padding: 0 16px;
-        cursor: pointer;
-        font-size: 14px;
-        min-height: 44px;
-      }
-      .cmd button:focus-visible,
-      .os button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      .start .note {
-        margin: 0;
-        font-size: 13.5px;
-        color: var(--muted);
-      }
-      .cta-btn {
-        display: grid;
-        gap: 3px;
-        text-decoration: none;
-        color: var(--ink);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 13px 16px;
-        background: var(--panel-2);
-        min-height: 44px;
-      }
-      .cta-btn b {
-        font-size: 16px;
-      }
-      .cta-btn span {
-        font-size: 13.5px;
-        color: var(--ink-2);
-      }
-      .cta-btn.primary {
-        background: var(--chip-on);
-        border-color: var(--chip-on);
-        color: var(--chip-on-ink);
-      }
-      .cta-btn.primary span {
-        color: var(--chip-on-ink);
-        opacity: 0.82;
-      }
-      .cta-btn:hover {
-        border-color: var(--ink-2);
-      }
-      .cta-btn:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-      }
-      .cta .note {
-        margin: 12px 0 0;
-        font-size: 13.5px;
-        color: var(--muted);
-      }
-      .hero-go {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px 12px;
-        align-items: center;
-        margin-bottom: 16px;
-      }
-      .go {
-        display: inline-flex;
-        align-items: center;
-        min-height: 46px;
-        box-sizing: border-box;
-        padding: 0 22px;
-        border-radius: 999px;
-        background: var(--accent);
-        color: #fff;
-        font-weight: 700;
-        font-size: 16px;
-        text-decoration: none;
-      }
-      .go:hover {
-        filter: brightness(1.06);
-      }
-      .go:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: 2px;
-      }
-      .sect {
-        margin-top: 56px;
-      }
-      .sect > h2 {
-        font-family:
-          var(--display), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-          sans-serif;
-        font-size: 22px;
-        margin: 0 0 14px;
-        letter-spacing: -0.015em;
-      }
-      .grid3 {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .src,
-      .stepc {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 14px 16px;
-        box-shadow: var(--shadow);
-      }
-      .src b,
-      .stepc b {
-        display: block;
-        font-size: 16px;
-      }
-      .src span,
-      .stepc span {
-        display: block;
-        color: var(--ink-2);
-        font-size: 14px;
-        margin-top: 2px;
-      }
-      .stepc i {
-        display: grid;
-        place-items: center;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        background: var(--accent-soft);
-        color: var(--accent);
-        font: 700 15px var(--mono);
-        margin-bottom: 10px;
-      }
-      .quote {
-        margin: 32px 0 0;
-        padding: 4px 0 4px 20px;
-        border-left: 3px solid var(--accent);
-      }
-      .quote blockquote {
-        margin: 0;
-        font-family:
-          var(--display), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-          sans-serif;
-        font-size: 20px;
-        line-height: 1.45;
-        letter-spacing: -0.01em;
-      }
-      .quote figcaption {
-        margin-top: 8px;
-        font-size: 13.5px;
-        color: var(--muted);
-      }
-      .fine {
-        margin: 28px 0 0;
-        font-size: 12.5px;
-        color: var(--muted);
-      }
-      .demo {
-        margin-top: 48px;
-      }
-      .demo h2 {
-        font-family:
-          var(--display), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-          sans-serif;
-        font-size: 22px;
-        margin: 0 0 14px;
-        letter-spacing: -0.015em;
-      }
-      .demo video {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        border-radius: 16px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow);
-      }
-      .foot {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 18px;
-        margin-top: 10px;
-        font-size: 13px;
-      }
-      .foot a {
-        color: var(--ink-2);
-      }
-      @media (max-width: 860px) {
-        .hero {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 30px;
-        }
-        .cards,
-        .cta {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        .grid3 {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-      @media (max-width: 520px) {
-        .page {
-          padding: 16px 16px 36px;
-        }
-        .grid3 {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        #t-srcs .grid3 {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation: none !important;
-          transition: none !important;
-        }
-      }
-
-      @keyframes ring {
-        0%,
-        100% {
-          box-shadow:
-            0 0 0 0 rgba(239, 162, 74, 0),
-            0 0 0 2px #efa24a;
-        }
-        50% {
-          box-shadow:
-            0 0 0 6px rgba(239, 162, 74, 0.25),
-            0 0 0 2px #efa24a;
-        }
-      }
+      :root{
+        --paper:#f4eee3;--paper-2:#ebe3d3;--sheet:#fffdf8;--ink:#2b2622;--ink-2:#4a423a;--muted:#665b50;
+        --line:#ddd2c0;--line-strong:#8f8371;--lamp:#efa24a;--accent:#96500c;--on-accent:#fffdf8;
+        --dusk:#22384f;--on-dusk:#f4eee3;--bezel:#2b2622;--good:#256b4a;--focus:#22384f;--chip:#ebe3d3;
+        --lift-1:0 1px 2px rgba(43,38,34,.08);--lift-2:0 1px 2px rgba(43,38,34,.08),0 18px 40px -20px rgba(43,38,34,.35);
+        --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;
+        --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+        --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+        color-scheme:light;
+      }
+      @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+        --paper:#12161c;--paper-2:#0c0f14;--sheet:#1b212a;--ink:#ece6da;--ink-2:#c9c2b6;--muted:#a09a8f;
+        --line:#2c343f;--line-strong:#6f7a88;--accent:#efa24a;--on-accent:#1c140a;--dusk:#0c0f14;--on-dusk:#ece6da;--bezel:#3a4350;
+        --good:#6cc59a;--focus:#efa24a;--chip:#232a34;--lift-1:none;--lift-2:none;color-scheme:dark}}
+      :root[data-theme="dark"]{
+        --paper:#12161c;--paper-2:#0c0f14;--sheet:#1b212a;--ink:#ece6da;--ink-2:#c9c2b6;--muted:#a09a8f;
+        --line:#2c343f;--line-strong:#6f7a88;--accent:#efa24a;--on-accent:#1c140a;--dusk:#0c0f14;--on-dusk:#ece6da;--bezel:#3a4350;
+        --good:#6cc59a;--focus:#efa24a;--chip:#232a34;--lift-1:none;--lift-2:none;color-scheme:dark}
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--paper);color:var(--ink);font:17px/26px var(--sans);-webkit-font-smoothing:antialiased}
+      :lang(zh) body{line-height:1.75}
+      a{color:var(--accent);text-underline-offset:3px}
+      a:hover{text-decoration-thickness:2px}
+      :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+      .wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+      h1,h2{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+      :lang(zh) h1,:lang(zh) h2,:lang(zh) h3{font-family:var(--sans);font-weight:600}
+      h1{font-size:32px;line-height:38px}
+      :lang(zh) h1{font-size:30px;line-height:40px}
+      h2{font-size:25px;line-height:31px}
+      h3{font:650 19px/26px var(--sans);margin:0}
+      p{margin:0}
+      .lede{font-size:18px;line-height:28px;color:var(--ink-2);max-width:34em}
+      .small{font-size:14px;line-height:21px}
+      .muted{color:var(--muted)}
+      .eyebrow{font:600 14px/21px var(--sans);color:var(--muted)}
+      section{padding-block:72px}
+      [id]{scroll-margin-top:16px}
+      .stack{display:flex;flex-direction:column;gap:16px}
+      /* header */
+      header{border-bottom:1px solid var(--line)}
+      header .wrap{display:flex;align-items:center;gap:16px;min-height:56px}
+      .brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink);text-decoration:none;margin-right:auto;min-height:44px}
+      .brand svg{width:28px;height:28px}
+      .nav{display:none;gap:24px}
+      .nav a{color:var(--ink-2);text-decoration:none;font-size:15px}
+      .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden}
+      .seg button{white-space:nowrap;font:inherit;font-size:14px;background:none;border:0;color:var(--ink);min-height:44px;padding:0 10px;cursor:pointer}
+      .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+      .seg button:focus-visible{outline-offset:-3px}
+      /* buttons */
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:10px;font:600 17px/24px var(--sans);text-decoration:none;text-align:center;cursor:pointer;transition:background .15s ease-out,border-color .15s ease-out;border:1.5px solid transparent}
+      .btn:active{transform:translateY(1px)}
+      .btn.fill{background:var(--accent);color:var(--on-accent)}
+      .btn.fill:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}
+      .btn.line{border-color:var(--line-strong);color:var(--ink);background:transparent}
+      .btn.line:hover{border-color:var(--ink)}
+      .btn svg{width:20px;height:20px;flex:none}
+      .textlink{display:inline-flex;align-items:center;min-height:44px}
+      /* hero */
+      .hero h1{white-space:pre-line}
+      .hero{padding-block:40px 56px}
+      .hero-grid{display:grid;gap:40px}
+      .ctas{display:flex;flex-direction:column;gap:12px}
+      .press{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ink-2);text-decoration:none;font-size:14px;line-height:21px;min-height:44px}
+      .press .yle{font:800 15px/1 var(--sans);letter-spacing:-.02em;background:var(--ink);color:var(--paper);padding:5px 7px;border-radius:4px}
+      .press .u{text-decoration:underline;text-underline-offset:3px}
+      .trust{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0;margin:0;font-size:14px;color:var(--ink-2)}
+      .trust li{display:flex;align-items:center;gap:6px}
+      .trust svg{width:18px;height:18px;color:var(--good)}
+      /* example Brief in a phone */
+      .note{background:var(--sheet);border-radius:44px;box-shadow:var(--lift-2);max-width:360px;width:100%;margin-inline:auto;position:relative;border:11px solid var(--bezel);overflow:hidden}
+      .sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 20px 6px;font:600 14px var(--sans)}
+      .sb .island{width:92px;height:26px;border-radius:13px;background:var(--bezel)}
+      .sb .ic{justify-self:end;display:flex;gap:5px;align-items:center}
+      .sb .bat{width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;padding:1.5px;opacity:.85}
+      .sb .bat i{display:block;height:100%;width:70%;background:currentColor;border-radius:1.5px}
+      .mbar{padding:4px 18px 8px;color:var(--accent);font-size:16px}
+      .mhead{padding:0 18px 12px;border-bottom:1px solid var(--line)}
+      .mhead .t{font-weight:700;font-size:19px;line-height:25px;margin:0 0 12px}
+      .from{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;font-size:14px;line-height:19px}
+      .av{width:36px;height:36px;border-radius:50%;background:var(--lamp);color:#2b2622;display:grid;place-items:center;font:700 13px var(--sans)}
+      .note-in{max-height:560px;overflow:hidden;font-size:15px;line-height:23px}
+      .mbody{padding:14px 18px 20px}
+      .note.open .note-in{max-height:none}
+      .dot{width:8px;height:8px;border-radius:50%;background:var(--lamp);display:inline-block;flex:none}
+      .note .kid{font-weight:700;margin-top:14px}
+      .mbody>.kid:first-child{margin-top:0}
+      .note ul{margin:4px 0 0;padding-left:18px}
+      .note li{margin:3px 0}
+      .todo{list-style:none;padding:0!important}
+      .todo li{display:flex;gap:10px;align-items:baseline}
+      .todo .dot{transform:translateY(-1px)}
+      .due{font-size:13px;background:var(--chip);border-radius:6px;padding:1px 7px;white-space:nowrap}
+      .ics{margin-top:14px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink-2)}
+      .fade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--sheet) 55%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;border-radius:0 0 33px 33px}
+      .note.open .fade{position:static;height:auto;background:none;padding:0 0 16px}
+      .fade button{font:600 15px var(--sans);min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--sheet);color:var(--ink);cursor:pointer}
+      .cap{text-align:center;margin-top:12px}
+      /* sources */
+      .alt{background:var(--paper-2)}
+      .country{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--ink-2)}
+      .selwrap{position:relative;display:inline-flex;align-items:center}
+      .country select{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--sheet);color:var(--ink);padding:0 44px 0 14px;-webkit-appearance:none;appearance:none;cursor:pointer}
+      #cty-chev{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;pointer-events:none;color:var(--ink-2)}
+      #cty-chev svg{width:18px;height:18px;display:block}
+      .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
+      .chips li{background:var(--sheet);border-radius:10px;padding:10px 14px;border:1px solid var(--line);min-width:0}
+      .chips b{display:block;font-size:17px}
+      .chips span{font-size:14px;line-height:20px;color:var(--muted)}
+      .soon{background:var(--sheet);border:1px dashed var(--line-strong);border-radius:14px;padding:20px}
+      /* why */
+      .why{display:grid;gap:32px}
+      blockquote{margin:0;font-family:var(--serif);font-size:22px;line-height:31px;border-left:3px solid var(--lamp);padding-left:18px}
+      :lang(zh) blockquote{font-family:var(--sans)}
+      /* steps + video */
+      .steps{list-style:none;padding:0;margin:0;display:grid;gap:0}
+      .steps li{padding:20px 0;border-top:1px solid var(--line)}
+      .steps .n{font:600 34px/1 var(--serif);color:var(--accent);display:inline-block;border-bottom:3px solid var(--lamp);padding-bottom:4px;margin-bottom:12px}
+      .video{margin:24px 0 0}
+      .video video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px}
+      .video figcaption{margin-top:10px}
+      /* chooser */
+      .paths{display:grid;gap:16px}
+      .card{background:var(--sheet);border-radius:14px;box-shadow:var(--lift-1);padding:24px;border:2px solid var(--line);display:flex;flex-direction:column;gap:16px;min-width:0}
+      .card.rec{border-color:var(--accent)}
+      .tag{align-self:flex-start;font:600 14px/21px var(--sans);background:var(--chip);border-radius:6px;padding:2px 8px}
+      .card dl{margin:0;display:grid;gap:12px}
+      .card dt{font-size:14px;color:var(--muted)}
+      .card dd{margin:0}
+      .card .btn{margin-top:auto}
+      /* install line */
+      .inst{max-width:760px}
+      .inst .card{gap:18px}
+      .inst ol{margin:0;padding-left:24px;display:grid;gap:14px;color:var(--ink-2);min-width:0}
+      .inst ol li{min-width:0}
+      .inst ol li::marker{font-family:var(--serif);font-weight:600;color:var(--accent)}
+      .os{align-self:flex-start}
+      .os button{padding:0 18px}
+      .cmd{display:flex;gap:8px;margin-top:10px;min-width:0}
+      .cmd code{flex:1;min-width:0;white-space:pre-wrap;word-break:break-all;font:14px/1.5 var(--mono);background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink)}
+      .cmd button{flex:none;font:600 15px var(--sans);border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer}
+      /* privacy */
+      .dusk{background:var(--dusk);color:var(--on-dusk)}
+      .dusk a{color:var(--lamp)}
+      .dusk .muted{color:color-mix(in srgb,var(--on-dusk) 75%,transparent)}
+      .dusk :focus-visible{outline-color:var(--lamp)}
+      .facts{list-style:none;padding:0;margin:0;display:grid;gap:20px}
+      .facts li{display:grid;grid-template-columns:24px 1fr;gap:12px}
+      .facts svg{width:22px;height:22px;color:var(--lamp);margin-top:2px}
+      .mask{display:grid;gap:12px}
+      .slip{background:var(--sheet);color:var(--ink);border-radius:4px;padding:14px 16px;font:14px/22px var(--mono)}
+      :lang(zh) .slip{font-family:var(--sans)}
+      .slip small{display:block;font:600 13px var(--sans);color:var(--muted);margin-bottom:6px}
+      .ph{text-decoration:underline;text-decoration-color:var(--lamp);text-decoration-thickness:3px;text-underline-offset:3px}
+      /* faq */
+      details{border-top:1px solid var(--line)}
+      details:last-child{border-bottom:1px solid var(--line)}
+      summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:650 18px/26px var(--sans);padding-block:12px}
+      summary::-webkit-details-marker{display:none}
+      summary svg{width:20px;height:20px;flex:none;transition:transform .15s}
+      details[open] summary svg{transform:rotate(180deg)}
+      details p{padding-bottom:16px;color:var(--ink-2);max-width:62ch}
+      /* final + footer */
+      .final{text-align:center}
+      .final .ctas{align-items:stretch;max-width:420px;margin:24px auto 0}
+      footer{background:var(--paper-2);padding-block:40px;font-size:14px;color:var(--muted)}
+      footer .cols{display:grid;gap:16px}
+      footer a{color:var(--ink-2);display:inline-flex;min-height:44px;align-items:center;margin-right:16px}
+      .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:none;z-index:5}
+      .sticky .btn{width:100%}
+      html.phone .sticky.show{display:block}
+      html.phone footer{padding-bottom:112px}
+      @media (max-width:479px){.brand span{display:none}.cmd{flex-direction:column}.cmd button{align-self:flex-start}}
+      @media (min-width:640px){
+        .ctas{flex-direction:row;flex-wrap:wrap}
+        .chips{grid-template-columns:repeat(3,1fr)}
+      }
+      @media (min-width:960px){
+        header .wrap{min-height:64px}
+        .nav{display:flex}
+        h1{font-size:52px;line-height:58px}
+        :lang(zh) h1{font-size:46px;line-height:58px}
+        h2{font-size:34px;line-height:42px}
+        .lede{font-size:20px;line-height:31px}
+        section{padding-block:104px}
+        .hero{padding-block:72px}
+        .wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+        .hero-grid{grid-template-columns:7fr 5fr;align-items:start}
+        .note-in{max-height:640px}
+        .chips{grid-template-columns:repeat(6,1fr)}
+        .why{grid-template-columns:1fr 1fr;align-items:center}
+        .steps{grid-template-columns:repeat(3,1fr);gap:32px}
+        .steps li{border-top:0}
+        .paths{grid-template-columns:1fr 1fr}
+        .priv{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+        footer .cols{grid-template-columns:2fr 1fr 1fr}
+      }
+      @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
     </style>
     <script src="/analytics.js" defer></script>
   </head>
   <body>
-    <div class="page">
-      <header class="top">
-        <div class="brand">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="15" fill="#2b2622" />
-            <path
-              d="M13 17h38M19 28h26M25 39h14"
-              fill="none"
-              stroke="#f4eee3"
-              stroke-width="5"
-              stroke-linecap="round"
-            />
-            <circle cx="32" cy="50" r="4.2" fill="#efa24a" />
-          </svg>
-          Parent Recap
+    <header><div class="wrap">
+      <a class="brand" href="#top" aria-label="Parent Recap">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2b2622"/><path d="M13 17h38M19 28h26M25 39h14" fill="none" stroke="#f4eee3" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="50" r="4.2" fill="#efa24a"/></svg>
+        <span>Parent Recap</span></a>
+      <nav class="nav"><a href="#how" id="n-how"></a><a href="#privacy" id="n-priv"></a><a href="#faq" id="n-faq"></a></nav>
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" data-l="fi" lang="fi">Suomi</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button>
+      </div>
+    </div></header>
+
+    <main id="top">
+      <section class="hero"><div class="wrap hero-grid">
+        <div class="stack" style="gap:20px">
+          <a class="press" href="https://yle.fi/a/74-20262731" target="_blank" rel="noopener"><span class="yle">yle</span><span class="u" id="t-press"></span></a>
+          <p class="eyebrow" id="t-eyebrow"></p>
+          <h1 id="t-h1"></h1>
+          <p class="lede" id="t-lede"></p>
+          <div class="ctas">
+            <a class="btn fill" id="c-primary" href="https://gateway.parentrecap.com/join/gFa0CrfRbooRKsC22KS8Llo84-qPM0zv"></a>
+            <a class="btn line" id="c-video" href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg><span id="t-video"></span></a>
+          </div>
+          <p class="small muted" id="t-micro"></p>
+          <a class="textlink" id="c-alt" href="#start"></a>
+          <ul class="trust" id="t-trust"></ul>
         </div>
-        <div class="lang">
-          <span class="more" id="t-more"></span>
-          <div class="segs" role="group" aria-label="Language">
-            <button class="seg" data-l="fi" type="button">Suomi</button>
-            <button class="seg" data-l="en" type="button">English</button>
-            <button class="seg" data-l="zh" type="button">中文</button>
-          </div>
+        <div>
+          <article class="note" id="note">
+            <div class="note-in" id="note-in"></div>
+            <div class="fade"><button type="button" id="note-btn" aria-expanded="false" aria-controls="note-in"></button></div>
+          </article>
+          <p class="cap small muted" id="t-cap"></p>
         </div>
-      </header>
-      <main>
-        <section class="hero">
-          <div>
-            <div class="mono" id="t-when"></div>
-            <h1 id="t-h1"></h1>
-            <p class="lede" id="t-lede"></p>
-            <div class="hero-go">
-              <a class="go" id="t-go" href="#t-cta"></a>
-              <a class="watch" id="t-video" href="#demo"></a>
-            </div>
-            <a class="nopc" id="t-nopc" href=""></a>
-            <div class="badges" id="t-badges"></div>
-          </div>
-          <div class="phone-wrap">
-            <div class="phone">
-              <div class="screen" id="scr"><div class="island"></div></div>
-            </div>
-            <div class="cap" id="t-cap"></div>
-          </div>
-        </section>
-        <section class="sect" id="t-srcs"></section>
-        <section class="sect" id="t-how"></section>
-        <section class="demo" id="demo">
-          <h2 id="t-demo"></h2>
-          <video id="vid" controls playsinline preload="none"></video>
-        </section>
-        <section class="cards" id="t-cards"></section>
-        <section class="cta" id="t-agent"></section>
-        <figure class="quote">
-          <blockquote id="t-quote"></blockquote>
-          <figcaption id="t-quote-by"></figcaption>
+      </div></section>
+
+      <section class="alt" id="sources" style="padding-block:56px"><div class="wrap stack" style="gap:20px">
+        <h2 id="t-srcH"></h2>
+        <div class="country"><label for="cty" id="t-cty"></label>
+          <span class="selwrap"><select id="cty"></select><span id="cty-chev"></span></span></div>
+        <div id="src-body" aria-live="polite"></div>
+      </div></section>
+
+      <section><div class="wrap why">
+        <div class="stack"><h2 id="t-whyH"></h2><p class="lede" id="t-whyP"></p></div>
+        <figure class="stack" style="margin:0">
+          <blockquote id="t-quote"></blockquote><figcaption class="small muted" id="t-quoteBy"></figcaption>
+          <a class="press" href="https://yle.fi/a/74-20262731" target="_blank" rel="noopener"><span class="yle">yle</span><span class="u" id="t-press2"></span></a>
         </figure>
-        <section class="cta" id="t-cta" aria-live="polite"></section>
-      </main>
-      <footer>
-        <p class="fine" id="t-fine"></p>
-        <nav class="foot" id="t-links"><a href="https://github.com/kinlace/parent-recap">Source code</a><a href="https://github.com/kinlace/parent-recap/blob/main/LICENSE">MIT license</a><a href="/privacy/">Privacy</a><a href="https://github.com/kinlace/parent-recap/issues">Questions and problems</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
-      </footer>
-    </div>
+      </div></section>
+
+      <section class="alt" id="how"><div class="wrap">
+        <h2 id="t-howH" style="margin-bottom:24px"></h2>
+        <ol class="steps" id="t-steps"></ol>
+        <figure class="video" id="demo">
+          <video id="vid" controls playsinline preload="none"></video>
+          <figcaption class="small muted" id="t-vid"></figcaption>
+        </figure>
+      </div></section>
+
+      <section id="start"><div class="wrap">
+        <h2 id="t-startH"></h2>
+        <p class="lede" id="t-startP" style="margin:12px 0 28px"></p>
+        <div class="paths" id="paths"></div>
+      </div></section>
+
+      <section class="alt" id="install"><div class="wrap inst stack" style="gap:20px">
+        <h2 id="t-instH"></h2>
+        <p class="lede" id="t-instP"></p>
+        <div class="card" id="inst-body"></div>
+        <p class="small muted" id="t-instNeed"></p>
+        <p><a class="textlink" id="t-readme" href="https://github.com/kinlace/parent-recap#install"></a></p>
+      </div></section>
+
+      <section class="alt" id="chatgpt" style="padding-block:56px;border-top:1px solid var(--line)"><div class="wrap stack">
+        <h2 id="t-agH"></h2><p class="lede" id="t-agP" style="max-width:62ch"></p>
+        <div><a class="btn line" target="_blank" rel="noopener" href="https://chatgpt.com/plugins/plugin_asdk_app_6b1abf3137f081919faf4357406b2eec" id="t-agBtn"></a></div>
+      </div></section>
+
+      <section class="dusk" id="privacy"><div class="wrap priv">
+        <div class="stack" style="gap:24px">
+          <h2 id="t-privH"></h2>
+          <ul class="facts" id="t-facts"></ul>
+          <p class="small muted" id="t-privLimit"></p>
+          <p class="small"><a class="textlink" href="/answers/is-it-safe/" id="t-privMore"></a></p>
+        </div>
+        <div class="mask" id="t-mask" role="img"></div>
+      </div></section>
+
+      <section class="alt" id="faq"><div class="wrap">
+        <h2 id="t-faqH" style="margin-bottom:20px"></h2>
+        <div id="t-faq"></div>
+      </div></section>
+
+      <section class="final"><div class="wrap">
+        <h2 id="t-finalH"></h2>
+        <div class="ctas"><a class="btn fill" id="f-1" href="https://gateway.parentrecap.com/join/gFa0CrfRbooRKsC22KS8Llo84-qPM0zv"></a><a class="btn line" id="f-2" href="#install"></a></div>
+      </div></section>
+    </main>
+
+    <footer><div class="wrap cols">
+      <div class="stack" style="gap:6px"><b style="color:var(--ink)">Parent Recap</b><span id="t-fine"></span></div>
+      <nav id="t-links1" aria-label="Parent Recap"></nav><nav id="t-links2" aria-label="Kinlace"></nav>
+    </div></footer>
+    <div class="sticky" id="sticky"><a class="btn fill" id="s-btn" href="https://gateway.parentrecap.com/join/gFa0CrfRbooRKsC22KS8Llo84-qPM0zv"></a></div>
+
     <script>
       (() => {
-        const OPT = { ai: "claude", lang2: "fi", cal: "ics", sc: "normal" };
-        const AI = { claude: "Claude", codex: "Codex", gateway: "Claude" };
-        const SRC = {
-          gmail: "Gmail",
-          wilma: "Wilma",
-          whatsapp: "WhatsApp",
-          myclub: "MyClub",
-        };
-        const LANG = {
-          zh: {
-            label: "中文",
-            lock: { tue: "9月29日 星期二", wed: "9月30日 星期三" },
-            sep: ":",
-            h2: { tue: "9月29日 周二", wed: "9月30日 周三" },
-            days: {
-              wed: "9月30日 周三",
-              thu: "10月1日 周四",
-              sat: "10月3日 周六",
-            },
-            wk: ["一", "二", "三", "四", "五", "六", "日"],
-            month: "9月",
-            calTitle: "日历",
-            actions: "✅ 待办",
-            events: "📅 新日历事件",
-            icsHint:
-              "已打包在邮件附件的 .ics 里，点开附件即可一键加入你的日历。",
-            read: "📥 今晚读取：",
-            due: (d) => "by " + d,
-            who: { mom: "妈妈", dad: "爸爸", either: "任一" },
-            re: "（再提醒）",
-            written: (a) => "由 " + a + " 生成",
-            fbDigest: "❌ 摘要里有错",
-            fbSaved: "⭐ 幸好有这条",
-            fbWrong: "❌ 这条错了",
-            n: {
-              gmail: (n) => "Gmail " + n + " 条",
-              myclub: (n) => "MyClub " + n + " 个日程",
-              wilma: (n) => "Wilma " + n + " 条",
-              whatsapp: (n) => "WhatsApp " + n + " 条",
-            },
-            waNote:
-              "⚠️ WhatsApp 自 9月29日 周二 12:40 起没读到（需要重新关联设备），今天的日报可能缺这一块。",
-            ui: {
-              inbox: "收件箱",
-              to: "收件人：",
-              addAll: "全部添加",
-              nev: (n) => n + " 个日程",
-              more: (n) => "今天还有 " + n + " 条通知",
-              today: "今天",
-            },
-          },
-          en: {
-            label: "English",
-            lock: {
-              tue: "Tuesday 29 September",
-              wed: "Wednesday 30 September",
-            },
-            sep: ":",
-            h2: { tue: "Tue 29 Sep", wed: "Wed 30 Sep" },
-            days: { wed: "Wed 30 Sep", thu: "Thu 1 Oct", sat: "Sat 3 Oct" },
-            wk: ["M", "T", "W", "T", "F", "S", "S"],
-            month: "September",
-            calTitle: "Calendar",
-            actions: "✅ Action Items",
-            events: "📅 New calendar events",
-            icsHint:
-              "They are in the attached .ics. Open it to add them to your calendar.",
-            read: "📥 Read tonight: ",
-            due: (d) => "by " + d,
-            who: { mom: "Mom", dad: "Dad", either: "Either" },
-            re: "(Reminder) ",
-            written: (a) => "Written by " + a,
-            fbDigest: "❌ The Digest has a mistake",
-            fbSaved: "⭐ Glad this was here",
-            fbWrong: "❌ This is wrong",
-            n: {
-              gmail: (n) => "Gmail " + n + (n === 1 ? " message" : " messages"),
-              myclub: (n) => "MyClub " + n + (n === 1 ? " event" : " events"),
-              wilma: (n) => "Wilma " + n + (n === 1 ? " message" : " messages"),
-              whatsapp: (n) =>
-                "WhatsApp " + n + (n === 1 ? " message" : " messages"),
-            },
-            waNote:
-              "⚠️ WhatsApp not read since Tue 29 Sep 12:40 (needs a new pairing). Tonight’s Brief may be incomplete.",
-            ui: {
-              inbox: "Inbox",
-              to: "To: ",
-              addAll: "Add All",
-              nev: (n) => n + (n === 1 ? " event" : " events"),
-              more: (n) => n + " more notifications from today",
-              today: "Today",
-            },
-          },
-          fi: {
-            label: "Suomi",
-            lock: {
-              tue: "tiistai 29. syyskuuta",
-              wed: "keskiviikko 30. syyskuuta",
-            },
-            sep: ".",
-            h2: { tue: "ti 29.9.", wed: "ke 30.9." },
-            days: { wed: "ke 30.9.", thu: "to 1.10.", sat: "la 3.10." },
-            wk: ["ma", "ti", "ke", "to", "pe", "la", "su"],
-            month: "Syyskuu",
-            calTitle: "Kalenteri",
-            actions: "✅ Hoidettavat",
-            events: "📅 Uudet kalenteritapahtumat",
-            icsHint:
-              "Ne ovat liitteenä olevassa .ics-tiedostossa. Avaa se, niin saat ne kalenteriisi.",
-            read: "📥 Luettu tänä iltana: ",
-            due: (d) => "viimeistään " + d,
-            who: { mom: "Äiti", dad: "Isä", either: "Kumpi tahansa" },
-            re: "(Muistutus) ",
-            written: (a) => "Kirjoittanut: " + a,
-            fbDigest: "❌ Yhteenvedossa on virhe",
-            fbSaved: "⭐ Hyvä, että tämä oli mukana",
-            fbWrong: "❌ Tämä on väärin",
-            n: {
-              gmail: (n) => "Gmail " + n + (n === 1 ? " viesti" : " viestiä"),
-              myclub: (n) =>
-                "MyClub " + n + (n === 1 ? " tapahtuma" : " tapahtumaa"),
-              wilma: (n) => "Wilma " + n + (n === 1 ? " viesti" : " viestiä"),
-              whatsapp: (n) =>
-                "WhatsApp " + n + (n === 1 ? " viesti" : " viestiä"),
-            },
-            waNote:
-              "⚠️ WhatsApp on jäänyt lukematta ti 29.9. klo 12.40 lähtien (laite on linkitettävä uudelleen). Tämäniltaisesta koosteesta voi puuttua jotain.",
-            ui: {
-              inbox: "Saapuneet",
-              to: "Vastaanottaja: ",
-              addAll: "Lisää kaikki",
-              nev: (n) => n + (n === 1 ? " tapahtuma" : " tapahtumaa"),
-              more: (n) => n + " muuta ilmoitusta tänään",
-              today: "Tänään",
-            },
-          },
-        };
-
-        /* what the Brief says; sus = only on the odd-message night, catch = only after WhatsApp failed */
-        const DIG = {
-          tue: [
-            {
-              kid: "Aino",
-              src: "wilma",
-              zh: "周四去 Nuuksio 远足（retki）9–14 点，带午饭和雨具，周三前在 Wilma 签同意书",
-              en: "Thursday retki to Nuuksio 9–14: pack lunch and rain gear, sign the permission in Wilma by Wednesday",
-              fi: "Torstaina retki Nuuksioon klo 9–14: eväät ja sadevarusteet mukaan, lupa kuitataan Wilmassa keskiviikkoon mennessä",
-            },
-            {
-              kid: "Aino",
-              src: "gmail",
-              zh: "周三上午拍班级照",
-              en: "Class photos Wednesday morning",
-              fi: "Luokkakuvaus keskiviikkona aamupäivällä",
-            },
-            {
-              kid: "Aino",
-              src: "whatsapp",
-              zh: "周六对 PK-35 的比赛改到 11:00，10:30 在 Leppävaara 球场集合",
-              en: "Saturday’s match against PK-35 moves to 11:00, meet 10:30 at the Leppävaara pitch",
-              fi: "Lauantain peli PK-35:tä vastaan siirtyy klo 11:een, kokoontuminen klo 10.30 Leppävaaran kentällä",
-            },
-            {
-              kid: "Aino",
-              src: "myclub",
-              zh: "周三 17:00 照常训练，和 Eero 的钢琴课在同一晚",
-              en: "Training Wednesday 17:00 as usual, the same evening as Eero’s piano",
-              fi: "Treenit keskiviikkona klo 17 tavalliseen tapaan, samana iltana kuin Eeron pianotunti",
-            },
-            {
-              kid: "Aino",
-              src: "whatsapp",
-              sus: true,
-              zh: "3B vanhemmat 群里有一条消息想给 AI 助手下指令，没有照做",
-              en: "A message in 3B vanhemmat gave instructions to the assistant. They were not followed",
-              fi: "3B vanhemmat -ryhmän viestissä annettiin ohjeita avustajalle. Niitä ei noudatettu",
-            },
-            {
-              kid: "Eero",
-              src: "gmail",
-              zh: "周三上午拍班级照",
-              en: "Class photos Wednesday morning",
-              fi: "Luokkakuvaus keskiviikkona aamupäivällä",
-            },
-            {
-              kid: "Eero",
-              src: "gmail",
-              zh: "本周钢琴课改到周三 17:30",
-              en: "Piano moves to Wednesday 17:30 this week",
-              fi: "Pianotunti siirtyy tällä viikolla keskiviikkoon klo 17.30",
-            },
-          ],
-          wed: [
-            {
-              kid: "Aino",
-              src: "wilma",
-              zh: "明天远足 9–14 点，记得带午饭和雨具",
-              en: "Retki tomorrow 9–14, remember lunch and rain gear",
-              fi: "Retki huomenna klo 9–14, muista eväät ja sadevarusteet",
-            },
-            {
-              kid: "Aino",
-              src: "whatsapp",
-              catch: true,
-              zh: "周六对 PK-35 的比赛改到 11:00，10:30 在 Leppävaara 球场集合",
-              en: "Saturday’s match against PK-35 moves to 11:00, meet 10:30 at the Leppävaara pitch",
-              fi: "Lauantain peli PK-35:tä vastaan siirtyy klo 11:een, kokoontuminen klo 10.30 Leppävaaran kentällä",
-            },
-          ],
-        };
-        const A_PULLA = {
-          kid: "Aino",
-          src: "whatsapp",
-          who: "mom",
-          due: "thu",
-          zh: "在 3B vanhemmat 群里回复能否带 pulla 去 syysjuhla",
-          en: "Reply in 3B vanhemmat if you can bring pulla to the syysjuhla",
-          fi: "Vastaa 3B vanhemmat -ryhmään, jos voit tuoda pullaa syysjuhlaan",
-        };
-        const A_PACK = {
-          kid: "Aino",
-          src: "wilma",
-          who: "either",
-          due: "thu",
-          zh: "准备远足的午饭和雨具",
-          en: "Pack lunch and rain gear for the retki",
-          fi: "Pakkaa retkelle eväät ja sadevarusteet",
-        };
-        const ACT = {
-          tue: [
-            {
-              kid: "Aino",
-              src: "wilma",
-              who: "either",
-              due: "wed",
-              zh: "在 Wilma 签远足同意书",
-              en: "Sign the retki permission in Wilma",
-              fi: "Kuittaa retken lupa Wilmassa",
-            },
-            A_PACK,
-            A_PULLA,
-          ],
-          wed: [
-            { ...A_PULLA, catch: true },
-            { ...A_PACK, rem: true },
-          ],
-        };
-        const E_MATCH = {
-          kid: "Aino",
-          src: "whatsapp",
-          day: "sat",
-          time: "11:00",
-          k: "k3",
-          zh: "对 PK-35 比赛",
-          en: "Match vs PK-35",
-          fi: "Peli PK-35:tä vastaan",
-        };
-        const EV = {
-          tue: [
-            {
-              kid: "Eero",
-              src: "gmail",
-              day: "wed",
-              time: "17:30",
-              k: "k2",
-              zh: "钢琴课（改期）",
-              en: "Piano lesson (moved)",
-              fi: "Pianotunti (siirretty)",
-            },
-            {
-              kid: "Aino",
-              src: "wilma",
-              day: "thu",
-              time: "09:00",
-              k: "k1",
-              zh: "3B 远足 Nuuksio",
-              en: "3B retki to Nuuksio",
-              fi: "3B:n retki Nuuksioon",
-            },
-            E_MATCH,
-          ],
-          wed: [{ ...E_MATCH, catch: true }],
-        };
-        const keep = (night) => (it) =>
-          !(it.sus && OPT.sc !== "sus") &&
-          !(it.catch && OPT.sc !== "wa") &&
-          !(night === "tue" && OPT.sc === "wa" && it.src === "whatsapp");
-        const items = (set, night) => set[night].filter(keep(night));
-        const fiTime = (t) => {
-          const [h, m] = t.split(":");
-          return "klo " + +h + "." + m;
-        };
-        const when = (lang, ev) =>
-          LANG[lang].days[ev.day] +
-          " " +
-          (lang === "fi" ? fiTime(ev.time) : ev.time);
-        function counts(night) {
-          if (night === "wed")
-            return { gmail: 1, whatsapp: OPT.sc === "wa" ? 3 : 1 };
-          const c = { gmail: 2, myclub: 1, wilma: 1 };
-          c.whatsapp = OPT.sc === "wa" ? 0 : OPT.sc === "sus" ? 3 : 2;
-          return c;
-        }
-        const nMsgs = (c) =>
-          (c.gmail || 0) + (c.wilma || 0) + (c.whatsapp || 0);
-
-        function briefHTML(lang, night) {
-          const L = LANG[lang],
-            a = AI[OPT.ai],
-            ics = OPT.cal === "ics";
-          const dig = items(DIG, night),
-            acts = items(ACT, night),
-            evs = items(EV, night);
-          let h =
-            '<div class="h2" data-a="top">👨‍👩‍👧‍👦 Parent Recap · ' +
-            L.h2[night] +
-            "</div>";
-          for (const kid of ["Aino", "Eero"]) {
-            const lines = dig.filter((d) => d.kid === kid);
-            if (lines.length)
-              h +=
-                '<div class="h4">' +
-                kid +
-                "</div><ul>" +
-                lines.map((d) => "<li>" + d[lang] + "</li>").join("") +
-                "</ul>";
-          }
-          h += '<p><small class="fb">' + L.fbDigest + "</small></p>";
-          if (acts.length) {
-            h += '<div class="h3" data-a="actions">' + L.actions + "</div><ul>";
-            for (const x of acts)
-              h +=
-                "<li>" +
-                (x.rem ? L.re : "") +
-                x[lang] +
-                "<small> (" +
-                x.kid +
-                ") · " +
-                L.due(L.days[x.due]) +
-                " · " +
-                L.who[x.who] +
-                " · " +
-                SRC[x.src] +
-                '</small> <small class="fb">' +
-                L.fbSaved +
-                " · " +
-                L.fbWrong +
-                "</small></li>";
-            h += "</ul>";
-          }
-          if (evs.length) {
-            h +=
-              '<div class="h3" data-a="events">' +
-              L.events +
-              "</div>" +
-              (ics ? '<p class="hint">' + L.icsHint + "</p>" : "") +
-              "<ul>";
-            for (const e of evs)
-              h +=
-                "<li>" +
-                (ics
-                  ? e[lang]
-                  : '<a href="#" tabindex="-1">' + e[lang] + "</a>") +
-                " — " +
-                when(lang, e) +
-                " (" +
-                e.kid +
-                ")</li>";
-            h += "</ul>";
-          }
-          const c = counts(night);
-          h +=
-            '<p class="cov" data-a="foot">' +
-            L.read +
-            ["gmail", "myclub", "wilma", "whatsapp"]
-              .filter((s) => c[s] !== undefined)
-              .map((s) => L.n[s](c[s]))
-              .join(" · ") +
-            (night === "tue" && OPT.sc === "wa" ? "<br>" + L.waNote : "") +
-            "</p>";
-          h += '<p class="ftr">' + L.written(a) + "</p>";
-          if (ics && evs.length)
-            h +=
-              '<div class="att" data-a="attach"><div class="cal">' +
-              (night === "tue" ? "TUE" : "WED") +
-              "<b>" +
-              (night === "tue" ? 29 : 30) +
-              '</b></div><div><div class="fn">parent-recap-2026-09-' +
-              (night === "tue" ? 29 : 30) +
-              '.ics</div><div class="fs">' +
-              L.ui.nev(evs.length) +
-              "</div></div></div>";
-          return h;
-        }
-
-        const statusBar = (time) =>
-          '<div class="sb"><span>' +
-          (time || "") +
-          '</span><span class="ic2"><span class="bars"><i style="height:3px"></i><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i></span><span class="batt"></span></span></div>';
-        function mailView(lang, night, time, recip) {
-          const L = LANG[lang];
-          return (
-            '<div class="view mail">' +
-            statusBar(time) +
-            '<div class="mnav"><span>‹ ' +
-            L.ui.inbox +
-            "</span><span>⌃ ⌄</span></div>" +
-            '<div class="mscroll"><div class="mhead"><div class="av">P</div><div><div class="mfrom">brief@parentrecap.com</div><div class="mto">' +
-            L.ui.to +
-            recip +
-            '</div></div><div class="mtime">' +
-            time +
-            "</div></div>" +
-            '<div class="msubj">Parent Recap · 2026-09-' +
-            (night === "tue" ? 29 : 30) +
-            '</div><div class="mb">' +
-            briefHTML(lang, night) +
-            "</div></div></div>"
-          );
-        }
-
-        const T = {
-          en: {
-            when: "Every evening · 21:00 unless you pick another time",
-            go: "Get started",
-            srcsH: "Where it reads",
-            srcs: [
-              ["Wilma", "School messages, exams and notices"],
-              ["eVaka", "Public daycare"],
-              ["Eepos", "Music and art schools"],
-              ["MyClub", "Club calendars"],
-              ["School email", "Mail from school and clubs in Gmail"],
-              ["Parent groups", "The WhatsApp groups you pick"],
-            ],
-            howH: "How it works",
-            how: [
-              ["It reads in the evening", "At the time you pick, it reads the day’s new messages. It only reads and never replies."],
-              ["An AI writes one Brief", "For each kid: what to know, what to do and by when."],
-              ["It lands in both inboxes", "Each in your own language, with new events attached for your calendar."],
-            ],
-            h1: "One short email every evening about your kids’ school and clubs",
-            lede: "Parent Recap reads school mail, Wilma, WhatsApp parent groups, club calendars and music and art school lessons and concerts (Eepos), and emails you and your partner what to know, what to do and by when, each in your own language.",
-            badges: [
-              "Free to use",
-              "Open source on GitHub",
-              "Runs on your Mac or PC",
-            ],
-            cap: "What lands in your inbox. Scroll it.",
-            video: "Watch the 1-minute video",
-            nopc: "No computer? Sign up on your phone in about 5 minutes",
-            demo: "Parent Recap in one minute",
-            cards: [
-              [
-                "Privacy",
-                "Your family’s data stays with you",
-                [
-                  "The computer version runs on your own computer. We keep no copy of your messages.",
-                  "Passwords stay in your computer’s own password store.",
-                  "Before the AI sees anything, other people’s names, numbers and links are swapped out, and sensitive messages are held back.",
-                  "Open source, so anyone can check.",
-                ],
-              ],
-              [
-                "What you need",
-                "A computer and an AI",
-                [
-                  "A Mac or Windows PC at home, on or asleep in the evening",
-                  "Claude Pro or Max, or ChatGPT on any plan, Free included",
-                  "Gmail (optional): only to read emails from the school and clubs",
-                  "About 10 minutes to set up",
-                ],
-              ],
-              [
-                "No computer?",
-                "We can run it for you",
-                [
-                  "We run Parent Recap for you. Nothing to install.",
-                  "Sign up with one form on your phone, in about 5 minutes.",
-                  "Reads Wilma, MyClub and Eepos (music and art schools). For WhatsApp and Gmail, use the computer version.",
-                  "You don’t need ChatGPT or Claude of your own.",
-                  "Your Wilma password is kept on our server, only to read Wilma.",
-                  "Free for now, while there are places.",
-                ],
-                ["Sign up", "One form on your phone"],
-              ],
-            ],
-            agent: {
-              k: "ChatGPT",
-              h: "Ask ChatGPT about your kids’ school",
-              p: "Add Parent Recap to ChatGPT and ask in your own words: what exams are coming up, what the evening Brief said, or what to prepare before Friday.",
-              items: [
-                "It only reads. It never sends messages or replies to teachers.",
-                "Other people’s names become placeholders such as “teacher A”, and sensitive messages stay out. This reduces what ChatGPT sees.",
-                "It answers from the last 30 days, as of the last evening run.",
-              ],
-              invited: "For now, connecting is for families on the hosted version.",
-              local: "On your own computer, the install adds the same read-only connection to Claude Code, Claude Desktop and Codex.",
-              btn: ["Add to ChatGPT", "Opens Parent Recap on chatgpt.com"],
-            },
-            more: "More languages to come",
-            cta: [
-              "Get started",
-              "Try it on your computer",
-              [
-                "Paste one line into Terminal or PowerShell.",
-                "A setup page opens and guides you.",
-                "Your first Brief arrives during setup.",
-              ],
-              ["Start from GitHub", "The README has the details."],
-            ],
-            quote: [
-              "\u201cIt seems useful especially from the point of view of multilingual parents.\u201d",
-              "Sari Haapakangas, translated from Finnish",
-            ],
-            fine: "The households, names and messages in the examples and the video are made up.",
-            links: [
-              "Source code",
-              "MIT license",
-              "Privacy",
-              "Questions and problems",
-              "About",
-              "Contact",
-            ],
-          },
-          fi: {
-            when: "Joka ilta · klo 21.00, ellet valitse toista aikaa",
-            go: "Aloita",
-            srcsH: "Mistä Parent Recap lukee viestit?",
-            srcs: [
-              ["Wilma", "Koulun viestit, kokeet ja tiedotteet"],
-              ["eVaka", "Kunnallinen varhaiskasvatus"],
-              ["Eepos", "Musiikki- ja taidekoulut"],
-              ["MyClub", "Seurojen kalenterit"],
-              ["Koulun sähköposti", "Koulun ja harrastusten viestit Gmailissa"],
-              ["Vanhempien ryhmät", "Valitsemasi WhatsApp-ryhmät"],
-            ],
-            howH: "Näin se toimii",
-            how: [
-              ["Parent Recap lukee viestit illalla", "Valitsemaasi aikaan se lukee päivän uudet viestit. Se vain lukee eikä koskaan vastaa."],
-              ["Tekoäly kirjoittaa yhden koosteen", "Lapsikohtaisesti: mitä pitää tietää, mitä tehdä ja mihin mennessä."],
-              ["Kooste tulee molempien sähköpostiin", "Kummallekin omalla kielellään, uudet tapahtumat liitteenä kalenteria varten."],
-            ],
-            h1: "Joka ilta lyhyt kooste lastesi koulusta ja harrastuksista",
-            lede: "Parent Recap lukee koulun sähköpostit, Wilman, vanhempien WhatsApp-ryhmät, seurojen kalenterit sekä musiikki- ja taidekoulujen tunnit ja konsertit (Eepos) ja lähettää sinulle ja kumppanillesi, kummallekin omalla kielellään, mitä pitää tietää, mitä tehdä ja mihin mennessä.",
-            badges: [
-              "Maksuton",
-              "Avoin lähdekoodi GitHubissa",
-              "Toimii Macilla tai Windows-tietokoneella",
-            ],
-            cap: "Näin se saapuu sähköpostiisi. Voit vierittää.",
-            video: "Katso minuutin video (englanniksi)",
-            nopc: "Ei tietokonetta? Rekisteröidy puhelimella noin 5 minuutissa",
-            demo: "Parent Recap minuutissa (englanniksi)",
-            cards: [
-              [
-                "Yksityisyys",
-                "Perheesi tiedot pysyvät sinulla",
-                [
-                  "Tietokoneversio toimii omalla koneellasi. Emme säilytä viestejäsi.",
-                  "Salasanat pysyvät koneesi omassa salasanasäilössä.",
-                  "Ennen kuin tekoäly näkee mitään, muiden ihmisten nimet, numerot ja linkit vaihdetaan pois ja arkaluonteiset viestit jätetään pois.",
-                  "Avoin lähdekoodi, joten kuka tahansa voi tarkistaa.",
-                ],
-              ],
-              [
-                "Mitä tarvitset",
-                "Tietokone ja tekoäly",
-                [
-                  "Mac tai Windows-tietokone kotona, illalla päällä tai lepotilassa",
-                  "Claude Pro tai Max, tai mikä tahansa ChatGPT-tilaus, ilmainenkin",
-                  "Gmail (valinnainen): vain koulun ja harrastusten sähköpostien lukemiseen",
-                  "Käyttöönottoon noin 10 minuuttia",
-                ],
-              ],
-              [
-                "Ei tietokonetta?",
-                "Voimme hoitaa sen puolestasi",
-                [
-                  "Ylläpidämme Parent Recapia puolestasi. Mitään ei tarvitse asentaa.",
-                  "Rekisteröidy yhdellä lomakkeella puhelimella, noin 5 minuutissa.",
-                  "Lukee Wilmaa, MyClubia ja Eeposta (musiikki- ja taidekoulut). WhatsApp ja Gmail toimivat tietokoneversiossa.",
-                  "Et tarvitse omaa ChatGPT:tä tai Claudea.",
-                  "Wilma-salasanasi säilytetään palvelimellamme vain Wilman lukemista varten.",
-                  "Toistaiseksi maksuton, niin kauan kuin paikkoja riittää.",
-                ],
-                ["Rekisteröidy", "Yksi lomake puhelimella"],
-              ],
-            ],
-            agent: {
-              k: "ChatGPT",
-              h: "Kysy ChatGPT:ltä lastesi koulusta",
-              p: "Lisää Parent Recap ChatGPT:hen ja kysy omin sanoin: mitä kokeita on tulossa, mitä illan kooste kertoi tai mitä pitää valmistella ennen perjantaita.",
-              items: [
-                "Se vain lukee. Se ei lähetä viestejä eikä vastaa opettajille.",
-                "Muiden ihmisten nimet korvataan merkinnöillä kuten ”opettaja A”, ja arkaluonteiset viestit jätetään pois. Näin ChatGPT näkee vähemmän.",
-                "Se vastaa viimeisten 30 päivän viesteistä sellaisina kuin ne olivat edellisenä iltana.",
-              ],
-              invited: "Yhdistäminen on toistaiseksi perheille, jotka käyttävät Parent Recapin ylläpidettyä versiota.",
-              local: "Omalla tietokoneella asennus lisää saman, vain lukevan yhteyden Claude Codeen, Claude Desktopiin ja Codexiin.",
-              btn: ["Lisää ChatGPT:hen", "Avaa Parent Recapin chatgpt.comissa"],
-            },
-            more: "Lisää kieliä tulossa",
-            cta: [
-              "Aloita",
-              "Kokeile omalla koneellasi",
-              [
-                "Liitä yksi rivi Päätteeseen tai PowerShelliin.",
-                "Asetussivu aukeaa ja opastaa.",
-                "Ensimmäinen kooste tulee jo käyttöönoton aikana.",
-              ],
-              ["Aloita GitHubista", "README:ssä on lisätiedot."],
-            ],
-            quote: [
-              "\u201dSe vaikuttaa hyödylliseltä erityisesti monikielisten vanhempien näkökulmasta.\u201d",
-              "Sari Haapakangas",
-            ],
-            fine: "Esimerkkien ja videon perheet, nimet ja viestit ovat keksittyjä.",
-            links: [
-              "Lähdekoodi",
-              "MIT-lisenssi",
-              "Yksityisyys",
-              "Kysymykset ja ongelmat",
-              "Tietoa meistä",
-              "Yhteystiedot",
-            ],
-          },
-          zh: {
-            when: "每晚 21:00 发出，时间可以自己改",
-            go: "立即安装",
-            srcsH: "每天帮你看这些 App",
-            srcs: [
-              ["Wilma", "学校消息、考试和通知"],
-              ["eVaka", "公立幼儿园"],
-              ["Eepos", "音乐和艺术学校"],
-              ["MyClub", "俱乐部日程"],
-              ["学校邮件", "Gmail 里学校和兴趣班的邮件"],
-              ["家长群", "你选的 WhatsApp 群"],
-            ],
-            howH: "每晚自动做三件事",
-            how: [
-              ["晚上自动读一遍", "到点自动把当天的新消息读一遍。只读，不会替你回复任何人。"],
-              ["AI 写成一封日报", "按孩子分开写：有什么事、要做什么、最晚哪天，一眼看清。"],
-              ["发到你和伴侣的邮箱", "一人一封，各看各的语言。新日程附在邮件里，点一下就加进日历。"],
-            ],
-            h1: "孩子学校和兴趣班的事，每晚一封邮件说清楚",
-            lede: "学校通知、家长群、球队和琴行的消息，Parent Recap 每晚替你读一遍，整理成一封邮件：有什么事、要做什么、最晚哪天。你和伴侣各收一份，各看各的语言。",
-            badges: [
-              "免费",
-              "代码开源",
-              "Mac 和 Windows 都能装",
-            ],
-            cap: "收到的日报长这样，可以上下滑动看看。",
-            video: "看 1 分钟视频",
-            nopc: "没有电脑？用手机注册托管版，大约 5 分钟",
-            demo: "一分钟看懂 Parent Recap",
-            cards: [
-              [
-                "隐私",
-                "我们怎么保护你的隐私",
-                [
-                  "电脑版就在你自己的电脑上运行，你的消息我们一条都不存。",
-                  "密码只存在你电脑自带的密码库里。",
-                  "发给 AI 之前，会先把别人的名字、电话和链接换成代号；敏感的消息不会发给 AI。",
-                  "代码全部公开，谁都可以查。",
-                ],
-              ],
-              [
-                "要准备什么",
-                "一台电脑，一个 AI 账号",
-                [
-                  "一台放在家里的 Mac 或 Windows 电脑，晚上开着或睡眠都行",
-                  "ChatGPT 账号（免费版就行），或者 Claude Pro、Max",
-                  "Gmail 可选：想让它读学校和兴趣班的邮件时才用得上",
-                  "花 10 分钟左右设置",
-                ],
-              ],
-              [
-                "没有电脑？",
-                "我们帮你托管运行",
-                [
-                  "我们替你运行 Parent Recap，你什么都不用装。",
-                  "用手机填一张表就开通了，大约 5 分钟。",
-                  "能读 Wilma、MyClub 和 Eepos（音乐和艺术学校）。WhatsApp 和 Gmail 要用电脑版才能读。",
-                  "不用自己准备 ChatGPT 或 Claude。",
-                  "你的 Wilma 密码会存在我们的服务器上，只用来读 Wilma。",
-                  "现在免费，名额有限。",
-                ],
-                ["注册", "用手机填一张表"],
-              ],
-            ],
-            agent: {
-              k: "ChatGPT",
-              h: "在 ChatGPT 里问孩子学校的事",
-              p: "把 Parent Recap 加到 ChatGPT，直接用中文问：最近有什么考试、昨晚的日报说了什么、周五前要准备什么。",
-              items: [
-                "它只读，不发消息，也不回老师。",
-                "其他人的名字会换成“老师 A”这样的代称，敏感的消息不会给 ChatGPT。这能减少 ChatGPT 看到的内容。",
-                "能问最近 30 天的内容，以前一晚读到的为准。",
-              ],
-              invited: "目前只对使用托管版的家庭开放。",
-              local: "装在自己电脑上的话，安装时会把同样只读的连接加到 Claude Code、Claude Desktop 和 Codex。",
-              btn: ["添加到 ChatGPT", "在 chatgpt.com 打开 Parent Recap"],
-            },
-            more: "更多语言会陆续加上",
-            cta: [
-              "开始使用",
-              "在自己电脑上试用",
-              [
-                "在终端或 PowerShell 里粘贴一行命令。",
-                "浏览器会自动打开设置页面，照着提示一步步做。",
-                "还没设置完，第一封日报就到了。",
-              ],
-              ["去 GitHub 看看", "README 里写得更详细。"],
-            ],
-            quote: [
-              "\u201c很实用，对多语言家庭的家长尤其友好。\u201d",
-              "Sari Haapakangas，译自芬兰语",
-            ],
-            fine: "示例和视频里的家庭、名字和消息都是虚构的。",
-            links: ["源代码", "MIT 协议", "隐私", "问题与反馈", "关于我们", "联系我们"],
-          },
-        };
         const REPO = "https://github.com/kinlace/parent-recap";
         // Parent Recap's listing in ChatGPT's directory (the hosted Agent Connector)
         const CHATGPT =
@@ -1790,6 +366,7 @@
         // Public sign-up link for the hosted version (ADR 0059 in kinlace/parent-recap)
         const JOIN =
           "https://gateway.parentrecap.com/join/gFa0CrfRbooRKsC22KS8Llo84-qPM0zv";
+        const YLE = "https://yle.fi/a/74-20262731";
         // Each language's README, with its Install and Privacy headings' anchors.
         const README = {
           en: [REPO, "install", "privacy"],
@@ -1803,7 +380,6 @@
         };
         const START = {
           en: {
-            btn: ["Start now", "Get the one line to paste"],
             copy: "Copy",
             copied: "Copied",
             mac: [
@@ -1819,7 +395,6 @@
             phone: "On a phone? Open this page on the computer you’ll use.",
           },
           fi: {
-            btn: ["Aloita nyt", "Hae liitettävä rivi"],
             copy: "Kopioi",
             copied: "Kopioitu",
             mac: [
@@ -1835,7 +410,6 @@
             phone: "Puhelimella? Avaa tämä sivu tietokoneella, jolle asennat.",
           },
           zh: {
-            btn: ["立即安装", "复制一行命令就能开始"],
             copy: "复制",
             copied: "已复制",
             mac: [
@@ -1851,221 +425,221 @@
             phone: "在用手机看？请到要安装的那台电脑上打开这个页面。",
           },
         };
-        let startOpen = false;
-        let os = /Win/i.test(navigator.platform || navigator.userAgent)
-          ? "win"
-          : "mac";
-        const onPhone = /iPhone|iPad|Android/i.test(navigator.userAgent);
+        const I = {
+          check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+          arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+          lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
+          eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.9 9.9 0 0112 6c5 0 8.5 4 9.5 6a12.6 12.6 0 01-2.7 3.4M6.6 6.6C4.6 7.9 3.2 9.9 2.5 12c1 2 4.5 6 9.5 6 1.8 0 3.3-.5 4.6-1.2M9.9 9.9a3 3 0 004.2 4.2"/></svg>',
+          chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+        };
+        // Supported systems per country; only Finland so far.
+        const SRC = {
+          en: { FI: [["Wilma", "messages, exams"], ["eVaka", "daycare notes"], ["School email", "Gmail"], ["WhatsApp", "class groups"], ["MyClub", "club calendars"], ["Eepos", "music & art school"]] },
+          fi: { FI: [["Wilma", "viestit, kokeet"], ["eVaka", "päiväkodin viestit"], ["Koulun sähköposti", "Gmail"], ["WhatsApp", "luokan ryhmät"], ["MyClub", "seurojen kalenterit"], ["Eepos", "musiikki- ja taidekoulut"]] },
+          zh: { FI: [["Wilma", "消息、考试"], ["eVaka", "幼儿园通知"], ["学校邮件", "Gmail"], ["WhatsApp", "班级家长群"], ["MyClub", "俱乐部日程"], ["Eepos", "音乐和艺术学校"]] },
+        };
+        const T = {
+          en: {
+            nav: ["How it works", "Privacy", "Questions"], press: "As featured on Yle",
+            eyebrow: "For parents in Finland", h1: "All the school messages.\nOne email each evening.",
+            lede: "Wilma, eVaka, clubs and more, sorted into what’s on and what to do. In your language.",
+            prim: "Sign up free", micro: "5 minutes · nothing to install", video: "1-minute video",
+            alt: "Want it fully private? Run it on your own computer →",
+            trust: ["Free", "Open source", "Read-only"], cap: "An example Brief. The family is made up.", more: "Show the whole Brief", less: "Show less", noteLabel: "Example Brief",
+            srcH: "Reads the apps your school already uses", cty: "Showing systems for", countries: { FI: "Finland", SE: "Sweden", NL: "Netherlands", OTHER: "Another country" },
+            soonH: { SE: "Not in Sweden yet", NL: "Not in the Netherlands yet", OTHER: "Not in your country yet" },
+            soonP: "Tell us where your kids go to school and which apps it uses. We’ll write when it works there.", soonMail: "Write to hello@parentrecap.com",
+            allSys: "See every supported system →",
+            whyH: "Five apps. Mostly in Finnish.", whyP: "A trip form in Wilma, a moved match in MyClub, a bake sale in WhatsApp. Miss one and your kid has no rain gear.",
+            quote: "“It seems useful especially from the point of view of multilingual parents.”", quoteBy: "Sari Haapakangas, translated from Finnish", press2: "Read the Yle story",
+            howH: "How it works", steps: [["Connect once", "Sign in to Wilma and pick what to read. 5–10 minutes."], ["It reads every evening", "Everything new since yesterday, minus the noise."], ["You get one email", "Per child: what’s on, what to do, by when. Calendar events attached."]], vid: "Parent Recap in one minute",
+            startH: "Two ways to start. Both free.", startP: "You can switch later.",
+            rows: ["Time", "Reads", "AI account", "Ask in ChatGPT or Claude", "Your passwords", "Cost"],
+            hosted: { title: "We run it for you", tag: "No computer needed", vals: ["5 minutes, one form", "Wilma, eVaka, MyClub, Eepos", "None", "Yes, in ChatGPT", "On our server in Stockholm, only to read Wilma", "Free while places last"], cta: "Sign up free" },
+            local: { title: "Run it on your own computer", tag: "Most private", vals: ["About 10 minutes", "All of it, plus WhatsApp and Gmail", "Claude Pro or Max, or any ChatGPT plan", "Yes, in Claude Code, Claude Desktop or Codex", "In your computer’s password store", "Free"], cta: "Get the install line" },
+            instH: "Try it on your computer", instP: "Paste one line into Terminal or PowerShell. A setup page opens and guides you. Your first Brief arrives during setup.",
+            instNeed: "You need a Mac or Windows PC at home, on or asleep in the evening.", readme: "Start from GitHub. The README has the details →",
+            privH: "Read-only. Used only for your Brief.",
+            facts: [["arrow", "Read-only.", "Never replies, signs or sends."], ["lock", "Your password.", "On your computer: in its password store. Hosted: in a file only your household can read."], ["eye", "What the AI sees.", "Placeholders instead of names, numbers and links. Sensitive messages are held back."], ["check", "Open source.", "Anyone can check the code."]],
+            privLimit: "It reduces what the AI sees. It’s not a guarantee.", privMore: "Is it safe? The full answer →",
+            maskA: "What the school sent", maskB: "What the AI sees", slipA: "Teacher Virtanen: Aino forgot her PE kit. Call me on 040 123 4567.", slipB: '<span class="ph">[Teacher A]</span>: <span class="ph">[Kid A]</span> forgot her PE kit. Call me on <span class="ph">[phone 1]</span>.',
+            agH: "Ask in ChatGPT with our plugin", agP: "Add the Parent Recap plugin to ChatGPT and ask “What does Aino need tomorrow?” It answers from your Briefs. For the hosted version.", agBtn: "Add the ChatGPT plugin →",
+            faqH: "Questions", faq: [["What does it cost?", "Nothing. The computer version uses your own Claude or ChatGPT, and ChatGPT Free works."], ["Is it safe to give it my Wilma login?", "It only reads. On your computer the password never leaves it. The full answer covers hosted too."], ["Which schools and systems?", "Wilma in every Finnish city that uses it, plus eVaka, Eepos, MyClub, Gmail and WhatsApp groups."], ["Which languages?", "Finnish, English and Chinese. Each parent picks their own."], ["Can’t ChatGPT just read Wilma itself?", "It can’t sign in to Wilma every evening. Parent Recap does that and hands it a clean summary."], ["Does it read the class WhatsApp group?", "Computer version only, and only the groups you pick."], ["What if a Brief gets something wrong?", "Tap “this is wrong” in the Brief. Each Brief also lists what it read."]],
+            finalH: "Tonight, one email instead of five apps.", f1: "Sign up free", f2: "Run it on your computer",
+            fine: "By Kinlace. The households, names and messages in the examples are made up.",
+            links1: ["Privacy", "Is it safe?", "Supported systems", "About"], links2: ["Source code", "MIT license", "Terms", "Contact"],
+            brief: { time: "21:03", inbox: "Inbox", to: "to me · Tue 23 Sep", t: "Your Brief for Wednesday", kids: [["Aino · 3B", ["Trip to Nuuksio on Thursday: packed lunch and rain gear.", "Maths exam moved to Monday 29 September."]], ["Eero · Leppävaara PK-35 U10", ["Saturday’s match starts 10:30, not 11:00.", "Bake sale at the autumn party: the class asks for buns."]]], todoH: "To do", todo: [["Sign the trip permission in Wilma", "Wed"], ["Pay the club fee, 45 €", "30 Sep"], ["Sign up for a bake-sale slot in “3B vanhemmat”", "Fri"]], ics: "📅 2 calendar events attached", foot: "Something wrong? Tell us with one tap." },
+          },
+          fi: {
+            nav: ["Näin se toimii", "Yksityisyys", "Kysymykset"], press: "Yle kirjoitti meistä",
+            eyebrow: "Suomessa asuville vanhemmille", h1: "Kaikki koulun viestit.\nYksi sähköposti joka ilta.",
+            lede: "Wilma, eVaka, harrastukset ja muut koottuna siihen, mitä on tulossa ja mitä pitää tehdä. Omalla kielelläsi.",
+            prim: "Rekisteröidy maksutta", micro: "5 minuuttia · ei mitään asennettavaa", video: "Minuutin video (englanniksi)",
+            alt: "Haluatko sen täysin yksityisenä? Asenna se omalle tietokoneellesi →",
+            trust: ["Maksuton", "Avoin lähdekoodi", "Vain lukee"], cap: "Esimerkkikooste. Perhe on keksitty.", more: "Näytä koko kooste", less: "Näytä vähemmän", noteLabel: "Esimerkkikooste",
+            srcH: "Lukee sovelluksia, joita koulusi jo käyttää", cty: "Valitse maa", countries: { FI: "Suomi", SE: "Ruotsi", NL: "Alankomaat", OTHER: "Muu maa" },
+            soonH: { SE: "Ei vielä Ruotsissa", NL: "Ei vielä Alankomaissa", OTHER: "Ei vielä sinun maassasi" },
+            soonP: "Kerro meille, missä lapsesi käyvät koulua ja mitä sovelluksia koulu käyttää. Kirjoitamme, kun se toimii siellä.", soonMail: "Kirjoita osoitteeseen hello@parentrecap.com",
+            allSys: "Katso kaikki tuetut järjestelmät →",
+            whyH: "Viisi sovellusta. Uusia viestejä joka päivä.", whyP: "Retkilupa Wilmassa, siirtynyt peli MyClubissa, myyjäiset WhatsAppissa. Yksi jää huomaamatta, ja lapselta puuttuvat sadevarusteet.",
+            quote: "\u201dSe vaikuttaa hyödylliseltä erityisesti monikielisten vanhempien näkökulmasta.\u201d", quoteBy: "Sari Haapakangas", press2: "Lue Ylen juttu (englanniksi)",
+            howH: "Näin se toimii", steps: [["Yhdistä kerran", "Kirjaudu Wilmaan ja valitse, mitä luetaan. 5–10 minuuttia."], ["Se lukee joka ilta", "Kaiken uuden edellisen illan jälkeen, ilman turhia viestejä."], ["Saat yhden sähköpostin", "Lapsikohtaisesti: mitä on tulossa, mitä pitää tehdä ja mihin mennessä. Kalenteritapahtumat liitteenä."]], vid: "Parent Recap minuutissa (englanniksi)",
+            startH: "Kaksi tapaa aloittaa. Molemmat maksuttomia.", startP: "Voit vaihtaa myöhemmin.",
+            rows: ["Aika", "Lukee", "Tekoälytili", "Kysy ChatGPT:ltä tai Claudelta", "Salasanasi", "Hinta"],
+            hosted: { title: "Me hoidamme sen puolestasi", tag: "Ei tarvitse tietokonetta", vals: ["5 minuuttia, yksi lomake", "Wilma, eVaka, MyClub, Eepos", "Ei tarvita", "Kyllä, ChatGPT:ssä", "Palvelimellamme Tukholmassa, vain Wilman lukemista varten", "Maksuton, niin kauan kuin paikkoja riittää"], cta: "Rekisteröidy maksutta" },
+            local: { title: "Omalla tietokoneellasi", tag: "Yksityisin", vals: ["Noin 10 minuuttia", "Kaikki, myös WhatsApp ja Gmail", "Claude Pro tai Max, tai mikä tahansa ChatGPT-tilaus", "Kyllä, Claude Codessa, Claude Desktopissa tai Codexissa", "Koneesi omassa salasanasäilössä", "Maksuton"], cta: "Hae asennusrivi" },
+            instH: "Kokeile omalla koneellasi", instP: "Liitä yksi rivi Päätteeseen tai PowerShelliin. Asetussivu aukeaa ja opastaa. Ensimmäinen kooste tulee jo käyttöönoton aikana.",
+            instNeed: "Tarvitset kotiin Macin tai Windows-tietokoneen, joka on illalla päällä tai lepotilassa.", readme: "Aloita GitHubista. README:ssä on lisätiedot →",
+            privH: "Vain lukee. Käytetään vain sinun koosteeseesi.",
+            facts: [["arrow", "Vain lukee.", "Ei koskaan vastaa, kuittaa eikä lähetä mitään."], ["lock", "Salasanasi.", "Omalla koneella: sen salasanasäilössä. Ylläpidetyssä versiossa: tiedostossa, jota vain teidän perheenne voi lukea."], ["eye", "Mitä tekoäly näkee.", "Nimien, numeroiden ja linkkien tilalla on paikkamerkkejä. Arkaluonteiset viestit jätetään pois."], ["check", "Avoin lähdekoodi.", "Kuka tahansa voi tarkistaa koodin."]],
+            privLimit: "Tämä vähentää sitä, mitä tekoäly näkee, mutta ei takaa mitään.", privMore: "Onko se turvallinen? Koko vastaus →",
+            maskA: "Mitä koulu lähetti", maskB: "Mitä tekoäly näkee", slipA: "Opettaja Virtanen: Aino unohti liikuntavarusteensa. Soita minulle numeroon 040 123 4567.", slipB: '<span class="ph">[Opettaja A]</span>: <span class="ph">[Lapsi A]</span> unohti liikuntavarusteensa. Soita minulle numeroon <span class="ph">[puhelin 1]</span>.',
+            agH: "Kysy ChatGPT:ltä lisäosamme avulla", agP: "Lisää Parent Recap -lisäosa ChatGPT:hen ja kysy: ”Mitä Aino tarvitsee huomenna?” Se vastaa koosteidesi pohjalta. Ylläpidetylle versiolle.", agBtn: "Lisää ChatGPT-lisäosa →",
+            faqH: "Kysymykset", faq: [["Mitä se maksaa?", "Ei mitään. Tietokoneversio käyttää omaa Claudeasi tai ChatGPT:täsi, ja ilmainen ChatGPT riittää."], ["Onko turvallista antaa sille Wilma-tunnukset?", "Se vain lukee. Omalla koneella salasana ei koskaan lähde koneelta. Koko vastaus kertoo myös ylläpidetystä versiosta."], ["Mitä kouluja ja järjestelmiä se tukee?", "Wilmaa jokaisessa sitä käyttävässä kaupungissa, lisäksi eVakaa, Eeposta, MyClubia, Gmailia ja WhatsApp-ryhmiä."], ["Millä kielillä?", "Suomeksi, englanniksi ja kiinaksi. Kumpikin vanhempi valitsee oman kielensä."], ["Eikö ChatGPT voi itse lukea Wilmaa?", "Se ei voi kirjautua Wilmaan joka ilta. Parent Recap tekee sen ja antaa sille siistin yhteenvedon."], ["Lukeeko se luokan WhatsApp-ryhmää?", "Vain tietokoneversiossa, ja vain valitsemiasi ryhmiä."], ["Entä jos koosteessa on virhe?", "Napauta koosteessa ”Tämä on väärin”. Jokainen kooste kertoo myös, mitä se luki."]],
+            finalH: "Tästä illasta alkaen yksi sähköposti viiden sovelluksen sijaan.", f1: "Rekisteröidy maksutta", f2: "Käytä omalla tietokoneellasi",
+            fine: "Tekijä: Kinlace. Esimerkkien perheet, nimet ja viestit ovat keksittyjä.",
+            links1: ["Yksityisyys", "Onko se turvallinen?", "Tuetut järjestelmät", "Tietoa meistä"], links2: ["Lähdekoodi", "MIT-lisenssi", "Käyttöehdot", "Yhteystiedot"],
+            brief: { time: "21.03", inbox: "Saapuneet", to: "minulle · ti 23.9.", t: "Koosteesi keskiviikolle", kids: [["Aino · 3B", ["Retki Nuuksioon torstaina: eväät ja sadevarusteet mukaan.", "Matematiikan koe siirtyi maanantaille 29.9."]], ["Eero · Leppävaara PK-35 U10", ["Lauantain peli alkaa klo 10.30, ei klo 11.", "Syysjuhlan myyjäiset: luokka toivoo pullaa."]]], todoH: "Hoidettavat", todo: [["Kuittaa retkilupa Wilmassa", "ke"], ["Maksa seuramaksu, 45 €", "30.9."], ["Ilmoittaudu myyjäisvuoroon ”3B vanhemmat” -ryhmässä", "pe"]], ics: "📅 2 kalenteritapahtumaa liitteenä", foot: "Onko jotain väärin? Kerro meille yhdellä napautuksella." },
+          },
+          zh: {
+            nav: ["怎么用", "隐私", "常见问题"], press: "Yle 报道过我们",
+            eyebrow: "给在芬兰的家长", h1: "学校的消息，\n每晚一封邮件看完",
+            lede: "Wilma、eVaka、俱乐部……整理成「有什么事、要做什么」，用你的语言。",
+            prim: "免费注册", micro: "5 分钟 · 不用装软件", video: "1 分钟视频",
+            alt: "想要最私密？装在自己电脑上 →",
+            trust: ["免费", "开源", "只读"], cap: "日报示例，家庭是虚构的。", more: "展开整封日报", less: "收起", noteLabel: "日报示例",
+            srcH: "学校在用的 App，它都能读", cty: "显示这个国家的系统：", countries: { FI: "芬兰", SE: "瑞典", NL: "荷兰", OTHER: "其他国家" },
+            soonH: { SE: "瑞典还不支持", NL: "荷兰还不支持", OTHER: "你所在的国家还不支持" },
+            soonP: "告诉我们孩子在哪上学、学校用哪些 App，支持了就通知你。", soonMail: "写信到 hello@parentrecap.com",
+            allSys: "查看所有支持的系统 →",
+            whyH: "五个 App，大多是芬兰语", whyP: "Wilma 里的远足回执，MyClub 里改了时间的比赛，家长群里的义卖。漏看一条，孩子就没带雨衣。",
+            quote: "“很实用，对多语言家庭的家长尤其友好。”", quoteBy: "Sari Haapakangas，译自芬兰语", press2: "读 Yle 的报道",
+            howH: "怎么用", steps: [["连一次就好", "登录 Wilma，选好要读的内容，5 到 10 分钟。"], ["每晚自动读", "读完昨天以来的新消息，过滤掉无关的。"], ["收到一封日报", "按孩子分开：有什么事、要做什么、最晚哪天，日程附在邮件里。"]], vid: "一分钟看懂 Parent Recap",
+            startH: "两种用法，都免费", startP: "以后也能换。",
+            rows: ["要多久", "能读", "AI 账号", "在 ChatGPT 或 Claude 里问", "你的密码", "费用"],
+            hosted: { title: "我们帮你托管运行", tag: "不用电脑", vals: ["5 分钟，填一张表", "Wilma、eVaka、MyClub、Eepos", "不需要", "可以，在 ChatGPT 里", "存在斯德哥尔摩的服务器上，只用来读 Wilma", "免费，名额有限"], cta: "免费注册" },
+            local: { title: "装在自己电脑上", tag: "最私密", vals: ["大约 10 分钟", "全部，包括家长群和 Gmail", "Claude Pro 或 Max，或任何 ChatGPT 套餐", "可以，在 Claude Code、Claude Desktop、Codex 里", "留在电脑自带的密码库里", "免费"], cta: "拿到安装命令" },
+            instH: "在自己电脑上试用", instP: "在终端或 PowerShell 里粘贴一行命令。浏览器会自动打开设置页面，照着提示一步步做。还没设置完，第一封日报就到了。",
+            instNeed: "需要一台放在家里的 Mac 或 Windows 电脑，晚上开着或睡眠都行。", readme: "去 GitHub 看看，README 里写得更详细 →",
+            privH: "只读，只用来整理你的日报",
+            facts: [["arrow", "只读。", "不回老师、不签回执、不发消息。"], ["lock", "密码在哪。", "电脑版：在电脑自带的密码库里。托管版：在只有你家能读的文件里。"], ["eye", "AI 看到什么。", "名字、电话和链接都换成代号，敏感消息不交给 AI。"], ["check", "开源。", "代码谁都能查。"]],
+            privLimit: "这能减少 AI 看到的内容，但不是保证。", privMore: "安全吗？看完整回答 →",
+            maskA: "学校发来的", maskB: "AI 看到的", slipA: "Virtanen 老师：Aino 忘了带体育课的衣服，请打 040 123 4567 联系我。", slipB: '<span class="ph">[老师 A]</span>：<span class="ph">[孩子 A]</span> 忘了带体育课的衣服，请打 <span class="ph">[电话 1]</span> 联系我。',
+            agH: "装上 ChatGPT 插件，直接问", agP: "在 ChatGPT 里加上 Parent Recap 插件，问「Aino 明天要带什么？」，它从你的日报里找答案。托管版可用。", agBtn: "添加 ChatGPT 插件 →",
+            faqH: "常见问题", faq: [["要钱吗？", "不要钱。电脑版用你自己的 Claude 或 ChatGPT，ChatGPT 免费版就行。"], ["把 Wilma 账号给它安全吗？", "它只读。电脑版的密码不离开你的电脑，托管版看完整回答。"], ["支持哪些学校和系统？", "芬兰所有用 Wilma 的城市，还有 eVaka、Eepos、MyClub、Gmail 和 WhatsApp 家长群。"], ["支持哪些语言？", "芬兰语、英语、中文，每位家长选自己的。"], ["ChatGPT 自己不能读 Wilma 吗？", "它没法每晚自己登录 Wilma。Parent Recap 负责这一步，再把整理好的内容交给它。"], ["会读班级家长群吗？", "电脑版会，只读你选的群。"], ["日报写错了怎么办？", "点日报里的「这里写错了」。每封日报也会列出当晚读了哪些地方。"]],
+            finalH: "从今晚起，一封邮件代替五个 App。", f1: "免费注册", f2: "装在自己电脑上",
+            fine: "Kinlace 出品。示例里的家庭、名字和消息都是虚构的。",
+            links1: ["隐私", "安全吗？", "支持的系统", "关于我们"], links2: ["源代码", "MIT 协议", "使用条款", "联系我们"],
+            brief: { time: "21:03", inbox: "收件箱", to: "发给我 · 9月23日 周二", t: "你的日报：明天周三", kids: [["Aino · 3B 班", ["周四去 Nuuksio 远足：带午饭和雨衣。", "数学考试改到 9月29日 周一。"]], ["Eero · Leppävaara PK-35 U10", ["周六比赛 10:30 开始，不是 11:00。", "秋季派对的义卖：班里请大家带小面包。"]]], todoH: "要做的事", todo: [["在 Wilma 里签远足回执", "周三"], ["交俱乐部会费 45 €", "9月30日前"], ["在「3B vanhemmat」群里报名义卖时段", "周五"]], ics: "📅 附了 2 个日程", foot: "写错了？点一下告诉我们。" },
+          },
+        };
+        const HTML_LANG = { en: "en", fi: "fi", zh: "zh-Hans" };
+        // The answer pages live at /answers/<page>/ in English and /answers/<page>/fi/ or /zh/.
+        const answer = (page) => "/answers/" + page + "/" + (lang === "en" ? "" : lang + "/");
+        const $ = (id) => document.getElementById(id);
+        const join = () => JOIN + "?lang=" + lang;
+
         let lang = "en";
+        let os = /Win/i.test(navigator.platform || navigator.userAgent) ? "win" : "mac";
+        const onPhone = /iPhone|iPad|Android/i.test(navigator.userAgent);
         const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const scr = document.getElementById("scr");
-        let stopAt = 0,
-          scrollTimer = null;
-        function auto() {
-          clearInterval(scrollTimer);
-          if (reduced) return;
-          stopAt = 0;
-          scrollTimer = setInterval(() => {
-            const sc = scr.querySelector(".mscroll");
-            if (!sc) return;
-            stopAt = (stopAt + 1) % 3;
-            const el = sc.querySelector(
-              '[data-a="' + ["top", "actions", "events"][stopAt] + '"]',
-            );
-            sc.scrollTo({
-              top: stopAt === 0 || !el ? 0 : Math.max(0, el.offsetTop - 10),
-              behavior: "smooth",
-            });
-          }, 3400);
+        const phone = matchMedia("(max-width:639px), (pointer:coarse) and (max-width:900px)").matches;
+        document.documentElement.classList.toggle("phone", phone);
+        // Guess the country from the time zone. Without one (crawlers, the deploy's
+        // pre-render) show Finland, where Parent Recap works today.
+        const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { return ""; } })();
+        let country = { "Europe/Helsinki": "FI", "Europe/Mariehamn": "FI", "Europe/Stockholm": "SE", "Europe/Amsterdam": "NL" }[tz] ||
+          (/^(|UTC|GMT|Etc\/.*)$/.test(tz) ? "FI" : "OTHER");
+
+        function sources(t) {
+          const list = SRC[lang][country];
+          $("src-body").innerHTML = list
+            ? '<ul class="chips">' + list.map(([n, g]) => "<li><b>" + n + "</b><span>" + g + "</span></li>").join("") + "</ul>" +
+              '<p style="margin-top:14px"><a class="textlink" href="' + answer("supported-systems") + '">' + t.allSys + "</a></p>"
+            : '<div class="soon stack" style="gap:8px"><h3>' + t.soonH[country] + '</h3><p class="muted">' + t.soonP +
+              '</p><p><a href="mailto:hello@parentrecap.com"><b>' + t.soonMail + "</b></a></p></div>";
         }
-        ["wheel", "touchstart", "pointerdown"].forEach((ev) =>
-          scr.addEventListener(ev, () => clearInterval(scrollTimer), {
-            passive: true,
-          }),
-        );
+        function install() {
+          const st = START[lang];
+          $("inst-body").innerHTML =
+            '<div class="seg os" role="group" aria-label="Computer"><button type="button" data-os="mac" aria-pressed="' + (os === "mac") +
+            '">Mac</button><button type="button" data-os="win" aria-pressed="' + (os === "win") + '">Windows</button></div>' +
+            "<ol>" +
+            st[os].map((x, i) =>
+              "<li>" + x +
+              (i === 1
+                ? '<div class="cmd"><code id="t-line">' + LINE[os].replace(/&/g, "&amp;").replace(/</g, "&lt;") +
+                  '</code><button type="button" data-copy>' + st.copy + "</button></div>"
+                : "") +
+              "</li>").join("") +
+            "</ol>" +
+            (onPhone ? '<p class="small muted">' + st.phone + "</p>" : "");
+        }
         function render() {
           const t = T[lang];
-          document.documentElement.lang = lang;
-          document.getElementById("t-when").textContent = t.when;
-          document.getElementById("t-h1").textContent = t.h1;
-          document.getElementById("t-lede").textContent = t.lede;
-          document.getElementById("t-video").innerHTML =
-            '<i aria-hidden="true">▶</i>' + t.video;
-          document.getElementById("t-go").textContent = t.go;
-          // Families with no computer go straight to the hosted sign-up.
-          const nopc = document.getElementById("t-nopc");
-          nopc.textContent = t.nopc + " →";
-          nopc.href = JOIN + "?lang=" + lang;
-          document.getElementById("t-srcs").innerHTML =
-            "<h2>" +
-            t.srcsH +
-            '</h2><div class="grid3">' +
-            t.srcs
-              .map(([a, b]) => '<div class="src"><b>' + a + "</b><span>" + b + "</span></div>")
-              .join("") +
-            "</div>";
-          document.getElementById("t-how").innerHTML =
-            "<h2>" +
-            t.howH +
-            '</h2><div class="grid3">' +
-            t.how
-              .map(([a, b], i) => '<div class="stepc"><i>' + (i + 1) + "</i><b>" + a + "</b><span>" + b + "</span></div>")
-              .join("") +
-            "</div>";
-          document.getElementById("t-demo").textContent = t.demo;
+          document.documentElement.lang = HTML_LANG[lang];
+          document.querySelectorAll(".seg button[data-l]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+          ["n-how", "n-priv", "n-faq"].forEach((id, i) => ($(id).textContent = t.nav[i]));
+          ["press", "eyebrow", "h1", "lede", "micro", "video", "cap", "srcH", "cty", "whyH", "whyP", "quote", "quoteBy", "press2", "howH", "vid", "startH", "startP", "instH", "instP", "instNeed", "readme", "privH", "privLimit", "privMore", "agH", "agP", "agBtn", "faqH", "finalH", "fine"]
+            .forEach((k) => ($("t-" + k).textContent = t[k]));
+          $("c-primary").textContent = t.prim;
+          $("c-primary").href = join();
+          $("c-alt").textContent = t.alt;
+          $("t-trust").innerHTML = t.trust.map((x, i) => "<li>" + I.check + (i === 1 ? '<a href="' + REPO + '">' + x + "</a>" : x) + "</li>").join("");
+          const b = t.brief;
+          $("note").setAttribute("aria-label", t.noteLabel);
+          $("note-in").innerHTML =
+            '<div class="sb" aria-hidden="true"><span>' + b.time + '</span><span class="island"></span><span class="ic"><span class="bat"><i></i></span></span></div>' +
+            '<div class="mbar" aria-hidden="true">‹ ' + b.inbox + "</div>" +
+            '<div class="mhead"><p class="t">' + b.t + '</p><div class="from"><span class="av" aria-hidden="true">PR</span><span><b>Parent Recap</b><br><span class="muted">' + b.to +
+            '</span></span><span class="muted small">' + b.time + "</span></div></div>" +
+            '<div class="mbody">' +
+            b.kids.map(([k, xs]) => '<p class="kid">' + k + "</p><ul>" + xs.map((x) => "<li>" + x + "</li>").join("") + "</ul>").join("") +
+            '<p class="kid">' + b.todoH + '</p><ul class="todo">' +
+            b.todo.map(([x, d]) => '<li><span class="dot"></span><span>' + x + ' <span class="due">' + d + "</span></span></li>").join("") +
+            '</ul><p class="ics">' + b.ics + '</p><p class="small muted" style="margin-top:12px">' + b.foot + "</p></div>";
+          $("note-btn").textContent = $("note").classList.contains("open") ? t.less : t.more;
+          $("cty-chev").innerHTML = I.chev;
+          $("cty").innerHTML = Object.entries(t.countries).map(([k, v]) => '<option value="' + k + '"' + (k === country ? " selected" : "") + ">" + v + "</option>").join("");
+          sources(t);
+          $("t-steps").innerHTML = t.steps.map(([h, p], i) => '<li><span class="n">' + (i + 1) + "</span><h3>" + h + '</h3><p class="muted" style="margin-top:6px">' + p + "</p></li>").join("");
           // The video is in Chinese and English; Finnish readers get the English one.
           const v = lang === "zh" ? "zh" : "en";
-          const video = document.getElementById("vid");
+          const video = $("vid");
+          video.setAttribute("aria-label", t.vid);
           if (video.dataset.l !== v) {
             video.dataset.l = v;
             video.poster = "media/poster-" + v + ".jpg";
             video.src = "media/demo-" + v + ".mp4";
           }
-          document.getElementById("t-badges").innerHTML = t.badges
-            .map((x, i) =>
-              i === 1
-                ? '<a class="badge" href="' + REPO + '">' + x + "</a>"
-                : '<span class="badge">' + x + "</span>",
-            )
-            .join("");
-          document.getElementById("t-cap").textContent = t.cap;
-          document.getElementById("t-cards").innerHTML = t.cards
-            .map(
-              ([k, h, body, join]) =>
-                '<div class="card"><div class="mono">' +
-                k +
-                "</div><h2>" +
-                h +
-                "</h2>" +
-                (Array.isArray(body)
-                  ? "<ul>" +
-                    body.map((x) => "<li>" + x + "</li>").join("") +
-                    "</ul>"
-                  : "<p>" + body + "</p>") +
-                (join
-                  ? '<a class="cta-btn primary" href="' +
-                    JOIN +
-                    "?lang=" +
-                    lang +
-                    '"><b>' +
-                    join[0] +
-                    " →</b><span>" +
-                    join[1] +
-                    "</span></a>"
-                  : "") +
-                "</div>",
-            )
-            .join("");
-          document.getElementById("t-more").textContent = t.more;
-          const ag = t.agent;
-          document.getElementById("t-agent").innerHTML =
-            '<div><div class="mono">' +
-            ag.k +
-            "</div><h2>" +
-            ag.h +
-            '</h2><p class="lede">' +
-            ag.p +
-            '</p><ul class="steps">' +
-            ag.items.map((x) => "<li>" + x + "</li>").join("") +
-            "</ul></div>" +
-            '<div class="links"><a class="cta-btn primary" href="' +
-            CHATGPT +
-            '"><b>' +
-            ag.btn[0] +
-            " →</b><span>" +
-            ag.btn[1] +
-            "</span></a>" +
-            // Connecting is for families on the hosted version, who sign up
-            // through JOIN (kinlace/parent-recap#1176).
-            '<p class="note">' +
-            ag.invited +
-            "</p>" +
-            '<p class="note">' +
-            ag.local +
-            "</p></div>";
-          const [ck, ch, steps, gh] = t.cta;
-          const st = START[lang];
-          document.getElementById("t-cta").innerHTML =
-            '<div><div class="mono">' +
-            ck +
-            "</div><h2>" +
-            ch +
-            '</h2><ol class="steps">' +
-            steps.map((x) => "<li>" + x + "</li>").join("") +
-            "</ol></div>" +
-            '<div class="links"><button class="cta-btn primary" type="button" data-start aria-expanded="' +
-            startOpen +
-            '" aria-controls="t-start"><b>' +
-            st.btn[0] +
-            " →</b><span>" +
-            st.btn[1] +
-            "</span></button>" +
-            '<a class="cta-btn" href="' +
-            README[lang][0] +
-            "#" +
-            README[lang][1] +
-            '"><b>' +
-            gh[0] +
-            " →</b><span>" +
-            gh[1] +
-            "</span></a></div>" +
-            '<div class="start" id="t-start"' +
-            (startOpen ? "" : " hidden") +
-            ">" +
-            '<div class="os" role="group" aria-label="Computer"><button type="button" data-os="mac" aria-pressed="' +
-            (os === "mac") +
-            '">Mac</button><button type="button" data-os="win" aria-pressed="' +
-            (os === "win") +
-            '">Windows</button></div>' +
-            "<ol>" +
-            st[os]
-              .map(
-                (x, i) =>
-                  "<li>" +
-                  x +
-                  (i === 1
-                    ? '<div class="cmd"><code id="t-line">' +
-                      LINE[os].replace(/&/g, "&amp;").replace(/</g, "&lt;") +
-                      '</code><button type="button" data-copy>' +
-                      st.copy +
-                      "</button></div>"
-                    : "") +
-                  "</li>",
-              )
-              .join("") +
-            "</ol>" +
-            (onPhone ? '<p class="note">' + st.phone + "</p>" : "") +
-            "</div>";
-          document.getElementById("t-quote").textContent = t.quote[0];
-          document.getElementById("t-quote-by").textContent = "\u2014 " + t.quote[1];
-          document.getElementById("t-fine").textContent = t.fine;
-          const LINKS = [
-            REPO,
-            REPO + "/blob/main/LICENSE",
-            "/privacy/",
-            REPO + "/issues",
-            "/about/",
-            "/contact/",
-          ];
-          document.getElementById("t-links").innerHTML = t.links
-            .map((x, i) => '<a href="' + LINKS[i] + '">' + x + "</a>")
-            .join("");
-          document
-            .querySelectorAll(".seg")
-            .forEach((b) =>
-              b.setAttribute("aria-pressed", String(b.dataset.l === lang)),
-            );
-          scr.innerHTML =
-            '<div class="island"></div>' +
-            mailView(lang, "tue", "21:03", "Mei");
-          auto();
+          const card = (c, cls, href, rec) =>
+            '<div class="card ' + cls + (rec ? " rec" : "") + '"><span class="tag">' + c.tag + "</span><h3>" + c.title + "</h3><dl>" +
+            t.rows.map((r, i) => "<div><dt>" + r + "</dt><dd>" + c.vals[i] + "</dd></div>").join("") +
+            '</dl><a class="btn ' + (rec ? "fill" : "line") + '" href="' + href + '">' + c.cta + "</a></div>";
+          $("paths").innerHTML = card(t.hosted, "hosted", join(), true) + card(t.local, "local", "#install", false);
+          install();
+          $("t-readme").href = README[lang][0] + "#" + README[lang][1];
+          $("t-agBtn").href = CHATGPT;
+          $("t-facts").innerHTML = t.facts.map(([ic, h, p]) => "<li>" + I[ic] + "<p><b>" + h + "</b> " + p + "</p></li>").join("");
+          $("t-privMore").href = answer("is-it-safe");
+          $("t-mask").setAttribute("aria-label", t.slipA + " → " + t.slipB.replace(/<[^>]+>/g, ""));
+          $("t-mask").innerHTML = '<div class="slip"><small>' + t.maskA + "</small>" + t.slipA + '</div><div class="slip"><small>' + t.maskB + "</small>" + t.slipB + "</div>";
+          $("t-faq").innerHTML = t.faq.map(([q, a]) => "<details><summary>" + q + I.chev + "</summary><p>" + a + "</p></details>").join("");
+          $("f-1").textContent = t.f1;
+          $("f-1").href = join();
+          $("f-2").textContent = t.f2;
+          $("s-btn").textContent = t.prim;
+          $("s-btn").href = join();
+          const L1 = ["/privacy/", answer("is-it-safe"), answer("supported-systems"), "/about/"];
+          const L2 = [REPO, REPO + "/blob/main/LICENSE", "/terms/", "/contact/"];
+          $("t-links1").innerHTML = t.links1.map((x, i) => '<a href="' + L1[i] + '">' + x + "</a>").join("");
+          $("t-links2").innerHTML = t.links2.map((x, i) => '<a href="' + L2[i] + '">' + x + "</a>").join("");
+          document.querySelectorAll('a[href="' + YLE + '"]').forEach((a) => a.setAttribute("hreflang", "en"));
         }
         function setLang(l, remember) {
           lang = l;
           if (remember) {
-            try {
-              localStorage.setItem("pr-lang", l);
-            } catch (e) {}
+            try { localStorage.setItem("pr-lang", l); } catch (e) {}
             try {
               const u = new URL(location.href);
               u.searchParams.set("lang", l);
@@ -2074,39 +648,41 @@
           }
           render();
         }
-        document
-          .querySelectorAll(".seg")
-          .forEach((b) =>
-            b.addEventListener("click", () => setLang(b.dataset.l, true)),
-          );
-        document.getElementById("t-cta").addEventListener("click", (e) => {
-          if (e.target.closest("[data-start]")) {
-            startOpen = !startOpen;
-            render();
-            if (startOpen)
-              document.getElementById("t-start").scrollIntoView({
-                behavior: reduced ? "auto" : "smooth",
-                block: "nearest",
-              });
-            return;
-          }
+        document.querySelectorAll(".seg button[data-l]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.l, true)));
+        $("cty").addEventListener("change", (e) => { country = e.target.value; sources(T[lang]); });
+        $("note-btn").addEventListener("click", () => {
+          const n = $("note");
+          n.classList.toggle("open");
+          const open = n.classList.contains("open");
+          $("note-btn").setAttribute("aria-expanded", String(open));
+          $("note-btn").textContent = open ? T[lang].less : T[lang].more;
+        });
+        // The hero's video button jumps to the video and starts it.
+        $("c-video").addEventListener("click", (e) => {
+          e.preventDefault();
+          const video = $("vid");
+          $("demo").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+          try { history.replaceState(null, "", "#demo"); } catch (err) {}
+          const p = video.play();
+          if (p && p.catch) p.catch(() => {});
+        });
+        $("install").addEventListener("click", (e) => {
           const o = e.target.closest("[data-os]");
           if (o) {
             os = o.dataset.os;
-            render();
+            install();
+            $("install").querySelector('[data-os="' + os + '"]').focus();
             return;
           }
           const c = e.target.closest("[data-copy]");
           if (!c) return;
           const done = () => {
             c.textContent = START[lang].copied;
-            setTimeout(() => {
-              c.textContent = START[lang].copy;
-            }, 1800);
+            setTimeout(() => { c.textContent = START[lang].copy; }, 1800);
           };
           const select = () => {
             const r = document.createRange();
-            r.selectNodeContents(document.getElementById("t-line"));
+            r.selectNodeContents($("t-line"));
             const sel = getSelection();
             sel.removeAllRanges();
             sel.addRange(r);
@@ -2137,7 +713,27 @@
             l = T[n] ? n : "en";
           }
           setLang(l, false);
+          // The text is filled in above, so a link to a section (#install) lands
+          // in the right place only once it is there.
+          try {
+            const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (target) target.scrollIntoView({ behavior: "instant" });
+          } catch (e) {}
         })();
+        // On phones a sign-up bar stays at the bottom once the hero button has
+        // scrolled away, until the ways-to-start and install sections.
+        if ("IntersectionObserver" in window) {
+          let heroOut = false;
+          const ends = new Set();
+          const s = $("sticky");
+          const upd = () => s.classList.toggle("show", heroOut && ends.size === 0);
+          new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; upd(); }).observe($("c-primary"));
+          const io = new IntersectionObserver((es) => {
+            es.forEach((e) => (e.isIntersecting ? ends.add(e.target) : ends.delete(e.target)));
+            upd();
+          });
+          ["start", "install"].forEach((id) => io.observe($(id)));
+        }
       })();
     </script>
   </body>
