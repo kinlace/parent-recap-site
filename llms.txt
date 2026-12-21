@@ -95,6 +95,8 @@ Each page is in English, with Finnish (`fi/`) and Chinese (`zh/`) versions at th
 - Keeping up with Wilma, eVaka, Eepos, MyClub, school email and class WhatsApp groups: what Parent Recap reads and what the evening Brief looks like: https://parentrecap.com/answers/school-messages/
 - Is it safe? What stays on the family's computer and what the hosted version keeps, what the AI sees, held-back sensitive messages and the 30-day hosted archive: https://parentrecap.com/answers/is-it-safe/
 - Which systems are supported, on the local and the hosted version: https://parentrecap.com/answers/supported-systems/
+- The teacher only writes in Finnish: asking the school for a short summary in English, translating with care, interpreters for meetings (Opetushallitus), and the per-parent Brief in each parent's own language: https://parentrecap.com/answers/teacher-writes-in-finnish/
+- Wilma email or push notifications not arriving: where Wilma's notification settings are (browser Ilmoitusasetukset, the Wilma app's own settings) with links to Visma's Wilma help, and the evening Brief as a fallback: https://parentrecap.com/answers/wilma-notifications-not-arriving/
 
 ## Links
 
