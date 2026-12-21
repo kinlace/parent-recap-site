@@ -133,6 +133,17 @@
       .from{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;font-size:14px;line-height:19px}
       .av{width:36px;height:36px;border-radius:50%;background:var(--lamp);color:#2b2622;display:grid;place-items:center;font:700 13px var(--sans)}
       .note-in{max-height:560px;overflow:hidden;font-size:15px;line-height:23px}
+      .ban{position:absolute;top:46px;left:10px;right:10px;z-index:2;background:var(--sheet);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);padding:10px 12px;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start;font-size:13px;line-height:18px;opacity:0;transform:translateY(-130%);pointer-events:none}
+      .ban .av{width:32px;height:32px;font-size:11px}
+      .ban .bt{display:flex;justify-content:space-between;gap:8px}
+      .ban p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .note.play .ban{animation:ban 2.4s cubic-bezier(.2,.8,.2,1) .3s both}
+      .note.play .mhead,.note.play .mbody>*{animation:rise .5s ease-out both}
+      .note.play .mhead{animation-delay:2.2s}
+      .note.play .mbody>*:nth-child(1){animation-delay:2.4s}.note.play .mbody>*:nth-child(2){animation-delay:2.5s}.note.play .mbody>*:nth-child(3){animation-delay:2.6s}.note.play .mbody>*:nth-child(4){animation-delay:2.7s}.note.play .mbody>*:nth-child(5){animation-delay:2.8s}.note.play .mbody>*:nth-child(6){animation-delay:2.9s}.note.play .mbody>*:nth-child(n+7){animation-delay:3s}
+      @keyframes ban{0%{opacity:0;transform:translateY(-130%)}18%{opacity:1;transform:none}78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-130%)}}
+      @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion:reduce){.ban{display:none}.note.play .mhead,.note.play .mbody>*{animation:none}}
       .mbody{padding:14px 18px 20px}
       .note.open .note-in{max-height:none}
       .dot{width:8px;height:8px;border-radius:50%;background:var(--lamp);display:inline-block;flex:none}
@@ -280,6 +291,7 @@
         </div>
         <div>
           <article class="note" id="note">
+            <div class="ban" id="note-ban" aria-hidden="true"></div>
             <div class="note-in" id="note-in"></div>
             <div class="fade"><button type="button" id="note-btn" aria-expanded="false" aria-controls="note-in"></button></div>
           </article>
@@ -598,6 +610,7 @@
             '<p class="kid">' + b.todoH + '</p><ul class="todo">' +
             b.todo.map(([x, d]) => '<li><span class="dot"></span><span>' + x + ' <span class="due">' + d + "</span></span></li>").join("") +
             '</ul><p class="ics">' + b.ics + '</p><p class="small muted" style="margin-top:12px">' + b.foot + "</p></div>";
+          $("note-ban").innerHTML = '<span class="av">PR</span><span><span class="bt"><b>Parent Recap</b><span class="muted">' + b.time + "</span></span><p>" + b.t + '</p><p class="muted">' + b.kids[0][1][0] + "</p></span>";
           $("note-btn").textContent = $("note").classList.contains("open") ? t.less : t.more;
           $("cty-chev").innerHTML = I.chev;
           $("cty").innerHTML = Object.entries(t.countries).map(([k, v]) => '<option value="' + k + '"' + (k === country ? " selected" : "") + ">" + v + "</option>").join("");
@@ -647,6 +660,10 @@
             } catch (e) {}
           }
           render();
+          if (!reduced) {
+            $("note").classList.add("play");
+            setTimeout(() => $("note").classList.remove("play"), 4200);
+          }
         }
         document.querySelectorAll(".seg button[data-l]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.l, true)));
         $("cty").addEventListener("change", (e) => { country = e.target.value; sources(T[lang]); });
