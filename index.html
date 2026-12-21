@@ -101,6 +101,17 @@
       .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden}
       .seg button{white-space:nowrap;font:inherit;font-size:14px;background:none;border:0;color:var(--ink);min-height:44px;padding:0 10px;cursor:pointer}
       .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+      .seg{overflow:visible}
+      .seg>button:first-child{border-radius:9px 0 0 9px}
+      .more{position:relative;border-left:1px solid var(--line-strong)}
+      .more summary{list-style:none;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;cursor:pointer;font-size:14px;border-radius:0 9px 9px 0}
+      .more summary::-webkit-details-marker{display:none}
+      .more.cur summary{background:var(--ink);color:var(--paper)}
+      .more summary svg{width:16px;height:16px;display:block}
+      .more-panel{position:absolute;right:-1px;top:calc(100% + 6px);z-index:20;width:min(300px,calc(100vw - 32px));background:var(--sheet);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--lift-2);padding:8px 14px 12px;display:grid;gap:6px}
+      .more-panel button{justify-self:start;font:inherit;font-size:15px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line-strong);background:none;color:var(--ink);cursor:pointer}
+      .more-panel button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+      #brief-langs{line-height:24px;color:var(--ink-2)}
       .seg button:focus-visible{outline-offset:-3px}
       /* buttons */
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:10px;font:600 17px/24px var(--sans);text-decoration:none;text-align:center;cursor:pointer;transition:background .15s ease-out,border-color .15s ease-out;border:1.5px solid transparent}
@@ -316,7 +327,12 @@
         <span>Parent Recap</span></a>
       <nav class="nav"><a href="#how" id="n-how"></a><a href="#privacy" id="n-priv"></a><a href="#faq" id="n-faq"></a></nav>
       <div class="seg" role="group" aria-label="Language">
-        <button type="button" data-l="fi" lang="fi">Suomi</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="zh" lang="zh-Hans">中文</button>
+        <button type="button" data-l="fi" lang="fi">Suomi</button><button type="button" data-l="en" lang="en">English</button>
+        <details class="more" id="more"><summary aria-label="More languages"><span id="more-icon"></span><span id="more-cur"></span><span id="more-chev"></span></summary>
+          <div class="more-panel"><button type="button" data-l="zh" lang="zh-Hans">中文</button>
+            <p class="small muted" id="t-alsoBrief"></p>
+            <p class="small" id="brief-langs"><span lang="ru">Русский</span> · <span lang="uk">Українська</span> · <span lang="ar" dir="rtl">العربية</span> · <span lang="et">Eesti</span> · <span lang="so">Soomaali</span> · <span lang="fa" dir="rtl">فارسی</span> · <span lang="tr">Türkçe</span> · <span lang="ckb" dir="rtl">کوردی</span> · <span lang="kmr">Kurdî</span> · <span lang="vi">Tiếng Việt</span> · <span lang="sq">Shqip</span> · <span lang="sv">Svenska</span> · <span lang="es">Español</span></p>
+          </div></details>
       </div>
     </div></header>
 
@@ -493,6 +509,7 @@
           arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
           lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
           eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.9 9.9 0 0112 6c5 0 8.5 4 9.5 6a12.6 12.6 0 01-2.7 3.4M6.6 6.6C4.6 7.9 3.2 9.9 2.5 12c1 2 4.5 6 9.5 6 1.8 0 3.3-.5 4.6-1.2M9.9 9.9a3 3 0 004.2 4.2"/></svg>',
+          globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
           chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
         };
         // Supported systems per country; only Finland so far.
@@ -527,7 +544,7 @@
             privLimit: "It reduces what the AI sees. It’s not a guarantee.", privMore: "Is it safe? The full answer →",
             maskA: "What the school sent", maskB: "What the AI sees", slipA: "Teacher Virtanen: Aino forgot her PE kit. Call me on 040 123 4567.", slipB: '<span class="ph">[Teacher A]</span>: <span class="ph">[Kid A]</span> forgot her PE kit. Call me on <span class="ph">[phone 1]</span>.',
             agH: "Ask in ChatGPT with our plugin", agP: "Add the Parent Recap plugin to ChatGPT and ask “What does Aino need tomorrow?” It answers from your Briefs. For the hosted version.", agBtn: "Add the ChatGPT plugin →",
-            faqH: "Questions", faq: [["What does it cost?", "Nothing. The computer version uses your own Claude or ChatGPT, and ChatGPT Free works."], ["Is it safe to give it my Wilma login?", "It only reads. On your computer the password never leaves it. The full answer covers hosted too."], ["Which schools and systems?", "Wilma in every Finnish city that uses it, plus eVaka, Eepos, MyClub, Gmail and WhatsApp groups."], ["Which languages?", "Finnish, English and Chinese. Each parent picks their own."], ["Can’t ChatGPT just read Wilma itself?", "It can’t sign in to Wilma every evening. Parent Recap does that and hands it a clean summary."], ["Does it read the class WhatsApp group?", "Computer version only, and only the groups you pick."], ["What if a Brief gets something wrong?", "Tap “this is wrong” in the Brief. Each Brief also lists what it read."]],
+            alsoBrief: "Your Brief can also come in these languages, not yet checked by native speakers:", faqH: "Questions", faq: [["What does it cost?", "Nothing. The computer version uses your own Claude or ChatGPT, and ChatGPT Free works."], ["Is it safe to give it my Wilma login?", "It only reads. On your computer the password never leaves it. The full answer covers hosted too."], ["Which schools and systems?", "Wilma in every Finnish city that uses it, plus eVaka, Eepos, MyClub, Gmail and WhatsApp groups."], ["Which languages?", "Finnish, English and Chinese, checked by native speakers. Also Russian, Ukrainian, Arabic, Estonian, Somali, Persian, Turkish, Kurdish, Vietnamese, Albanian, Swedish and Spanish, not yet checked. Each parent picks their own."], ["Can’t ChatGPT just read Wilma itself?", "It can’t sign in to Wilma every evening. Parent Recap does that and hands it a clean summary."], ["Does it read the class WhatsApp group?", "Computer version only, and only the groups you pick."], ["What if a Brief gets something wrong?", "Tap “this is wrong” in the Brief. Each Brief also lists what it read."]],
             finalH: "Tonight, one email instead of all those apps.", f1: "Sign up free", f2: "Run it on your computer",
             fine: "By Kinlace. The households, names and messages in the examples are made up.",
             links1: ["Privacy", "Is it safe?", "Supported systems", "About"], links2: ["Source code", "MIT license", "Terms", "Contact"],
@@ -558,7 +575,7 @@
             privLimit: "Tämä vähentää sitä, mitä tekoäly näkee, mutta ei takaa mitään.", privMore: "Onko se turvallinen? Koko vastaus →",
             maskA: "Mitä koulu lähetti", maskB: "Mitä tekoäly näkee", slipA: "Opettaja Virtanen: Aino unohti liikuntavarusteensa. Soita minulle numeroon 040 123 4567.", slipB: '<span class="ph">[Opettaja A]</span>: <span class="ph">[Lapsi A]</span> unohti liikuntavarusteensa. Soita minulle numeroon <span class="ph">[puhelin 1]</span>.',
             agH: "Kysy ChatGPT:ltä lisäosamme avulla", agP: "Lisää Parent Recap -lisäosa ChatGPT:hen ja kysy: ”Mitä Aino tarvitsee huomenna?” Se vastaa koosteidesi pohjalta. Ylläpidetylle versiolle.", agBtn: "Lisää ChatGPT-lisäosa →",
-            faqH: "Kysymykset", faq: [["Mitä se maksaa?", "Ei mitään. Tietokoneversio käyttää omaa Claudeasi tai ChatGPT:täsi, ja ilmainen ChatGPT riittää."], ["Onko turvallista antaa sille Wilma-tunnukset?", "Se vain lukee. Omalla koneella salasana ei koskaan lähde koneelta. Koko vastaus kertoo myös ylläpidetystä versiosta."], ["Mitä kouluja ja järjestelmiä se tukee?", "Wilmaa jokaisessa sitä käyttävässä kaupungissa, lisäksi eVakaa, Eeposta, MyClubia, Gmailia ja WhatsApp-ryhmiä."], ["Millä kielillä?", "Suomeksi, englanniksi ja kiinaksi. Kumpikin vanhempi valitsee oman kielensä."], ["Eikö ChatGPT voi itse lukea Wilmaa?", "Se ei voi kirjautua Wilmaan joka ilta. Parent Recap tekee sen ja antaa sille siistin yhteenvedon."], ["Lukeeko se luokan WhatsApp-ryhmää?", "Vain tietokoneversiossa, ja vain valitsemiasi ryhmiä."], ["Entä jos koosteessa on virhe?", "Napauta koosteessa ”Tämä on väärin”. Jokainen kooste kertoo myös, mitä se luki."]],
+            alsoBrief: "Koosteen saa myös näillä kielillä, joita äidinkieliset eivät ole vielä tarkistaneet:", faqH: "Kysymykset", faq: [["Mitä se maksaa?", "Ei mitään. Tietokoneversio käyttää omaa Claudeasi tai ChatGPT:täsi, ja ilmainen ChatGPT riittää."], ["Onko turvallista antaa sille Wilma-tunnukset?", "Se vain lukee. Omalla koneella salasana ei koskaan lähde koneelta. Koko vastaus kertoo myös ylläpidetystä versiosta."], ["Mitä kouluja ja järjestelmiä se tukee?", "Wilmaa jokaisessa sitä käyttävässä kaupungissa, lisäksi eVakaa, Eeposta, MyClubia, Gmailia ja WhatsApp-ryhmiä."], ["Millä kielillä?", "Suomeksi, englanniksi ja kiinaksi, äidinkielisten tarkistamina. Lisäksi venäjäksi, ukrainaksi, arabiaksi, viroksi, somaliksi, persiaksi, turkiksi, kurdiksi, vietnamiksi, albaniaksi, ruotsiksi ja espanjaksi, joita ei ole vielä tarkistettu. Kumpikin vanhempi valitsee oman kielensä."], ["Eikö ChatGPT voi itse lukea Wilmaa?", "Se ei voi kirjautua Wilmaan joka ilta. Parent Recap tekee sen ja antaa sille siistin yhteenvedon."], ["Lukeeko se luokan WhatsApp-ryhmää?", "Vain tietokoneversiossa, ja vain valitsemiasi ryhmiä."], ["Entä jos koosteessa on virhe?", "Napauta koosteessa ”Tämä on väärin”. Jokainen kooste kertoo myös, mitä se luki."]],
             finalH: "Tästä illasta alkaen yksi sähköposti kaikkien sovellusten sijaan.", f1: "Rekisteröidy maksutta", f2: "Käytä omalla tietokoneellasi",
             fine: "Tekijä: Kinlace. Esimerkkien perheet, nimet ja viestit ovat keksittyjä.",
             links1: ["Yksityisyys", "Onko se turvallinen?", "Tuetut järjestelmät", "Tietoa meistä"], links2: ["Lähdekoodi", "MIT-lisenssi", "Käyttöehdot", "Yhteystiedot"],
@@ -589,7 +606,7 @@
             privLimit: "这能减少 AI 看到的内容，但不是保证。", privMore: "安全吗？看完整回答 →",
             maskA: "学校发来的", maskB: "AI 看到的", slipA: "Virtanen 老师：Aino 忘了带体育课的衣服，请打 040 123 4567 联系我。", slipB: '<span class="ph">[老师 A]</span>：<span class="ph">[孩子 A]</span> 忘了带体育课的衣服，请打 <span class="ph">[电话 1]</span> 联系我。',
             agH: "装上 ChatGPT 插件，直接问", agP: "在 ChatGPT 里加上 Parent Recap 插件，问「Aino 明天要带什么？」，它从你的日报里找答案。托管版可用。", agBtn: "添加 ChatGPT 插件 →",
-            faqH: "常见问题", faq: [["要钱吗？", "不要钱。电脑版用你自己的 Claude 或 ChatGPT，ChatGPT 免费版就行。"], ["把 Wilma 账号给它安全吗？", "它只读。电脑版的密码不离开你的电脑，托管版看完整回答。"], ["支持哪些学校和系统？", "芬兰所有用 Wilma 的城市，还有 eVaka、Eepos、MyClub、Gmail 和 WhatsApp 家长群。"], ["支持哪些语言？", "芬兰语、英语、中文，每位家长选自己的。"], ["ChatGPT 自己不能读 Wilma 吗？", "它没法每晚自己登录 Wilma。Parent Recap 负责这一步，再把整理好的内容交给它。"], ["会读班级家长群吗？", "电脑版会，只读你选的群。"], ["日报写错了怎么办？", "点日报里的「这里写错了」。每封日报也会列出当晚读了哪些地方。"]],
+            alsoBrief: "日报还可以用这些语言写，还没请母语者审过：", faqH: "常见问题", faq: [["要钱吗？", "不要钱。电脑版用你自己的 Claude 或 ChatGPT，ChatGPT 免费版就行。"], ["把 Wilma 账号给它安全吗？", "它只读。电脑版的密码不离开你的电脑，托管版看完整回答。"], ["支持哪些学校和系统？", "芬兰所有用 Wilma 的城市，还有 eVaka、Eepos、MyClub、Gmail 和 WhatsApp 家长群。"], ["支持哪些语言？", "芬兰语、英语、中文，都请母语者审过。另外还能用俄语、乌克兰语、阿拉伯语、爱沙尼亚语、索马里语、波斯语、土耳其语、库尔德语、越南语、阿尔巴尼亚语、瑞典语和西班牙语，这些还没请母语者审过。每位家长选自己的。"], ["ChatGPT 自己不能读 Wilma 吗？", "它没法每晚自己登录 Wilma。Parent Recap 负责这一步，再把整理好的内容交给它。"], ["会读班级家长群吗？", "电脑版会，只读你选的群。"], ["日报写错了怎么办？", "点日报里的「这里写错了」。每封日报也会列出当晚读了哪些地方。"]],
             finalH: "从今晚起，一封邮件代替一堆 App。", f1: "免费注册", f2: "装在自己电脑上",
             fine: "Kinlace 出品。示例里的家庭、名字和消息都是虚构的。",
             links1: ["隐私", "安全吗？", "支持的系统", "关于我们"], links2: ["源代码", "MIT 协议", "使用条款", "联系我们"],
@@ -642,6 +659,11 @@
           const t = T[lang];
           document.documentElement.lang = HTML_LANG[lang];
           document.querySelectorAll(".seg button[data-l]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+          $("more-icon").innerHTML = I.globe;
+          $("more-chev").innerHTML = I.chev;
+          $("more-cur").textContent = lang === "zh" ? "中文" : "";
+          $("more").classList.toggle("cur", lang === "zh");
+          $("t-alsoBrief").textContent = t.alsoBrief;
           ["n-how", "n-priv", "n-faq"].forEach((id, i) => ($(id).textContent = t.nav[i]));
           ["press", "eyebrow", "h1", "lede", "micro", "video", "cap", "srcH", "cty", "whyH", "whyP", "quote", "quoteBy", "press2", "howH", "vid", "startH", "startP", "instH", "instP", "instNeed", "readme", "privH", "privLimit", "privMore", "agH", "agP", "agBtn", "faqH", "finalH", "fine"]
             .forEach((k) => ($("t-" + k).textContent = t[k]));
@@ -713,7 +735,9 @@
           }
           render();
         }
-        document.querySelectorAll(".seg button[data-l]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.l, true)));
+        document.querySelectorAll(".seg button[data-l]").forEach((b) => b.addEventListener("click", () => { setLang(b.dataset.l, true); $("more").open = false; }));
+        document.addEventListener("click", (e) => { if (!$("more").contains(e.target)) $("more").open = false; });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("more").open = false; });
         $("cty").addEventListener("change", (e) => { country = e.target.value; sources(T[lang]); });
         $("note-btn").addEventListener("click", () => {
           const n = $("note");
