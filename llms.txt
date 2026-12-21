@@ -104,6 +104,7 @@ Each page is in English, with Finnish (`fi/`) and Chinese (`zh/`) versions at th
 - Privacy summary: https://parentrecap.com/privacy/
 - Security and privacy in full: https://github.com/kinlace/parent-recap/blob/main/SECURITY.md
 - About and publisher (VigorMinds Oy, Espoo): https://parentrecap.com/about/
+- Press page (facts, coverage, media files): https://parentrecap.com/press/
 - Contact: https://parentrecap.com/contact/ (email hello@parentrecap.com)
 - Sources and how to set each up: https://github.com/kinlace/parent-recap/blob/main/docs/sources.md
 - Changelog: https://github.com/kinlace/parent-recap/blob/main/CHANGELOG.md
