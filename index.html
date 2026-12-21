@@ -774,13 +774,28 @@
         if ("IntersectionObserver" in window && !reduced) {
           const once = (el, cls, play) => {
             el.classList.add(cls);
-            const io = new IntersectionObserver((es) => {
-              if (!es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.4)) return;
+            let done = false;
+            const go = () => {
+              if (done) return;
+              done = true;
               io.disconnect();
+              removeEventListener("scroll", check);
               el.classList.remove(cls);
               play();
+            };
+            // Backstop for webviews that throttle IntersectionObserver: check the
+            // element's position on scroll and shortly after load, too.
+            const check = () => {
+              const r = el.getBoundingClientRect();
+              const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+              if (seen >= Math.min(r.height, innerHeight) * 0.4) go();
+            };
+            const io = new IntersectionObserver((es) => {
+              if (es.some((e) => e.isIntersecting && e.intersectionRatio >= 0.4)) go();
             }, { threshold: 0.4 });
             io.observe(el);
+            addEventListener("scroll", check, { passive: true });
+            setTimeout(check, 1500);
           };
           once($("note"), "wait", () => {
             $("note").classList.add("play");
