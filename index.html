@@ -52,7 +52,7 @@
       :root{
         --paper:#f4eee3;--paper-2:#ebe3d3;--sheet:#fffdf8;--ink:#2b2622;--ink-2:#4a423a;--muted:#665b50;
         --line:#ddd2c0;--line-strong:#8f8371;--lamp:#efa24a;--accent:#96500c;--on-accent:#fffdf8;
-        --dusk:#22384f;--on-dusk:#f4eee3;--bezel:#2b2622;--good:#256b4a;--focus:#22384f;--chip:#ebe3d3;
+        --dusk:#22384f;--on-dusk:#f4eee3;--bezel:#2b2622;--good:#256b4a;--focus:#22384f;--chip:#ebe3d3;--t1:#3f5f86;--t2:#2f7f7a;--t3:#c2693d;--t4:#7b5c99;--t5:#4c8a52;--t6:#a8475a;--badge:#dc3d2a;--tile-shade:rgba(43,38,34,.14);
         --lift-1:0 1px 2px rgba(43,38,34,.08);--lift-2:0 1px 2px rgba(43,38,34,.08),0 18px 40px -20px rgba(43,38,34,.35);
         --serif:ui-serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;
         --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
@@ -63,11 +63,11 @@
       @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
         --paper:#12161c;--paper-2:#0c0f14;--sheet:#1b212a;--ink:#ece6da;--ink-2:#c9c2b6;--muted:#a09a8f;
         --line:#2c343f;--line-strong:#6f7a88;--accent:#efa24a;--on-accent:#1c140a;--dusk:#0c0f14;--on-dusk:#ece6da;--bezel:#3a4350;
-        --good:#6cc59a;--focus:#efa24a;--chip:#232a34;--lift-1:none;--lift-2:none;--glow:color-mix(in srgb,var(--lamp) 14%,transparent);color-scheme:dark}}
+        --good:#6cc59a;--focus:#efa24a;--chip:#232a34;--t1:#5b7fae;--t2:#3f9c96;--t3:#d0804f;--t4:#9478b5;--t5:#5fa267;--t6:#c06478;--badge:#ee5540;--tile-shade:rgba(0,0,0,.4);--lift-1:none;--lift-2:none;--glow:color-mix(in srgb,var(--lamp) 14%,transparent);color-scheme:dark}}
       :root[data-theme="dark"]{
         --paper:#12161c;--paper-2:#0c0f14;--sheet:#1b212a;--ink:#ece6da;--ink-2:#c9c2b6;--muted:#a09a8f;
         --line:#2c343f;--line-strong:#6f7a88;--accent:#efa24a;--on-accent:#1c140a;--dusk:#0c0f14;--on-dusk:#ece6da;--bezel:#3a4350;
-        --good:#6cc59a;--focus:#efa24a;--chip:#232a34;--lift-1:none;--lift-2:none;--glow:color-mix(in srgb,var(--lamp) 14%,transparent);color-scheme:dark}
+        --good:#6cc59a;--focus:#efa24a;--chip:#232a34;--t1:#5b7fae;--t2:#3f9c96;--t3:#d0804f;--t4:#9478b5;--t5:#5fa267;--t6:#c06478;--badge:#ee5540;--tile-shade:rgba(0,0,0,.4);--lift-1:none;--lift-2:none;--glow:color-mix(in srgb,var(--lamp) 14%,transparent);color-scheme:dark}
       *{box-sizing:border-box}
       html{scroll-behavior:smooth}
       body{margin:0;background:var(--paper);color:var(--ink);font:17px/26px var(--sans);-webkit-font-smoothing:antialiased}
@@ -181,22 +181,37 @@
       blockquote{margin:0;font-family:var(--serif);font-size:22px;line-height:31px;border-left:3px solid var(--lamp);padding-left:18px}
       :lang(zh) blockquote{font-family:var(--sans)}
       .apps{grid-column:1/-1;margin:0 auto;width:100%;max-width:640px}
-      .apps svg{display:block;width:100%;height:auto;overflow:visible;font:13px var(--sans)}
-      .apps .v{display:none}
-      .apps .chip rect{fill:var(--sheet);stroke:var(--line-strong);stroke-width:1}
-      .apps .chip text{fill:var(--ink-2);text-anchor:middle;dominant-baseline:central}
-      .apps .wire{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:1}
-      .apps .env{fill:var(--sheet);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
-      .apps .lamp{fill:var(--lamp)}
-      .apps.wait .chip,.apps.wait .lamp{opacity:0}
+      .apps svg{display:block;width:100%;height:auto;overflow:visible;font:14px var(--sans)}
+      .apps .d{position:absolute;width:0;height:0}
+      .apps .v{display:none;font-size:13px}
+      .apps .h{--dx:-36px;--dy:0px}.apps .v{--dx:0px;--dy:-28px}
+      .a-sh{fill:var(--tile-shade)}
+      .a-gl{fill:none;stroke:#fffdf8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+      .a-gf{fill:#fffdf8}
+      .a-lb{fill:var(--ink-2);text-anchor:middle}
+      .a-br{fill:var(--badge);stroke:var(--paper);stroke-width:2}
+      .a-bt{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central}
+      .apps .bd{transform-box:fill-box;transform-origin:center}
+      .a-mr{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:4 4}
+      .a-mp{fill:none;stroke:var(--line-strong);stroke-width:2;stroke-linecap:round}
+      .a-pr{fill:var(--sheet);stroke:var(--line);stroke-width:1}
+      .a-pt{fill:var(--ink);dominant-baseline:central}
+      .apps .wire{fill:none;stroke:var(--line-strong);stroke-width:1.25;stroke-dasharray:1;opacity:.45}
+      .apps .env{fill:var(--sheet);stroke:var(--ink);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+      .apps .glow{fill:var(--glow)}
+      .apps .lamp{fill:var(--lamp);stroke:var(--paper);stroke-width:2}
+      .apps .at{fill:var(--muted);text-anchor:middle;font-variant-numeric:tabular-nums}
+      .apps.wait .chip,.apps.wait .pill,.apps.wait .bd,.apps.wait .calm{opacity:0}
       .apps.wait .wire{stroke-dashoffset:1}
-      .apps.go .chip{animation:rise .4s ease-out both}
-      .apps.go .wire{animation:draw .5s ease-out both}
-      .apps.go .lamp{animation:fadein .3s ease-out 1.1s both}
-      .apps.go .chip:nth-of-type(2){animation-delay:.08s}.apps.go .chip:nth-of-type(3){animation-delay:.16s}.apps.go .chip:nth-of-type(4){animation-delay:.24s}.apps.go .chip:nth-of-type(5){animation-delay:.32s}
-      .apps.go .wire{animation-delay:.4s}.apps.go .wire:nth-of-type(2){animation-delay:.44s}.apps.go .wire:nth-of-type(3){animation-delay:.48s}.apps.go .wire:nth-of-type(4){animation-delay:.52s}.apps.go .wire:nth-of-type(5){animation-delay:.56s}
+      .apps.go .chip{animation:rise .35s ease-out calc(var(--i)*.05s) both}
+      .apps.go .bd{animation:pop .3s cubic-bezier(.3,1.5,.6,1) calc(.45s + var(--i)*.05s) both}
+      .apps.go .wire{animation:draw .5s ease-out calc(.55s + var(--i)*.04s) both}
+      .apps.go .pill{animation:drift .45s ease-out calc(.65s + var(--i)*.09s) both}
+      .apps.go .calm{animation:fadein .35s ease-out 1.3s both}
       @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
       @keyframes fadein{from{opacity:0}to{opacity:1}}
+      @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+      @keyframes drift{from{opacity:0;transform:translate(var(--dx),var(--dy))}to{opacity:1;transform:none}}
       @media (max-width:560px){.apps .h{display:none}.apps .v{display:block;max-width:360px;margin-inline:auto}}
       /* steps + video */
       .steps{list-style:none;padding:0;margin:0;display:grid;gap:0}
@@ -344,8 +359,9 @@
           <a class="press" href="https://yle.fi/a/74-20262731" target="_blank" rel="noopener"><span class="yle">yle</span><span class="u" id="t-press2"></span></a>
         </figure>
         <div class="apps" id="apps">
-          <svg class="h" viewBox="0 0 640 120" role="img" aria-label=""><g><path class="wire" pathLength="1" d="M100 24C380 24 440 60 560 60"/><path class="wire" pathLength="1" d="M212 38C380 38 440 60 560 60"/><path class="wire" pathLength="1" d="M106 62C380 62 440 60 560 60"/><path class="wire" pathLength="1" d="M216 80C380 80 440 60 560 60"/><path class="wire" pathLength="1" d="M98 100C380 100 440 60 560 60"/></g><g><g class="chip"><g transform="rotate(-4 56 24)"><rect x="12" y="8" width="88" height="32" rx="8"/><text x="56" y="24">Wilma</text></g></g><g class="chip"><g transform="rotate(5 168 38)"><rect x="124" y="22" width="88" height="32" rx="8"/><text x="168" y="38">eVaka</text></g></g><g class="chip"><g transform="rotate(2 62 62)"><rect x="18" y="46" width="88" height="32" rx="8"/><text x="62" y="62">MyClub</text></g></g><g class="chip"><g transform="rotate(-3 172 80)"><rect x="128" y="64" width="88" height="32" rx="8"/><text x="172" y="80">Eepos</text></g></g><g class="chip"><g transform="rotate(4 54 100)"><rect x="10" y="84" width="88" height="32" rx="8"/><text x="54" y="100">WhatsApp</text></g></g></g><rect class="env" x="560" y="40" width="56" height="40" rx="5"/><path class="env" d="M562 43L588 62L614 43" style="fill:none"/><circle class="lamp" cx="616" cy="40" r="4"/></svg>
-          <svg class="v" viewBox="0 0 320 220" role="img" aria-label=""><g><path class="wire" pathLength="1" d="M60 40C60 130 160 130 160 168"/><path class="wire" pathLength="1" d="M160 40C160 130 160 130 160 168"/><path class="wire" pathLength="1" d="M260 40C260 130 160 130 160 168"/><path class="wire" pathLength="1" d="M110 84C110 130 160 130 160 168"/><path class="wire" pathLength="1" d="M210 84C210 130 160 130 160 168"/></g><g><g class="chip"><g transform="rotate(-4 60 24)"><rect x="16" y="8" width="88" height="32" rx="8"/><text x="60" y="24">Wilma</text></g></g><g class="chip"><g transform="rotate(3 160 24)"><rect x="116" y="8" width="88" height="32" rx="8"/><text x="160" y="24">eVaka</text></g></g><g class="chip"><g transform="rotate(-2 260 24)"><rect x="216" y="8" width="88" height="32" rx="8"/><text x="260" y="24">MyClub</text></g></g><g class="chip"><g transform="rotate(5 110 68)"><rect x="66" y="52" width="88" height="32" rx="8"/><text x="110" y="68">Eepos</text></g></g><g class="chip"><g transform="rotate(-3 210 68)"><rect x="166" y="52" width="88" height="32" rx="8"/><text x="210" y="68">WhatsApp</text></g></g></g><rect class="env" x="132" y="168" width="56" height="40" rx="5"/><path class="env" d="M134 171L160 190L186 171" style="fill:none"/><circle class="lamp" cx="188" cy="168" r="4"/></svg>
+          <svg class="d" aria-hidden="true"><defs><g id="ap1"><rect class="a-sh" x="-24" y="-21" width="48" height="48" rx="12"/><rect x="-24" y="-24" width="48" height="48" rx="12" fill="var(--t1)"/><path class="a-gl" d="M0-8c-4-3-9-3-13-1v17c4-2 9-2 13 1c4-3 9-3 13-1V-9c-4-2-9-2-13 1zV9"/><text class="a-lb" y="45">Wilma</text></g><g id="b1"><rect class="a-br" x="11" y="-33" width="22" height="22" rx="11"/><text class="a-bt" x="22" y="-21.5">3</text></g><g id="ap2"><rect class="a-sh" x="-24" y="-21" width="48" height="48" rx="12"/><rect x="-24" y="-24" width="48" height="48" rx="12" fill="var(--t2)"/><path class="a-gl" d="M-13 0L0-12L13 0M-9-3v13h18V-3M-3 10V3h6v7"/><text class="a-lb" y="45">eVaka</text></g><g id="b2"><rect class="a-br" x="11" y="-33" width="22" height="22" rx="11"/><text class="a-bt" x="22" y="-21.5">2</text></g><g id="ap3"><rect class="a-sh" x="-24" y="-21" width="48" height="48" rx="12"/><rect x="-24" y="-24" width="48" height="48" rx="12" fill="var(--t3)"/><path class="a-gl" d="M-6-11l-8 5l4 6l4-2v13h12V-2l4 2l4-6l-8-5c-2 3-10 3-12 0z"/><text class="a-lb" y="45">MyClub</text></g><g id="b3"><rect class="a-br" x="11" y="-33" width="22" height="22" rx="11"/><text class="a-bt" x="22" y="-21.5">5</text></g><g id="ap4"><rect class="a-sh" x="-24" y="-21" width="48" height="48" rx="12"/><rect x="-24" y="-24" width="48" height="48" rx="12" fill="var(--t4)"/><path class="a-gl" d="M-5 8V-9l13-3V5"/><circle class="a-gf" cx="-8.5" cy="8.5" r="4"/><circle class="a-gf" cx="4.5" cy="5.5" r="4"/><text class="a-lb" y="45">Eepos</text></g><g id="b4"><rect class="a-br" x="11" y="-33" width="22" height="22" rx="11"/><text class="a-bt" x="22" y="-21.5">1</text></g><g id="ap5"><rect class="a-sh" x="-24" y="-21" width="48" height="48" rx="12"/><rect x="-24" y="-24" width="48" height="48" rx="12" fill="var(--t5)"/><path class="a-gl" d="M-11-12h22a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H-2l-7 6v-6h-2a3 3 0 0 1-3-3V-9a3 3 0 0 1 3-3z"/><text class="a-lb" y="45">WhatsApp</text></g><g id="b5"><rect class="a-br" x="7" y="-33" width="30" height="22" rx="11"/><text class="a-bt" x="22" y="-21.5">12</text></g><g id="ap6"><rect class="a-sh" x="-24" y="-21" width="48" height="48" rx="12"/><rect x="-24" y="-24" width="48" height="48" rx="12" fill="var(--t6)"/><path class="a-gl" d="M-11-10h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-22a3 3 0 0 1-3-3V-7a3 3 0 0 1 3-3zM-13-7L0 3L13-7"/><text class="a-lb" y="45">Gmail</text></g><g id="b6"><rect class="a-br" x="11" y="-33" width="22" height="22" rx="11"/><text class="a-bt" x="22" y="-21.5">4</text></g><g id="ap7"><rect class="a-mr" x="-23" y="-23" width="46" height="46" rx="12"/><path class="a-mp" d="M-7 0H7M0-7V7"/></g><g id="pl1"><rect class="a-pr" y="-14" width="100" height="28" rx="14"/><circle cx="15" r="4.5" fill="var(--t1)"/><text class="a-pt" x="26">Retkilupa</text></g><g id="pl2"><rect class="a-pr" y="-14" width="108" height="28" rx="14"/><circle cx="15" r="4.5" fill="var(--t6)"/><text class="a-pt" x="26">Koe siirtyy</text></g><g id="pl3"><rect class="a-pr" y="-14" width="142" height="28" rx="14"/><circle cx="15" r="4.5" fill="var(--t5)"/><text class="a-pt" x="26">Leivonnaiset pe</text></g><g id="pl4"><rect class="a-pr" y="-14" width="142" height="28" rx="14"/><circle cx="15" r="4.5" fill="var(--t3)"/><text class="a-pt" x="26">Ottelu klo 10.30</text></g></defs></svg>
+          <svg class="h" viewBox="0 0 640 184" role="img" aria-label=""><path class="wire" pathLength="1" style="--i:0" d="M314 26C446 26 444 84 526 84"/><path class="wire" pathLength="1" style="--i:1" d="M380 68C512 68 444 84 526 84"/><path class="wire" pathLength="1" style="--i:2" d="M300 112C432 112 444 84 526 84"/><path class="wire" pathLength="1" style="--i:3" d="M350 154C482 154 444 84 526 84"/><g class="chip" style="--i:0"><use href="#ap1" x="40" y="36"/><use class="bd" href="#b1" x="40" y="36"/></g><g class="chip" style="--i:1"><use href="#ap2" x="116" y="36"/><use class="bd" href="#b2" x="116" y="36"/></g><g class="chip" style="--i:2"><use href="#ap3" x="192" y="36"/><use class="bd" href="#b3" x="192" y="36"/></g><g class="chip" style="--i:3"><use href="#ap4" x="268" y="36"/><use class="bd" href="#b4" x="268" y="36"/></g><g class="chip" style="--i:4"><use href="#ap5" x="40" y="124"/><use class="bd" href="#b5" x="40" y="124"/></g><g class="chip" style="--i:5"><use href="#ap6" x="116" y="124"/><use class="bd" href="#b6" x="116" y="124"/></g><g class="chip" style="--i:6"><use href="#ap7" x="192" y="124"/></g><use class="pill" href="#pl1" x="326" y="26" style="--i:0"/><use class="pill" href="#pl2" x="392" y="68" style="--i:1"/><use class="pill" href="#pl3" x="312" y="112" style="--i:2"/><use class="pill" href="#pl4" x="362" y="154" style="--i:3"/><g transform="translate(574 84)"><circle class="glow calm" r="62"/><rect class="env" x="-46" y="-32" width="92" height="64" rx="8"/><path class="env" d="M-43-27L0 5L43-27" style="fill:none"/><circle class="lamp calm" cx="44" cy="-30" r="7.5"/><text class="at calm" y="56">21:03</text></g></svg>
+          <svg class="v" viewBox="0 0 320 436" role="img" aria-label=""><path class="wire" pathLength="1" style="--i:0" d="M80 198C80 296 160 266 160 332"/><path class="wire" pathLength="1" style="--i:1" d="M240 198C240 296 160 266 160 332"/><path class="wire" pathLength="1" style="--i:2" d="M81 198C81 296 160 266 160 332"/><path class="wire" pathLength="1" style="--i:3" d="M239 198C239 296 160 266 160 332"/><g class="chip" style="--i:0"><use href="#ap1" x="40" y="38"/><use class="bd" href="#b1" x="40" y="38"/></g><g class="chip" style="--i:1"><use href="#ap2" x="120" y="38"/><use class="bd" href="#b2" x="120" y="38"/></g><g class="chip" style="--i:2"><use href="#ap3" x="200" y="38"/><use class="bd" href="#b3" x="200" y="38"/></g><g class="chip" style="--i:3"><use href="#ap4" x="280" y="38"/><use class="bd" href="#b4" x="280" y="38"/></g><g class="chip" style="--i:4"><use href="#ap5" x="40" y="134"/><use class="bd" href="#b5" x="40" y="134"/></g><g class="chip" style="--i:5"><use href="#ap6" x="120" y="134"/><use class="bd" href="#b6" x="120" y="134"/></g><g class="chip" style="--i:6"><use href="#ap7" x="200" y="134"/></g><use class="pill" href="#pl1" x="30" y="214" style="--i:0"/><use class="pill" href="#pl2" x="186" y="226" style="--i:1"/><use class="pill" href="#pl3" x="10" y="264" style="--i:2"/><use class="pill" href="#pl4" x="168" y="278" style="--i:3"/><g transform="translate(160 366)"><circle class="glow calm" r="62"/><rect class="env" x="-46" y="-32" width="92" height="64" rx="8"/><path class="env" d="M-43-27L0 5L43-27" style="fill:none"/><circle class="lamp calm" cx="44" cy="-30" r="7.5"/><text class="at calm" y="56">21:03</text></g></svg>
         </div>
       </div></section>
 
@@ -497,7 +513,7 @@
             soonH: { SE: "Not in Sweden yet", NL: "Not in the Netherlands yet", OTHER: "Not in your country yet" },
             soonP: "Tell us where your kids go to school and which apps it uses. We’ll write when it works there.", soonMail: "Write to hello@parentrecap.com",
             allSys: "See every supported system →",
-            whyH: "Five apps. Mostly in Finnish.", whyP: "A trip form in Wilma, a moved match in MyClub, a bake sale in WhatsApp. Miss one and your kid has no rain gear.",
+            whyH: "Too many apps. Mostly in Finnish.", whyP: "A trip form in Wilma, a moved match in MyClub, a bake sale in WhatsApp. Miss one and your kid has no rain gear.",
             quote: "“It seems useful especially from the point of view of multilingual parents.”", quoteBy: "Sari Haapakangas, translated from Finnish", press2: "Read the Yle story",
             howH: "How it works", steps: [["Connect once", "Sign in to Wilma and pick what to read. 5–10 minutes."], ["It reads every evening", "Everything new since yesterday, minus the noise."], ["You get one email", "Per child: what’s on, what to do, by when. Calendar events attached."]], vid: "Parent Recap in one minute",
             startH: "Two ways to start. Both free.", startP: "You can switch later.",
@@ -528,7 +544,7 @@
             soonH: { SE: "Ei vielä Ruotsissa", NL: "Ei vielä Alankomaissa", OTHER: "Ei vielä sinun maassasi" },
             soonP: "Kerro meille, missä lapsesi käyvät koulua ja mitä sovelluksia koulu käyttää. Kirjoitamme, kun se toimii siellä.", soonMail: "Kirjoita osoitteeseen hello@parentrecap.com",
             allSys: "Katso kaikki tuetut järjestelmät →",
-            whyH: "Viisi sovellusta. Uusia viestejä joka päivä.", whyP: "Retkilupa Wilmassa, siirtynyt peli MyClubissa, myyjäiset WhatsAppissa. Yksi jää huomaamatta, ja lapselta puuttuvat sadevarusteet.",
+            whyH: "Liian monta sovellusta. Uusia viestejä joka päivä.", whyP: "Retkilupa Wilmassa, siirtynyt peli MyClubissa, myyjäiset WhatsAppissa. Yksi jää huomaamatta, ja lapselta puuttuvat sadevarusteet.",
             quote: "\u201dSe vaikuttaa hyödylliseltä erityisesti monikielisten vanhempien näkökulmasta.\u201d", quoteBy: "Sari Haapakangas", press2: "Lue Ylen juttu (englanniksi)",
             howH: "Näin se toimii", steps: [["Yhdistä kerran", "Kirjaudu Wilmaan ja valitse, mitä luetaan. 5–10 minuuttia."], ["Se lukee joka ilta", "Kaiken uuden edellisen illan jälkeen, ilman turhia viestejä."], ["Saat yhden sähköpostin", "Lapsikohtaisesti: mitä on tulossa, mitä pitää tehdä ja mihin mennessä. Kalenteritapahtumat liitteenä."]], vid: "Parent Recap minuutissa (englanniksi)",
             startH: "Kaksi tapaa aloittaa. Molemmat maksuttomia.", startP: "Voit vaihtaa myöhemmin.",
@@ -559,7 +575,7 @@
             soonH: { SE: "瑞典还不支持", NL: "荷兰还不支持", OTHER: "你所在的国家还不支持" },
             soonP: "告诉我们孩子在哪上学、学校用哪些 App，支持了就通知你。", soonMail: "写信到 hello@parentrecap.com",
             allSys: "查看所有支持的系统 →",
-            whyH: "五个 App，大多是芬兰语", whyP: "Wilma 里的远足回执，MyClub 里改了时间的比赛，家长群里的义卖。漏看一条，孩子就没带雨衣。",
+            whyH: "App 太多，还大多是芬兰语", whyP: "Wilma 里的远足回执，MyClub 里改了时间的比赛，家长群里的义卖。漏看一条，孩子就没带雨衣。",
             quote: "“很实用，对多语言家庭的家长尤其友好。”", quoteBy: "Sari Haapakangas，译自芬兰语", press2: "读 Yle 的报道",
             howH: "怎么用", steps: [["连一次就好", "登录 Wilma，选好要读的内容，5 到 10 分钟。"], ["每晚自动读", "读完昨天以来的新消息，过滤掉无关的。"], ["收到一封日报", "按孩子分开：有什么事、要做什么、最晚哪天，日程附在邮件里。"]], vid: "一分钟看懂 Parent Recap",
             startH: "两种用法，都免费", startP: "以后也能换。",
@@ -670,7 +686,7 @@
           $("t-agBtn").href = CHATGPT;
           $("t-facts").innerHTML = t.facts.map(([ic, h, p]) => "<li>" + I[ic] + "<p><b>" + h + "</b> " + p + "</p></li>").join("");
           $("t-privMore").href = answer("is-it-safe");
-          document.querySelectorAll("#apps svg").forEach((svg) => svg.setAttribute("aria-label", t.whyH));
+          document.querySelectorAll("#apps svg[role]").forEach((svg) => svg.setAttribute("aria-label", t.whyH));
           $("t-mask").setAttribute("aria-label", t.slipA + " → " + t.slipB.replace(/<[^>]+>/g, ""));
           $("t-mask").innerHTML = '<div class="slip"><small>' + t.maskA + "</small>" + t.slipA + '</div><div class="slip"><small>' + t.maskB + "</small>" + t.slipB + "</div>";
           $("t-faq").innerHTML = t.faq.map(([q, a]) => "<details><summary>" + q + I.chev + "</summary><p>" + a + "</p></details>").join("");
@@ -769,7 +785,7 @@
             if (target) target.scrollIntoView({ behavior: "instant" });
           } catch (e) {}
         })();
-        // The phone's arrival and the five-apps picture each play once, when 40%
+        // The phone's arrival and the apps picture each play once, when 40%
         // of it is in view. Without IntersectionObserver, or with reduced motion,
         // both simply show their final state.
         if ("IntersectionObserver" in window && !reduced) {
