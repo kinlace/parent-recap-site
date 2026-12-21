@@ -72,6 +72,15 @@
       html{scroll-behavior:smooth}
       body{margin:0;background:var(--paper);color:var(--ink);font:17px/26px var(--sans);-webkit-font-smoothing:antialiased}
       :lang(zh) body{line-height:1.75}
+      /* Arabic script (ar, fa, ckb) and Vietnamese stack marks above and below the letters: give them room.
+         The serif fonts miss some of their letters (Vietnamese ư, ầ), so their headings use the sans. */
+      :lang(ar) body,:lang(fa) body,:lang(ckb) body{line-height:1.8}
+      :lang(vi) body{line-height:1.7}
+      :lang(ar) :is(h1,h2,h3,blockquote,.steps .n,.slip),:lang(fa) :is(h1,h2,h3,blockquote,.steps .n,.slip),:lang(ckb) :is(h1,h2,h3,blockquote,.steps .n,.slip),:lang(vi) :is(h1,h2,blockquote,.steps .n){font-family:var(--sans)}
+      :lang(ar) :is(h1,h2),:lang(fa) :is(h1,h2),:lang(ckb) :is(h1,h2),:lang(vi) :is(h1,h2){line-height:1.45}
+      :lang(ar) :is(h3,summary,.lede,blockquote,.note-in,.ban,.chips span),:lang(fa) :is(h3,summary,.lede,blockquote,.note-in,.ban,.chips span),:lang(ckb) :is(h3,summary,.lede,blockquote,.note-in,.ban,.chips span),:lang(vi) :is(h3,.ban){line-height:1.7}
+      [dir="rtl"] .hero::before{background:radial-gradient(55% 60% at 22% 40%,var(--glow),transparent 70%)}
+      [dir="rtl"] .flip{transform:scaleX(-1)}
       a{color:var(--accent);text-underline-offset:3px}
       a:hover{text-decoration-thickness:2px}
       :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -94,7 +103,7 @@
       /* header */
       header{border-bottom:1px solid var(--line)}
       header .wrap{display:flex;align-items:center;gap:16px;min-height:56px}
-      .brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink);text-decoration:none;margin-right:auto;min-height:44px}
+      .brand{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink);text-decoration:none;margin-inline-end:auto;min-height:44px}
       .brand svg{width:28px;height:28px}
       .nav{display:none;gap:24px}
       .nav a{color:var(--ink-2);text-decoration:none;font-size:15px}
@@ -102,16 +111,16 @@
       .seg button{white-space:nowrap;font:inherit;font-size:14px;background:none;border:0;color:var(--ink);min-height:44px;padding:0 10px;cursor:pointer}
       .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
       .seg{overflow:visible}
-      .seg>button:first-child{border-radius:9px 0 0 9px}
-      .more{position:relative;border-left:1px solid var(--line-strong)}
-      .more summary{list-style:none;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;cursor:pointer;font-size:14px;border-radius:0 9px 9px 0}
+      .seg>button:first-child{border-start-start-radius:9px;border-end-start-radius:9px}
+      .more{position:relative;border-inline-start:1px solid var(--line-strong)}
+      .more summary{list-style:none;display:flex;align-items:center;gap:4px;min-height:44px;padding:0 10px;cursor:pointer;font-size:14px;white-space:nowrap;border-start-end-radius:9px;border-end-end-radius:9px}
       .more summary::-webkit-details-marker{display:none}
       .more.cur summary{background:var(--ink);color:var(--paper)}
       .more summary svg{width:16px;height:16px;display:block}
-      .more-panel{position:absolute;right:-1px;top:calc(100% + 6px);z-index:20;width:min(300px,calc(100vw - 32px));background:var(--sheet);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--lift-2);padding:8px 14px 12px;display:grid;gap:6px}
-      .more-panel button{justify-self:start;font:inherit;font-size:15px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line-strong);background:none;color:var(--ink);cursor:pointer}
+      .more-panel{position:absolute;inset-inline-end:-1px;top:calc(100% + 6px);z-index:20;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;background:var(--sheet);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--lift-2);padding:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      .more-panel button{font:inherit;font-size:15px;line-height:1.5;text-align:center;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line-strong);background:none;color:var(--ink);cursor:pointer}
       .more-panel button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-      #brief-langs{line-height:24px;color:var(--ink-2)}
+      .ainote{border-bottom:1px solid var(--line);padding-block:8px}
       .seg button:focus-visible{outline-offset:-3px}
       /* buttons */
       .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:10px;font:600 17px/24px var(--sans);text-decoration:none;text-align:center;cursor:pointer;transition:background .15s ease-out,border-color .15s ease-out;border:1.5px solid transparent}
@@ -164,7 +173,7 @@
       .dot{width:8px;height:8px;border-radius:50%;background:var(--lamp);display:inline-block;flex:none}
       .note .kid{font-weight:700;margin-top:14px}
       .mbody>.kid:first-child{margin-top:0}
-      .note ul{margin:4px 0 0;padding-left:18px}
+      .note ul{margin:4px 0 0;padding-inline-start:18px}
       .note li{margin:3px 0}
       .todo{list-style:none;padding:0!important}
       .todo li{display:flex;gap:10px;align-items:baseline}
@@ -179,8 +188,8 @@
       .alt{background:var(--paper-2)}
       .country{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--ink-2)}
       .selwrap{position:relative;display:inline-flex;align-items:center}
-      .country select{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--sheet);color:var(--ink);padding:0 44px 0 14px;-webkit-appearance:none;appearance:none;cursor:pointer}
-      #cty-chev{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;pointer-events:none;color:var(--ink-2)}
+      .country select{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--sheet);color:var(--ink);padding-block:0;padding-inline:14px 44px;-webkit-appearance:none;appearance:none;cursor:pointer}
+      #cty-chev{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);display:flex;pointer-events:none;color:var(--ink-2)}
       #cty-chev svg{width:18px;height:18px;display:block}
       .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
       .chips li{background:var(--sheet);border-radius:10px;padding:10px 14px;border:1px solid var(--line);min-width:0}
@@ -189,9 +198,9 @@
       .soon{background:var(--sheet);border:1px dashed var(--line-strong);border-radius:14px;padding:20px}
       /* why */
       .why{display:grid;gap:32px}
-      blockquote{margin:0;font-family:var(--serif);font-size:22px;line-height:31px;border-left:3px solid var(--lamp);padding-left:18px}
+      blockquote{margin:0;font-family:var(--serif);font-size:22px;line-height:31px;border-inline-start:3px solid var(--lamp);padding-inline-start:18px}
       :lang(zh) blockquote{font-family:var(--sans)}
-      .apps{grid-column:1/-1;margin:0 auto;width:100%;max-width:640px}
+      .apps{grid-column:1/-1;margin:0 auto;width:100%;max-width:640px;direction:ltr}
       .apps svg{display:block;width:100%;height:auto;overflow:visible;font:14px var(--sans)}
       .apps .d{position:absolute;width:0;height:0}
       .apps .v{display:none;font-size:13px}
@@ -243,13 +252,13 @@
       /* install line */
       .inst{max-width:760px}
       .inst .card{gap:18px}
-      .inst ol{margin:0;padding-left:24px;display:grid;gap:14px;color:var(--ink-2);min-width:0}
+      .inst ol{margin:0;padding-inline-start:24px;display:grid;gap:14px;color:var(--ink-2);min-width:0}
       .inst ol li{min-width:0}
       .inst ol li::marker{font-family:var(--serif);font-weight:600;color:var(--accent)}
       .os{align-self:flex-start}
       .os button{padding:0 18px}
       .cmd{display:flex;gap:8px;margin-top:10px;min-width:0}
-      .cmd code{flex:1;min-width:0;white-space:pre-wrap;word-break:break-all;font:14px/1.5 var(--mono);background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink)}
+      .cmd code{flex:1;text-align:left;min-width:0;white-space:pre-wrap;word-break:break-all;font:14px/1.5 var(--mono);background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink)}
       .cmd button{flex:none;font:600 15px var(--sans);border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer}
       /* privacy */
       .dusk{background:var(--dusk);color:var(--on-dusk)}
@@ -277,7 +286,7 @@
       .final .ctas{align-items:stretch;max-width:420px;margin:24px auto 0}
       footer{background:var(--paper-2);padding-block:40px;font-size:14px;color:var(--muted)}
       footer .cols{display:grid;gap:16px}
-      footer a{color:var(--ink-2);display:inline-flex;min-height:44px;align-items:center;margin-right:16px}
+      footer a{color:var(--ink-2);display:inline-flex;min-height:44px;align-items:center;margin-inline-end:16px}
       .sticky{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:none;z-index:5}
       .sticky .btn{width:100%}
       html.phone .sticky.show{display:block}
@@ -288,6 +297,7 @@
         .hero-grid{gap:12px}
         .hero h1{line-height:1.08}
         :lang(zh) .hero h1{line-height:1.25}
+        :lang(ar) .hero h1,:lang(fa) .hero h1,:lang(ckb) .hero h1,:lang(vi) .hero h1{line-height:1.4}
         .hero-grid>.stack{display:contents}
         .hero-grid>.device{order:1;margin-block:8px}
         #t-micro,#c-alt,#t-trust{order:2}
@@ -329,12 +339,11 @@
       <div class="seg" role="group" aria-label="Language">
         <button type="button" data-l="fi" lang="fi">Suomi</button><button type="button" data-l="en" lang="en">English</button>
         <details class="more" id="more"><summary aria-label="More languages"><span id="more-icon"></span><span id="more-cur"></span><span id="more-chev"></span></summary>
-          <div class="more-panel"><button type="button" data-l="zh" lang="zh-Hans">中文</button>
-            <p class="small muted" id="t-alsoBrief"></p>
-            <p class="small" id="brief-langs"><span lang="ru">Русский</span> · <span lang="uk">Українська</span> · <span lang="ar" dir="rtl">العربية</span> · <span lang="et">Eesti</span> · <span lang="so">Soomaali</span> · <span lang="fa" dir="rtl">فارسی</span> · <span lang="tr">Türkçe</span> · <span lang="ckb" dir="rtl">کوردی</span> · <span lang="kmr">Kurdî</span> · <span lang="vi">Tiếng Việt</span> · <span lang="sq">Shqip</span> · <span lang="sv">Svenska</span> · <span lang="es">Español</span></p>
+          <div class="more-panel"><button type="button" data-l="zh" lang="zh-Hans">中文</button><button type="button" data-l="ru" lang="ru">Русский</button><button type="button" data-l="uk" lang="uk">Українська</button><button type="button" data-l="ar" lang="ar" dir="rtl">العربية</button><button type="button" data-l="et" lang="et">Eesti</button><button type="button" data-l="so" lang="so">Soomaali</button><button type="button" data-l="fa" lang="fa" dir="rtl">فارسی</button><button type="button" data-l="tr" lang="tr">Türkçe</button><button type="button" data-l="ckb" lang="ckb" dir="rtl">کوردی (سۆرانی)</button><button type="button" data-l="kmr" lang="kmr">Kurdî (Kurmancî)</button><button type="button" data-l="vi" lang="vi">Tiếng Việt</button><button type="button" data-l="sq" lang="sq">Shqip</button><button type="button" data-l="sv" lang="sv">Svenska</button><button type="button" data-l="es" lang="es">Español</button>
           </div></details>
       </div>
     </div></header>
+    <div class="ainote" id="ainote" hidden><div class="wrap"><p class="small muted" id="t-aiNote"></p></div></div>
 
     <main id="top">
       <section class="hero"><div class="wrap hero-grid">
@@ -452,6 +461,8 @@
           fi: [REPO + "/blob/main/README.fi.md", "asennus", "yksityisyys"],
           zh: [REPO + "/blob/main/README.zh-CN.md", "安装", "隐私"],
         };
+        // Languages the README and the answer pages exist in; the others link to English.
+        const DOC_LANGS = ["en", "fi", "zh"];
         // The same lines as Install in the README and docs/windows.md.
         const LINE = {
           mac: 'bash -c "$(curl -fsSL https://raw.githubusercontent.com/kinlace/parent-recap/stable/get.sh)"',
@@ -503,10 +514,101 @@
             ],
             phone: "在用手机看？请到要安装的那台电脑上打开这个页面。",
           },
+          ru: {
+            copy: "Копировать",
+            copied: "Скопировано",
+            mac: ["Откройте Терминал: нажмите ⌘ Пробел, введите Terminal и нажмите Enter.", "Вставьте эту строку и нажмите Enter:", "В браузере откроется страница настройки и проведёт вас по шагам. Не закрывайте Терминал, пока настройка не закончится."],
+            win: ["Откройте PowerShell: нажмите клавишу Windows, введите PowerShell и нажмите Enter.", "Вставьте эту строку и нажмите Enter:", "В браузере откроется страница настройки и проведёт вас по шагам. Не закрывайте PowerShell, пока настройка не закончится."],
+            phone: "Вы с телефона? Откройте эту страницу на компьютере, который будете использовать.",
+          },
+          uk: {
+            copy: "Копіювати",
+            copied: "Скопійовано",
+            mac: ["Відкрийте Термінал: натисніть ⌘ Пробіл, введіть Terminal і натисніть Enter.", "Вставте цей рядок і натисніть Enter:", "У браузері відкриється сторінка налаштування і проведе вас крок за кроком. Не закривайте Термінал, доки налаштування не завершиться."],
+            win: ["Відкрийте PowerShell: натисніть клавішу Windows, введіть PowerShell і натисніть Enter.", "Вставте цей рядок і натисніть Enter:", "У браузері відкриється сторінка налаштування і проведе вас крок за кроком. Не закривайте PowerShell, доки налаштування не завершиться."],
+            phone: "Ви з телефона? Відкрийте цю сторінку на комп’ютері, яким користуватиметеся.",
+          },
+          ar: {
+            copy: "نسخ",
+            copied: "تم النسخ",
+            mac: ["افتح تيرمينال (Terminal): اضغط ⌘ Space، واكتب Terminal ثم اضغط Enter.", "الصق هذا السطر واضغط Enter:", "تُفتح صفحة إعداد في متصفحك وترشدك. أبقِ تيرمينال مفتوحًا حتى ينتهي الإعداد."],
+            win: ["افتح PowerShell: اضغط مفتاح Windows، واكتب PowerShell ثم اضغط Enter.", "الصق هذا السطر واضغط Enter:", "تُفتح صفحة إعداد في متصفحك وترشدك. أبقِ PowerShell مفتوحًا حتى ينتهي الإعداد."],
+            phone: "على الهاتف؟ افتح هذه الصفحة على الحاسوب الذي ستستخدمه.",
+          },
+          et: {
+            copy: "Kopeeri",
+            copied: "Kopeeritud",
+            mac: ["Ava Terminal: vajuta ⌘ tühik, kirjuta Terminal ja vajuta Enter.", "Kleebi see rida ja vajuta Enter:", "Brauseris avaneb seadistusleht, mis juhendab sind. Hoia Terminal avatuna, kuni seadistamine on lõpetatud."],
+            win: ["Ava PowerShell: vajuta Windowsi klahvi, kirjuta PowerShell ja vajuta Enter.", "Kleebi see rida ja vajuta Enter:", "Brauseris avaneb seadistusleht, mis juhendab sind. Hoia PowerShell avatuna, kuni seadistamine on lõpetatud."],
+            phone: "Oled telefonis? Ava see leht arvutis, mida hakkad kasutama.",
+          },
+          so: {
+            copy: "Koobiyee",
+            copied: "Waa la koobiyeeyay",
+            mac: ["Fur Terminal: riix ⌘ Space, qor Terminal oo riix Enter.", "Ku dheji sadarkan oo riix Enter:", "Bog rakibaad ayaa ka furmaya browser-kaaga oo ku hagaya. Terminal ha xirin ilaa rakibaaddu dhammaato."],
+            win: ["Fur PowerShell: riix furaha Windows, qor PowerShell oo riix Enter.", "Ku dheji sadarkan oo riix Enter:", "Bog rakibaad ayaa ka furmaya browser-kaaga oo ku hagaya. PowerShell ha xirin ilaa rakibaaddu dhammaato."],
+            phone: "Ma taleefan baad ku jirtaa? Boggan ka fur kombiyuutarka aad isticmaali doonto.",
+          },
+          fa: {
+            copy: "کپی",
+            copied: "کپی شد",
+            mac: ["Terminal را باز کنید: ⌘ Space را بزنید، Terminal را تایپ کنید و Enter را بزنید.", "این خط را جای‌گذاری کنید و Enter را بزنید:", "یک صفحهٔ راه‌اندازی در مرورگرتان باز می‌شود و راهنمایی‌تان می‌کند. تا پایان راه‌اندازی Terminal را باز نگه دارید."],
+            win: ["PowerShell را باز کنید: کلید Windows را بزنید، PowerShell را تایپ کنید و Enter را بزنید.", "این خط را جای‌گذاری کنید و Enter را بزنید:", "یک صفحهٔ راه‌اندازی در مرورگرتان باز می‌شود و راهنمایی‌تان می‌کند. تا پایان راه‌اندازی PowerShell را باز نگه دارید."],
+            phone: "با گوشی هستید؟ این صفحه را روی کامپیوتری که استفاده خواهید کرد باز کنید.",
+          },
+          tr: {
+            copy: "Kopyala",
+            copied: "Kopyalandı",
+            mac: ["Terminal’i açın: ⌘ Boşluk’a basın, Terminal yazın ve Enter’a basın.", "Bu satırı yapıştırın ve Enter’a basın:", "Tarayıcınızda bir kurulum sayfası açılır ve size yol gösterir. Kurulum bitene kadar Terminal’i kapatmayın."],
+            win: ["PowerShell’i açın: Windows tuşuna basın, PowerShell yazın ve Enter’a basın.", "Bu satırı yapıştırın ve Enter’a basın:", "Tarayıcınızda bir kurulum sayfası açılır ve size yol gösterir. Kurulum bitene kadar PowerShell’i kapatmayın."],
+            phone: "Telefonda mısınız? Bu sayfayı kullanacağınız bilgisayarda açın.",
+          },
+          ckb: {
+            copy: "کۆپی",
+            copied: "کۆپی کرا",
+            mac: ["Terminal بکەرەوە: ⌘ Space دابگرە، Terminal بنووسە و Enter دابگرە.", "ئەم هێڵە بلکێنە و Enter دابگرە:", "پەڕەیەکی ڕێکخستن لە وێبگەڕەکەتدا دەکرێتەوە و ڕێنماییت دەکات. Terminal کراوە بهێڵەوە تا ڕێکخستن تەواو دەبێت."],
+            win: ["PowerShell بکەرەوە: دوگمەی Windows دابگرە، PowerShell بنووسە و Enter دابگرە.", "ئەم هێڵە بلکێنە و Enter دابگرە:", "پەڕەیەکی ڕێکخستن لە وێبگەڕەکەتدا دەکرێتەوە و ڕێنماییت دەکات. PowerShell کراوە بهێڵەوە تا ڕێکخستن تەواو دەبێت."],
+            phone: "بە مۆبایلیت؟ ئەم پەڕەیە لەسەر ئەو کۆمپیوتەرە بکەرەوە کە بەکاری دەهێنیت.",
+          },
+          kmr: {
+            copy: "Kopî bike",
+            copied: "Hate kopîkirin",
+            mac: ["Terminal veke: ⌘ Space bitikîne, Terminal binivîse û Enter bitikîne.", "Vê rêzê têxe û Enter bitikîne:", "Di geroka te de rûpeleke sazkirinê vedibe û rê nîşanî te dide. Heta ku sazkirin biqede Terminal negire."],
+            win: ["PowerShell veke: bişkoka Windows bitikîne, PowerShell binivîse û Enter bitikîne.", "Vê rêzê têxe û Enter bitikîne:", "Di geroka te de rûpeleke sazkirinê vedibe û rê nîşanî te dide. Heta ku sazkirin biqede PowerShell negire."],
+            phone: "Li ser telefonê yî? Vê rûpelê li ser komputera ku tu yê bi kar bînî veke.",
+          },
+          vi: {
+            copy: "Sao chép",
+            copied: "Đã sao chép",
+            mac: ["Mở Terminal: nhấn ⌘ Space, gõ Terminal rồi nhấn Enter.", "Dán dòng này và nhấn Enter:", "Một trang thiết lập sẽ mở trong trình duyệt và hướng dẫn bạn. Giữ Terminal mở cho đến khi thiết lập xong."],
+            win: ["Mở PowerShell: nhấn phím Windows, gõ PowerShell rồi nhấn Enter.", "Dán dòng này và nhấn Enter:", "Một trang thiết lập sẽ mở trong trình duyệt và hướng dẫn bạn. Giữ PowerShell mở cho đến khi thiết lập xong."],
+            phone: "Đang dùng điện thoại? Hãy mở trang này trên máy tính bạn sẽ dùng.",
+          },
+          sq: {
+            copy: "Kopjo",
+            copied: "U kopjua",
+            mac: ["Hap Terminal: shtyp ⌘ Space, shkruaj Terminal dhe shtyp Enter.", "Ngjit këtë rresht dhe shtyp Enter:", "Në shfletues hapet një faqe konfigurimi që të udhëzon. Mbaje Terminal të hapur deri sa të mbarojë konfigurimi."],
+            win: ["Hap PowerShell: shtyp tastin Windows, shkruaj PowerShell dhe shtyp Enter.", "Ngjit këtë rresht dhe shtyp Enter:", "Në shfletues hapet një faqe konfigurimi që të udhëzon. Mbaje PowerShell të hapur deri sa të mbarojë konfigurimi."],
+            phone: "Je në telefon? Hape këtë faqe në kompjuterin që do të përdorësh.",
+          },
+          sv: {
+            copy: "Kopiera",
+            copied: "Kopierat",
+            mac: ["Öppna Terminal: tryck ⌘ mellanslag, skriv Terminal och tryck Enter.", "Klistra in den här raden och tryck Enter:", "En inställningssida öppnas i webbläsaren och guidar dig. Låt Terminal vara öppen tills installationen är klar."],
+            win: ["Öppna PowerShell: tryck på Windows-tangenten, skriv PowerShell och tryck Enter.", "Klistra in den här raden och tryck Enter:", "En inställningssida öppnas i webbläsaren och guidar dig. Låt PowerShell vara öppet tills installationen är klar."],
+            phone: "På mobilen? Öppna den här sidan på datorn du ska använda.",
+          },
+          es: {
+            copy: "Copiar",
+            copied: "Copiado",
+            mac: ["Abre Terminal: pulsa ⌘ Espacio, escribe Terminal y pulsa Intro.", "Pega esta línea y pulsa Intro:", "Se abre una página de configuración en tu navegador que te guía. Deja Terminal abierto hasta que termine la configuración."],
+            win: ["Abre PowerShell: pulsa la tecla Windows, escribe PowerShell y pulsa Intro.", "Pega esta línea y pulsa Intro:", "Se abre una página de configuración en tu navegador que te guía. Deja PowerShell abierto hasta que termine la configuración."],
+            phone: "¿Estás en el móvil? Abre esta página en el ordenador que vas a usar.",
+          },
         };
         const I = {
           check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-          arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+          arrow: '<svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
           lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
           eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.9 9.9 0 0112 6c5 0 8.5 4 9.5 6a12.6 12.6 0 01-2.7 3.4M6.6 6.6C4.6 7.9 3.2 9.9 2.5 12c1 2 4.5 6 9.5 6 1.8 0 3.3-.5 4.6-1.2M9.9 9.9a3 3 0 004.2 4.2"/></svg>',
           globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>',
@@ -517,6 +619,19 @@
           en: { FI: [["Wilma", "messages, exams"], ["eVaka", "daycare notes"], ["School email", "Gmail"], ["WhatsApp", "class groups"], ["MyClub", "club calendars"], ["Eepos", "music & art school"]] },
           fi: { FI: [["Wilma", "viestit, kokeet"], ["eVaka", "päiväkodin viestit"], ["Koulun sähköposti", "Gmail"], ["WhatsApp", "luokan ryhmät"], ["MyClub", "seurojen kalenterit"], ["Eepos", "musiikki- ja taidekoulut"]] },
           zh: { FI: [["Wilma", "消息、考试"], ["eVaka", "幼儿园通知"], ["学校邮件", "Gmail"], ["WhatsApp", "班级家长群"], ["MyClub", "俱乐部日程"], ["Eepos", "音乐和艺术学校"]] },
+          ru: { FI: [["Wilma", "сообщения, контрольные"], ["eVaka", "заметки из детского сада"], ["Школьная почта", "Gmail"], ["WhatsApp", "группы класса"], ["MyClub", "календари клубов"], ["Eepos", "музыкальная и художественная школа"]] },
+          uk: { FI: [["Wilma", "повідомлення, контрольні"], ["eVaka", "нотатки з дитсадка"], ["Шкільна пошта", "Gmail"], ["WhatsApp", "групи класу"], ["MyClub", "календарі клубів"], ["Eepos", "музична й художня школа"]] },
+          ar: { FI: [["Wilma", "الرسائل، الاختبارات"], ["eVaka", "ملاحظات الروضة"], ["بريد المدرسة", "Gmail"], ["WhatsApp", "مجموعات الصفوف"], ["MyClub", "تقويمات الأندية"], ["Eepos", "مدرسة الموسيقى والفنون"]] },
+          et: { FI: [["Wilma", "sõnumid, kontrolltööd"], ["eVaka", "lasteaia teated"], ["Kooli e-post", "Gmail"], ["WhatsApp", "klassi grupid"], ["MyClub", "klubide kalendrid"], ["Eepos", "muusika- ja kunstikool"]] },
+          so: { FI: [["Wilma", "fariimo, imtixaanno"], ["eVaka", "qoraallada xannaanada"], ["Iimaylka dugsiga", "Gmail"], ["WhatsApp", "kooxaha fasalka"], ["MyClub", "kalandarrada kooxaha"], ["Eepos", "dugsiga muusikada iyo farshaxanka"]] },
+          fa: { FI: [["Wilma", "پیام‌ها، امتحان‌ها"], ["eVaka", "یادداشت‌های مهدکودک"], ["ایمیل مدرسه", "Gmail"], ["WhatsApp", "گروه‌های کلاس"], ["MyClub", "تقویم باشگاه‌ها"], ["Eepos", "مدرسهٔ موسیقی و هنر"]] },
+          tr: { FI: [["Wilma", "mesajlar, sınavlar"], ["eVaka", "kreş notları"], ["Okul e-postası", "Gmail"], ["WhatsApp", "sınıf grupları"], ["MyClub", "kulüp takvimleri"], ["Eepos", "müzik ve sanat okulu"]] },
+          ckb: { FI: [["Wilma", "نامەکان، تاقیکردنەوەکان"], ["eVaka", "تێبینییەکانی باخچەی ساوایان"], ["ئیمەیڵی قوتابخانە", "Gmail"], ["WhatsApp", "گرووپەکانی پۆل"], ["MyClub", "ساڵنامەی یانەکان"], ["Eepos", "قوتابخانەی مۆسیقا و هونەر"]] },
+          kmr: { FI: [["Wilma", "peyam, ezmûn"], ["eVaka", "notên baxçeyê zarokan"], ["E-nameya dibistanê", "Gmail"], ["WhatsApp", "komên polê"], ["MyClub", "salnameyên klubê"], ["Eepos", "dibistana muzîk û hunerê"]] },
+          vi: { FI: [["Wilma", "tin nhắn, bài kiểm tra"], ["eVaka", "ghi chú nhà trẻ"], ["Email của trường", "Gmail"], ["WhatsApp", "nhóm lớp"], ["MyClub", "lịch câu lạc bộ"], ["Eepos", "trường âm nhạc và nghệ thuật"]] },
+          sq: { FI: [["Wilma", "mesazhe, provime"], ["eVaka", "shënime nga kopshti"], ["Emaili i shkollës", "Gmail"], ["WhatsApp", "grupet e klasës"], ["MyClub", "kalendarët e klubeve"], ["Eepos", "shkolla e muzikës dhe e artit"]] },
+          sv: { FI: [["Wilma", "meddelanden, prov"], ["eVaka", "anteckningar från dagis"], ["Skolmejl", "Gmail"], ["WhatsApp", "klassgrupper"], ["MyClub", "klubbkalendrar"], ["Eepos", "musik- och konstskola"]] },
+          es: { FI: [["Wilma", "mensajes, exámenes"], ["eVaka", "notas de la guardería"], ["Correo del colegio", "Gmail"], ["WhatsApp", "grupos de clase"], ["MyClub", "calendarios de clubes"], ["Eepos", "escuela de música y arte"]] },
         };
         const T = {
           en: {
@@ -544,7 +659,7 @@
             privLimit: "It reduces what the AI sees. It’s not a guarantee.", privMore: "Is it safe? The full answer →",
             maskA: "What the school sent", maskB: "What the AI sees", slipA: "Teacher Virtanen: Aino forgot her PE kit. Call me on 040 123 4567.", slipB: '<span class="ph">[Teacher A]</span>: <span class="ph">[Kid A]</span> forgot her PE kit. Call me on <span class="ph">[phone 1]</span>.',
             agH: "Ask in ChatGPT with our plugin", agP: "Add the Parent Recap plugin to ChatGPT and ask “What does Aino need tomorrow?” It answers from your Briefs. For the hosted version.", agBtn: "Add the ChatGPT plugin →",
-            alsoBrief: "Your Brief can also come in these languages, not yet checked by native speakers:", faqH: "Questions", faq: [["What does it cost?", "Nothing. The computer version uses your own Claude or ChatGPT, and ChatGPT Free works."], ["Is it safe to give it my Wilma login?", "It only reads. On your computer the password never leaves it. The full answer covers hosted too."], ["Which schools and systems?", "Wilma in every Finnish city that uses it, plus eVaka, Eepos, MyClub, Gmail and WhatsApp groups."], ["Which languages?", "Finnish, English and Chinese, checked by native speakers. Also Russian, Ukrainian, Arabic, Estonian, Somali, Persian, Turkish, Kurdish, Vietnamese, Albanian, Swedish and Spanish, not yet checked. Each parent picks their own."], ["Can’t ChatGPT just read Wilma itself?", "It can’t sign in to Wilma every evening. Parent Recap does that and hands it a clean summary."], ["Does it read the class WhatsApp group?", "Computer version only, and only the groups you pick."], ["What if a Brief gets something wrong?", "Tap “this is wrong” in the Brief. Each Brief also lists what it read."]],
+            faqH: "Questions", faq: [["What does it cost?", "Nothing. The computer version uses your own Claude or ChatGPT, and ChatGPT Free works."], ["Is it safe to give it my Wilma login?", "It only reads. On your computer the password never leaves it. The full answer covers hosted too."], ["Which schools and systems?", "Wilma in every Finnish city that uses it, plus eVaka, Eepos, MyClub, Gmail and WhatsApp groups."], ["Which languages?", "Finnish, English and Chinese, checked by native speakers. Also Russian, Ukrainian, Arabic, Estonian, Somali, Persian, Turkish, Kurdish, Vietnamese, Albanian, Swedish and Spanish, not yet checked. Each parent picks their own."], ["Can’t ChatGPT just read Wilma itself?", "It can’t sign in to Wilma every evening. Parent Recap does that and hands it a clean summary."], ["Does it read the class WhatsApp group?", "Computer version only, and only the groups you pick."], ["What if a Brief gets something wrong?", "Tap “this is wrong” in the Brief. Each Brief also lists what it read."]],
             finalH: "Tonight, one email instead of all those apps.", f1: "Sign up free", f2: "Run it on your computer",
             fine: "By Kinlace. The households, names and messages in the examples are made up.",
             links1: ["Privacy", "Is it safe?", "Supported systems", "About"], links2: ["Source code", "MIT license", "Terms", "Contact"],
@@ -575,7 +690,7 @@
             privLimit: "Tämä vähentää sitä, mitä tekoäly näkee, mutta ei takaa mitään.", privMore: "Onko se turvallinen? Koko vastaus →",
             maskA: "Mitä koulu lähetti", maskB: "Mitä tekoäly näkee", slipA: "Opettaja Virtanen: Aino unohti liikuntavarusteensa. Soita minulle numeroon 040 123 4567.", slipB: '<span class="ph">[Opettaja A]</span>: <span class="ph">[Lapsi A]</span> unohti liikuntavarusteensa. Soita minulle numeroon <span class="ph">[puhelin 1]</span>.',
             agH: "Kysy ChatGPT:ltä lisäosamme avulla", agP: "Lisää Parent Recap -lisäosa ChatGPT:hen ja kysy: ”Mitä Aino tarvitsee huomenna?” Se vastaa koosteidesi pohjalta. Ylläpidetylle versiolle.", agBtn: "Lisää ChatGPT-lisäosa →",
-            alsoBrief: "Koosteen saa myös näillä kielillä, joita äidinkieliset eivät ole vielä tarkistaneet:", faqH: "Kysymykset", faq: [["Mitä se maksaa?", "Ei mitään. Tietokoneversio käyttää omaa Claudeasi tai ChatGPT:täsi, ja ilmainen ChatGPT riittää."], ["Onko turvallista antaa sille Wilma-tunnukset?", "Se vain lukee. Omalla koneella salasana ei koskaan lähde koneelta. Koko vastaus kertoo myös ylläpidetystä versiosta."], ["Mitä kouluja ja järjestelmiä se tukee?", "Wilmaa jokaisessa sitä käyttävässä kaupungissa, lisäksi eVakaa, Eeposta, MyClubia, Gmailia ja WhatsApp-ryhmiä."], ["Millä kielillä?", "Suomeksi, englanniksi ja kiinaksi, äidinkielisten tarkistamina. Lisäksi venäjäksi, ukrainaksi, arabiaksi, viroksi, somaliksi, persiaksi, turkiksi, kurdiksi, vietnamiksi, albaniaksi, ruotsiksi ja espanjaksi, joita ei ole vielä tarkistettu. Kumpikin vanhempi valitsee oman kielensä."], ["Eikö ChatGPT voi itse lukea Wilmaa?", "Se ei voi kirjautua Wilmaan joka ilta. Parent Recap tekee sen ja antaa sille siistin yhteenvedon."], ["Lukeeko se luokan WhatsApp-ryhmää?", "Vain tietokoneversiossa, ja vain valitsemiasi ryhmiä."], ["Entä jos koosteessa on virhe?", "Napauta koosteessa ”Tämä on väärin”. Jokainen kooste kertoo myös, mitä se luki."]],
+            faqH: "Kysymykset", faq: [["Mitä se maksaa?", "Ei mitään. Tietokoneversio käyttää omaa Claudeasi tai ChatGPT:täsi, ja ilmainen ChatGPT riittää."], ["Onko turvallista antaa sille Wilma-tunnukset?", "Se vain lukee. Omalla koneella salasana ei koskaan lähde koneelta. Koko vastaus kertoo myös ylläpidetystä versiosta."], ["Mitä kouluja ja järjestelmiä se tukee?", "Wilmaa jokaisessa sitä käyttävässä kaupungissa, lisäksi eVakaa, Eeposta, MyClubia, Gmailia ja WhatsApp-ryhmiä."], ["Millä kielillä?", "Suomeksi, englanniksi ja kiinaksi, äidinkielisten tarkistamina. Lisäksi venäjäksi, ukrainaksi, arabiaksi, viroksi, somaliksi, persiaksi, turkiksi, kurdiksi, vietnamiksi, albaniaksi, ruotsiksi ja espanjaksi, joita ei ole vielä tarkistettu. Kumpikin vanhempi valitsee oman kielensä."], ["Eikö ChatGPT voi itse lukea Wilmaa?", "Se ei voi kirjautua Wilmaan joka ilta. Parent Recap tekee sen ja antaa sille siistin yhteenvedon."], ["Lukeeko se luokan WhatsApp-ryhmää?", "Vain tietokoneversiossa, ja vain valitsemiasi ryhmiä."], ["Entä jos koosteessa on virhe?", "Napauta koosteessa ”Tämä on väärin”. Jokainen kooste kertoo myös, mitä se luki."]],
             finalH: "Tästä illasta alkaen yksi sähköposti kaikkien sovellusten sijaan.", f1: "Rekisteröidy maksutta", f2: "Käytä omalla tietokoneellasi",
             fine: "Tekijä: Kinlace. Esimerkkien perheet, nimet ja viestit ovat keksittyjä.",
             links1: ["Yksityisyys", "Onko se turvallinen?", "Tuetut järjestelmät", "Tietoa meistä"], links2: ["Lähdekoodi", "MIT-lisenssi", "Käyttöehdot", "Yhteystiedot"],
@@ -606,16 +721,812 @@
             privLimit: "这能减少 AI 看到的内容，但不是保证。", privMore: "安全吗？看完整回答 →",
             maskA: "学校发来的", maskB: "AI 看到的", slipA: "Virtanen 老师：Aino 忘了带体育课的衣服，请打 040 123 4567 联系我。", slipB: '<span class="ph">[老师 A]</span>：<span class="ph">[孩子 A]</span> 忘了带体育课的衣服，请打 <span class="ph">[电话 1]</span> 联系我。',
             agH: "装上 ChatGPT 插件，直接问", agP: "在 ChatGPT 里加上 Parent Recap 插件，问「Aino 明天要带什么？」，它从你的日报里找答案。托管版可用。", agBtn: "添加 ChatGPT 插件 →",
-            alsoBrief: "日报还可以用这些语言写，还没请母语者审过：", faqH: "常见问题", faq: [["要钱吗？", "不要钱。电脑版用你自己的 Claude 或 ChatGPT，ChatGPT 免费版就行。"], ["把 Wilma 账号给它安全吗？", "它只读。电脑版的密码不离开你的电脑，托管版看完整回答。"], ["支持哪些学校和系统？", "芬兰所有用 Wilma 的城市，还有 eVaka、Eepos、MyClub、Gmail 和 WhatsApp 家长群。"], ["支持哪些语言？", "芬兰语、英语、中文，都请母语者审过。另外还能用俄语、乌克兰语、阿拉伯语、爱沙尼亚语、索马里语、波斯语、土耳其语、库尔德语、越南语、阿尔巴尼亚语、瑞典语和西班牙语，这些还没请母语者审过。每位家长选自己的。"], ["ChatGPT 自己不能读 Wilma 吗？", "它没法每晚自己登录 Wilma。Parent Recap 负责这一步，再把整理好的内容交给它。"], ["会读班级家长群吗？", "电脑版会，只读你选的群。"], ["日报写错了怎么办？", "点日报里的「这里写错了」。每封日报也会列出当晚读了哪些地方。"]],
+            faqH: "常见问题", faq: [["要钱吗？", "不要钱。电脑版用你自己的 Claude 或 ChatGPT，ChatGPT 免费版就行。"], ["把 Wilma 账号给它安全吗？", "它只读。电脑版的密码不离开你的电脑，托管版看完整回答。"], ["支持哪些学校和系统？", "芬兰所有用 Wilma 的城市，还有 eVaka、Eepos、MyClub、Gmail 和 WhatsApp 家长群。"], ["支持哪些语言？", "芬兰语、英语、中文，都请母语者审过。另外还能用俄语、乌克兰语、阿拉伯语、爱沙尼亚语、索马里语、波斯语、土耳其语、库尔德语、越南语、阿尔巴尼亚语、瑞典语和西班牙语，这些还没请母语者审过。每位家长选自己的。"], ["ChatGPT 自己不能读 Wilma 吗？", "它没法每晚自己登录 Wilma。Parent Recap 负责这一步，再把整理好的内容交给它。"], ["会读班级家长群吗？", "电脑版会，只读你选的群。"], ["日报写错了怎么办？", "点日报里的「这里写错了」。每封日报也会列出当晚读了哪些地方。"]],
             finalH: "从今晚起，一封邮件代替一堆 App。", f1: "免费注册", f2: "装在自己电脑上",
             fine: "Kinlace 出品。示例里的家庭、名字和消息都是虚构的。",
             links1: ["隐私", "安全吗？", "支持的系统", "关于我们"], links2: ["源代码", "MIT 协议", "使用条款", "联系我们"],
             brief: { time: "21:03", inbox: "收件箱", to: "发给我 · 9月23日 周二", t: "你的日报：明天周三", kids: [["Aino · 3B 班", ["周四去 Nuuksio 远足：带午饭和雨衣。", "数学考试改到 9月29日 周一。"]], ["Eero · Leppävaara PK-35 U10", ["周六比赛 10:30 开始，不是 11:00。", "秋季派对的义卖：班里请大家带小面包。"]]], todoH: "要做的事", todo: [["在 Wilma 里签远足回执", "周三"], ["交俱乐部会费 45 €", "9月30日前"], ["在「3B vanhemmat」群里报名义卖时段", "周五"]], ics: "📅 附了 2 个日程", foot: "写错了？点一下告诉我们。" },
           },
+          ru: {
+            nav: ["Как это работает", "Конфиденциальность", "Вопросы"],
+            press: "О нас рассказывал Yle",
+            eyebrow: "Для родителей в Финляндии",
+            h1: "Все сообщения из школы.\nОдно письмо каждый вечер.",
+            lede: "Wilma, eVaka, кружки и не только: что происходит и что нужно сделать. На вашем языке.",
+            prim: "Зарегистрироваться бесплатно",
+            micro: "5 минут · ничего не нужно устанавливать",
+            video: "Видео на 1 минуту (на английском)",
+            alt: "Нужна полная приватность? Запустите на своём компьютере →",
+            trust: ["Бесплатно", "Открытый код", "Только чтение"],
+            cap: "Пример сводки. Семья выдуманная.",
+            more: "Показать всю сводку",
+            less: "Свернуть",
+            noteLabel: "Пример сводки",
+            srcH: "Читает приложения, которыми уже пользуется ваша школа",
+            cty: "Системы для страны:",
+            countries: {"FI": "Финляндия", "SE": "Швеция", "NL": "Нидерланды", "OTHER": "Другая страна"},
+            soonH: {"SE": "В Швеции пока не работает", "NL": "В Нидерландах пока не работает", "OTHER": "В вашей стране пока не работает"},
+            soonP: "Напишите нам, где учатся ваши дети и какими приложениями пользуется школа. Мы сообщим, когда там всё заработает.",
+            soonMail: "Написать на hello@parentrecap.com",
+            allSys: "Все поддерживаемые системы (на английском) →",
+            whyH: "Слишком много приложений. И почти всё на финском.",
+            whyP: "Форма на экскурсию в Wilma, перенесённый матч в MyClub, благотворительная выпечка в WhatsApp. Пропустите что-то одно, и ребёнок останется без дождевика.",
+            quote: "«Это кажется полезным, особенно для многоязычных родителей».",
+            quoteBy: "Sari Haapakangas, перевод с финского",
+            press2: "Читать статью Yle (на английском)",
+            howH: "Как это работает",
+            steps: [["Подключите один раз", "Войдите в Wilma и выберите, что читать. 5–10 минут."], ["Каждый вечер он всё читает", "Всё новое со вчерашнего дня, без лишнего шума."], ["Вы получаете одно письмо", "По каждому ребёнку: что происходит, что сделать и к какому сроку. События для календаря во вложении."]],
+            vid: "Parent Recap за одну минуту (на английском)",
+            startH: "Два способа начать. Оба бесплатные.",
+            startP: "Потом можно переключиться.",
+            rows: ["Время", "Что читает", "Аккаунт ИИ", "Вопросы в ChatGPT или Claude", "Ваши пароли", "Стоимость"],
+            hosted: {"title": "Мы всё запустим за вас", "tag": "Компьютер не нужен", "vals": ["5 минут, одна форма", "Wilma, eVaka, MyClub, Eepos", "Не нужен", "Да, в ChatGPT", "На нашем сервере в Стокгольме, только для чтения Wilma", "Бесплатно, пока есть места"], "cta": "Зарегистрироваться бесплатно"},
+            local: {"title": "Запуск на своём компьютере", "tag": "Максимум приватности", "vals": ["Около 10 минут", "Всё это, плюс WhatsApp и Gmail", "Claude Pro или Max, либо любой тариф ChatGPT", "Да, в Claude Code, Claude Desktop или Codex", "В хранилище паролей вашего компьютера", "Бесплатно"], "cta": "Получить строку установки"},
+            instH: "Попробуйте на своём компьютере",
+            instP: "Вставьте одну строку в Терминал или PowerShell. Откроется страница настройки и проведёт вас по шагам. Первая сводка придёт прямо во время настройки.",
+            instNeed: "Нужен Mac или ПК с Windows дома, включённый или в режиме сна по вечерам.",
+            readme: "Начните с GitHub. Подробности в README (на английском) →",
+            privH: "Только чтение. Используется только для вашей сводки.",
+            facts: [["arrow", "Только чтение.", "Никогда не отвечает, не подписывает и не отправляет."], ["lock", "Ваш пароль.", "На вашем компьютере: в его хранилище паролей. В облачной версии: в файле, который может прочитать только ваша семья."], ["eye", "Что видит ИИ.", "Вместо имён, номеров и ссылок подставляются заглушки. Деликатные сообщения не передаются."], ["check", "Открытый код.", "Любой может проверить код."]],
+            privLimit: "Это уменьшает то, что видит ИИ. Но это не гарантия.",
+            privMore: "Это безопасно? Полный ответ (на английском) →",
+            maskA: "Что прислала школа",
+            maskB: "Что видит ИИ",
+            slipA: "Учитель Virtanen: Aino забыла форму для физкультуры. Позвоните мне: 040 123 4567.",
+            slipB: "<span class=\"ph\">[Учитель A]</span>: <span class=\"ph\">[Ребёнок A]</span> забыла форму для физкультуры. Позвоните мне: <span class=\"ph\">[телефон 1]</span>.",
+            agH: "Спрашивайте в ChatGPT через наш плагин",
+            agP: "Добавьте плагин Parent Recap в ChatGPT и спросите: «Что нужно Aino завтра?» Он ответит по вашим сводкам. Для облачной версии.",
+            agBtn: "Добавить плагин для ChatGPT →",
+            faqH: "Вопросы",
+            faq: [["Сколько это стоит?", "Нисколько. Версия для компьютера использует ваш собственный Claude или ChatGPT, и ChatGPT Free тоже подойдёт."], ["Безопасно ли давать ему мой логин от Wilma?", "Он только читает. На вашем компьютере пароль никуда с него не уходит. В полном ответе рассказано и про облачную версию."], ["Какие школы и системы?", "Wilma в любом городе Финляндии, где она используется, а также eVaka, Eepos, MyClub, Gmail и группы WhatsApp."], ["Какие языки?", "Финский, английский и китайский проверены носителями языка. Также есть русский, украинский, арабский, эстонский, сомалийский, персидский, турецкий, курдский (сорани и курманджи), вьетнамский, албанский, шведский и испанский, они пока не проверены. Каждый родитель выбирает свой."], ["Разве ChatGPT не может сам читать Wilma?", "Он не может каждый вечер входить в Wilma. Parent Recap делает это и передаёт ему аккуратную выжимку."], ["Читает ли он классную группу в WhatsApp?", "Только в версии для компьютера, и только те группы, которые вы выберете."], ["Что, если в сводке ошибка?", "Нажмите «это неверно» в сводке. В каждой сводке также указано, что она прочитала."]],
+            finalH: "Уже сегодня вечером одно письмо вместо всех этих приложений.",
+            f1: "Зарегистрироваться бесплатно",
+            f2: "Запустить на своём компьютере",
+            fine: "Сделано Kinlace. Семьи, имена и сообщения в примерах выдуманы.",
+            links1: ["Конфиденциальность", "Это безопасно?", "Поддерживаемые системы", "О нас"],
+            links2: ["Исходный код", "Лицензия MIT", "Условия", "Контакты"],
+            brief: {"time": "21:03", "inbox": "Входящие", "to": "мне · вт, 23 сент.", "t": "Ваша сводка на среду", "kids": [["Aino · 3B", ["Экскурсия в Nuuksio в четверг: обед с собой и дождевик.", "Контрольную по математике перенесли на понедельник, 29 сентября."]], ["Eero · Leppävaara PK-35 U10", ["Матч в субботу начинается в 10:30, а не в 11:00.", "Благотворительная выпечка на осеннем празднике: класс просит булочки."]]], "todoH": "Сделать", "todo": [["Подписать разрешение на экскурсию в Wilma", "ср"], ["Оплатить взнос в клуб, 45 €", "30 сент."], ["Записаться на выпечку в «3B vanhemmat»", "пт"]], "ics": "📅 2 события календаря во вложении", "foot": "Что-то не так? Сообщите нам одним нажатием."},
+            aiNote: "Эта страница переведена с помощью ИИ и ещё не проверена носителем языка.",
+          },
+          uk: {
+            nav: ["Як це працює", "Конфіденційність", "Запитання"],
+            press: "Про нас розповідав Yle",
+            eyebrow: "Для батьків у Фінляндії",
+            h1: "Усі повідомлення зі школи.\nОдин лист щовечора.",
+            lede: "Wilma, eVaka, гуртки та інше: що відбувається і що треба зробити. Вашою мовою.",
+            prim: "Зареєструватися безкоштовно",
+            micro: "5 хвилин · нічого не треба встановлювати",
+            video: "Відео на 1 хвилину (англійською)",
+            alt: "Потрібна повна приватність? Запустіть на власному комп’ютері →",
+            trust: ["Безкоштовно", "Відкритий код", "Лише читання"],
+            cap: "Приклад зведення. Родина вигадана.",
+            more: "Показати все зведення",
+            less: "Згорнути",
+            noteLabel: "Приклад зведення",
+            srcH: "Читає застосунки, якими вже користується ваша школа",
+            cty: "Системи для країни:",
+            countries: {"FI": "Фінляндія", "SE": "Швеція", "NL": "Нідерланди", "OTHER": "Інша країна"},
+            soonH: {"SE": "У Швеції поки не працює", "NL": "У Нідерландах поки не працює", "OTHER": "У вашій країні поки не працює"},
+            soonP: "Напишіть нам, де навчаються ваші діти і якими застосунками користується школа. Ми повідомимо, коли там усе запрацює.",
+            soonMail: "Написати на hello@parentrecap.com",
+            allSys: "Усі підтримувані системи (англійською) →",
+            whyH: "Забагато застосунків. І майже все фінською.",
+            whyP: "Форма на екскурсію у Wilma, перенесений матч у MyClub, благодійна випічка у WhatsApp. Пропустіть щось одне, і дитина залишиться без дощовика.",
+            quote: "«Це видається корисним, особливо для багатомовних батьків».",
+            quoteBy: "Sari Haapakangas, переклад із фінської",
+            press2: "Читати статтю Yle (англійською)",
+            howH: "Як це працює",
+            steps: [["Підключіть один раз", "Увійдіть у Wilma й виберіть, що читати. 5–10 хвилин."], ["Щовечора він усе читає", "Усе нове з учорашнього дня, без зайвого шуму."], ["Ви отримуєте один лист", "Для кожної дитини: що відбувається, що зробити і до якого терміну. Події для календаря у вкладенні."]],
+            vid: "Parent Recap за одну хвилину (англійською)",
+            startH: "Два способи почати. Обидва безкоштовні.",
+            startP: "Згодом можна перейти на інший.",
+            rows: ["Час", "Що читає", "Обліковий запис ШІ", "Запитання в ChatGPT або Claude", "Ваші паролі", "Вартість"],
+            hosted: {"title": "Ми все запустимо за вас", "tag": "Комп’ютер не потрібен", "vals": ["5 хвилин, одна форма", "Wilma, eVaka, MyClub, Eepos", "Не потрібен", "Так, у ChatGPT", "На нашому сервері в Стокгольмі, лише для читання Wilma", "Безкоштовно, поки є місця"], "cta": "Зареєструватися безкоштовно"},
+            local: {"title": "Запуск на власному комп’ютері", "tag": "Найбільше приватності", "vals": ["Близько 10 хвилин", "Усе це, а також WhatsApp і Gmail", "Claude Pro або Max, або будь-який тариф ChatGPT", "Так, у Claude Code, Claude Desktop або Codex", "У сховищі паролів вашого комп’ютера", "Безкоштовно"], "cta": "Отримати рядок для встановлення"},
+            instH: "Спробуйте на своєму комп’ютері",
+            instP: "Вставте один рядок у Термінал або PowerShell. Відкриється сторінка налаштування і проведе вас крок за кроком. Перше зведення надійде просто під час налаштування.",
+            instNeed: "Потрібен Mac або ПК з Windows удома, увімкнений або в режимі сну ввечері.",
+            readme: "Почніть із GitHub. Подробиці в README (англійською) →",
+            privH: "Лише читання. Використовується тільки для вашого зведення.",
+            facts: [["arrow", "Лише читання.", "Ніколи не відповідає, не підписує і не надсилає."], ["lock", "Ваш пароль.", "На вашому комп’ютері: у його сховищі паролів. У хмарній версії: у файлі, який може прочитати тільки ваша родина."], ["eye", "Що бачить ШІ.", "Замість імен, номерів і посилань підставляються заглушки. Делікатні повідомлення не передаються."], ["check", "Відкритий код.", "Будь-хто може перевірити код."]],
+            privLimit: "Це зменшує те, що бачить ШІ. Але це не гарантія.",
+            privMore: "Чи це безпечно? Повна відповідь (англійською) →",
+            maskA: "Що надіслала школа",
+            maskB: "Що бачить ШІ",
+            slipA: "Учитель Virtanen: Aino забула форму для фізкультури. Зателефонуйте мені: 040 123 4567.",
+            slipB: "<span class=\"ph\">[Учитель A]</span>: <span class=\"ph\">[Дитина A]</span> забула форму для фізкультури. Зателефонуйте мені: <span class=\"ph\">[телефон 1]</span>.",
+            agH: "Питайте в ChatGPT через наш плагін",
+            agP: "Додайте плагін Parent Recap у ChatGPT і запитайте: «Що потрібно Aino завтра?» Він відповість за вашими зведеннями. Для хмарної версії.",
+            agBtn: "Додати плагін для ChatGPT →",
+            faqH: "Запитання",
+            faq: [["Скільки це коштує?", "Нічого. Версія для комп’ютера використовує ваш власний Claude або ChatGPT, і ChatGPT Free теж підійде."], ["Чи безпечно давати йому мій логін від Wilma?", "Він лише читає. На вашому комп’ютері пароль нікуди з нього не виходить. У повній відповіді йдеться і про хмарну версію."], ["Які школи і системи?", "Wilma в кожному місті Фінляндії, де нею користуються, а також eVaka, Eepos, MyClub, Gmail і групи WhatsApp."], ["Які мови?", "Фінська, англійська й китайська перевірені носіями мови. Також є російська, українська, арабська, естонська, сомалійська, перська, турецька, курдська (сорані й курманджі), в’єтнамська, албанська, шведська та іспанська, вони поки не перевірені. Кожен із батьків вибирає свою."], ["Хіба ChatGPT не може сам читати Wilma?", "Він не може щовечора входити у Wilma. Parent Recap робить це і передає йому охайний підсумок."], ["Чи читає він класну групу у WhatsApp?", "Лише у версії для комп’ютера, і лише ті групи, які ви виберете."], ["Що, як у зведенні помилка?", "Натисніть «це неправильно» у зведенні. Кожне зведення також показує, що воно прочитало."]],
+            finalH: "Уже сьогодні ввечері один лист замість усіх цих застосунків.",
+            f1: "Зареєструватися безкоштовно",
+            f2: "Запустити на своєму комп’ютері",
+            fine: "Створено Kinlace. Родини, імена й повідомлення в прикладах вигадані.",
+            links1: ["Конфіденційність", "Чи це безпечно?", "Підтримувані системи", "Про нас"],
+            links2: ["Вихідний код", "Ліцензія MIT", "Умови", "Контакти"],
+            brief: {"time": "21:03", "inbox": "Вхідні", "to": "мені · вт, 23 вер.", "t": "Ваше зведення на середу", "kids": [["Aino · 3B", ["Екскурсія до Nuuksio в четвер: обід із собою і дощовик.", "Контрольну з математики перенесли на понеділок, 29 вересня."]], ["Eero · Leppävaara PK-35 U10", ["Матч у суботу починається о 10:30, а не об 11:00.", "Благодійна випічка на осінньому святі: клас просить булочки."]]], "todoH": "Зробити", "todo": [["Підписати дозвіл на екскурсію у Wilma", "ср"], ["Сплатити внесок у клуб, 45 €", "30 вер."], ["Записатися на випічку в «3B vanhemmat»", "пт"]], "ics": "📅 2 події календаря у вкладенні", "foot": "Щось не так? Повідомте нам одним дотиком."},
+            aiNote: "Цю сторінку переклав ШІ, і носій мови її ще не перевірив.",
+          },
+          ar: {
+            nav: ["كيف يعمل", "الخصوصية", "أسئلة"],
+            press: "كما ظهر على Yle",
+            eyebrow: "لأولياء الأمور في فنلندا",
+            h1: "كل رسائل المدرسة.\nرسالة بريد واحدة كل مساء.",
+            lede: "Wilma و eVaka والأندية وغيرها، مرتّبة في ما سيحدث وما عليك فعله. بلغتك.",
+            prim: "سجّل مجانًا",
+            micro: "5 دقائق · لا شيء لتثبيته",
+            video: "فيديو مدته دقيقة واحدة (بالإنجليزية)",
+            alt: "تريده خاصًا تمامًا؟ شغّله على حاسوبك ←",
+            trust: ["مجاني", "مفتوح المصدر", "للقراءة فقط"],
+            cap: "مثال على الملخص. العائلة غير حقيقية.",
+            more: "اعرض الملخص كاملًا",
+            less: "اعرض أقل",
+            noteLabel: "مثال على الملخص",
+            srcH: "يقرأ التطبيقات التي تستخدمها مدرستك أصلًا",
+            cty: "عرض الأنظمة في",
+            countries: {"FI": "فنلندا", "SE": "السويد", "NL": "هولندا", "OTHER": "بلد آخر"},
+            soonH: {"SE": "ليس متاحًا في السويد بعد", "NL": "ليس متاحًا في هولندا بعد", "OTHER": "ليس متاحًا في بلدك بعد"},
+            soonP: "أخبرنا أين يدرس أطفالك وما التطبيقات التي تستخدمها مدرستهم. سنراسلك عندما يعمل هناك.",
+            soonMail: "اكتب إلى hello@parentrecap.com",
+            allSys: "اطّلع على كل الأنظمة المدعومة (بالإنجليزية) ←",
+            whyH: "تطبيقات كثيرة جدًا. ومعظمها بالفنلندية.",
+            whyP: "استمارة رحلة في Wilma، ومباراة تغيّر موعدها في MyClub، وبيع حلويات في WhatsApp. فاتتك واحدة، فيبقى طفلك بلا ملابس مطر.",
+            quote: "«يبدو مفيدًا خاصةً من وجهة نظر الآباء متعددي اللغات.»",
+            quoteBy: "Sari Haapakangas، مترجَم من الفنلندية",
+            press2: "اقرأ تقرير Yle (بالإنجليزية)",
+            howH: "كيف يعمل",
+            steps: [["اربطه مرة واحدة", "سجّل الدخول إلى Wilma واختر ما يُقرأ. 5–10 دقائق."], ["يقرأ كل مساء", "كل جديد منذ الأمس، من دون الضجيج."], ["تصلك رسالة واحدة", "لكل طفل: ما سيحدث، وما عليك فعله، وحتى متى. مع مواعيد التقويم مرفقة."]],
+            vid: "Parent Recap في دقيقة واحدة (بالإنجليزية)",
+            startH: "طريقتان للبدء. كلتاهما مجانية.",
+            startP: "يمكنك التبديل لاحقًا.",
+            rows: ["الوقت", "ما يقرأه", "حساب الذكاء الاصطناعي", "اسأل في ChatGPT أو Claude", "كلمات مرورك", "التكلفة"],
+            hosted: {"title": "نشغّله نيابةً عنك", "tag": "لا حاجة إلى حاسوب", "vals": ["5 دقائق، استمارة واحدة", "Wilma و eVaka و MyClub و Eepos", "لا شيء", "نعم، في ChatGPT", "على خادمنا في ستوكهولم، فقط لقراءة Wilma", "مجاني ما دامت الأماكن متاحة"], "cta": "سجّل مجانًا"},
+            local: {"title": "شغّله على حاسوبك", "tag": "الأكثر خصوصية", "vals": ["نحو 10 دقائق", "كل ما سبق، إضافةً إلى WhatsApp و Gmail", "Claude Pro أو Max، أو أي خطة من ChatGPT", "نعم، في Claude Code أو Claude Desktop أو Codex", "في مخزن كلمات المرور على حاسوبك", "مجاني"], "cta": "احصل على سطر التثبيت"},
+            instH: "جرّبه على حاسوبك",
+            instP: "الصق سطرًا واحدًا في تيرمينال (Terminal) أو PowerShell. تُفتح صفحة إعداد ترشدك خطوة بخطوة. يصلك أول ملخص أثناء الإعداد.",
+            instNeed: "تحتاج إلى جهاز Mac أو حاسوب Windows في المنزل، يكون مشغّلًا أو في وضع السكون مساءً.",
+            readme: "ابدأ من GitHub. التفاصيل في ملف README (بالإنجليزية) ←",
+            privH: "للقراءة فقط. ولا يُستخدم إلا لملخصك.",
+            facts: [["arrow", "للقراءة فقط.", "لا يردّ ولا يوقّع ولا يرسل أبدًا."], ["lock", "كلمة مرورك.", "على حاسوبك: في مخزن كلمات المرور فيه. في النسخة المستضافة: في ملف لا يقرؤه إلا أفراد أسرتك."], ["eye", "ما يراه الذكاء الاصطناعي.", "رموز بديلة مكان الأسماء والأرقام والروابط. وتُحجب الرسائل الحساسة."], ["check", "مفتوح المصدر.", "يمكن لأي أحد فحص الشيفرة."]],
+            privLimit: "يقلّل ما يراه الذكاء الاصطناعي. لكنه ليس ضمانًا.",
+            privMore: "هل هو آمن؟ الإجابة الكاملة (بالإنجليزية) ←",
+            maskA: "ما أرسلته المدرسة",
+            maskB: "ما يراه الذكاء الاصطناعي",
+            slipA: "المعلم Virtanen: نسيت Aino ملابس الرياضة. اتصل بي على 040 123 4567.",
+            slipB: "<span class=\"ph\">[المعلم أ]</span>: نسيت <span class=\"ph\">[الطفلة أ]</span> ملابس الرياضة. اتصل بي على <span class=\"ph\">[الهاتف 1]</span>.",
+            agH: "اسأل في ChatGPT عبر إضافتنا",
+            agP: "أضف إضافة Parent Recap إلى ChatGPT واسأل «ماذا تحتاج Aino غدًا؟» يجيب من ملخصاتك. للنسخة المستضافة.",
+            agBtn: "أضف إضافة ChatGPT ←",
+            faqH: "أسئلة",
+            faq: [["كم يكلّف؟", "لا شيء. نسخة الحاسوب تستخدم حسابك في Claude أو ChatGPT، و ChatGPT Free يكفي."], ["هل من الآمن إعطاؤه بيانات دخولي إلى Wilma؟", "إنه يقرأ فقط. على حاسوبك لا تغادر كلمة المرور الجهاز أبدًا. الإجابة الكاملة تشمل النسخة المستضافة أيضًا."], ["أي مدارس وأنظمة؟", "Wilma في كل مدينة فنلندية تستخدمه، إضافةً إلى eVaka و Eepos و MyClub و Gmail ومجموعات WhatsApp."], ["أي لغات؟", "الفنلندية والإنجليزية والصينية، وقد راجعها متحدثون أصليون. وأيضًا الروسية والأوكرانية والعربية والإستونية والصومالية والفارسية والتركية والكردية (السورانية والكرمانجية) والفيتنامية والألبانية والسويدية والإسبانية، ولم تُراجَع بعد. كل وليّ أمر يختار لغته."], ["ألا يستطيع ChatGPT أن يقرأ Wilma بنفسه؟", "لا يستطيع تسجيل الدخول إلى Wilma كل مساء. Parent Recap يفعل ذلك ويسلّمه ملخصًا مرتّبًا."], ["هل يقرأ مجموعة WhatsApp الخاصة بالصف؟", "في نسخة الحاسوب فقط، والمجموعات التي تختارها فقط."], ["ماذا لو أخطأ الملخص في شيء؟", "اضغط «هذا خطأ» في الملخص. كما يذكر كل ملخص ما قرأه."]],
+            finalH: "هذا المساء، رسالة واحدة بدل كل تلك التطبيقات.",
+            f1: "سجّل مجانًا",
+            f2: "شغّله على حاسوبك",
+            fine: "من Kinlace. الأسر والأسماء والرسائل في الأمثلة غير حقيقية.",
+            links1: ["الخصوصية", "هل هو آمن؟", "الأنظمة المدعومة", "من نحن"],
+            links2: ["الشيفرة المصدرية", "رخصة MIT", "الشروط", "تواصل معنا"],
+            brief: {"time": "21:03", "inbox": "البريد الوارد", "to": "إليّ · الثلاثاء 23 سبتمبر", "t": "ملخصك ليوم الأربعاء", "kids": [["Aino · 3B", ["رحلة إلى Nuuksio يوم الخميس: غداء من البيت وملابس مطر.", "نُقل اختبار الرياضيات إلى الاثنين 29 سبتمبر."]], ["Eero · Leppävaara PK-35 U10", ["مباراة السبت تبدأ الساعة 10:30، لا 11:00.", "بيع حلويات في حفلة الخريف: يطلب الصف كعكًا محلّى."]]], "todoH": "مهام", "todo": [["وقّع إذن الرحلة في Wilma", "الأربعاء"], ["ادفع رسوم النادي، 45 €", "30 سبتمبر"], ["سجّل لموعد في بيع الحلويات في «3B vanhemmat»", "الجمعة"]], "ics": "📅 موعدان في التقويم مرفقان", "foot": "هل هناك خطأ؟ أخبرنا بلمسة واحدة."},
+            aiNote: "ترجم الذكاء الاصطناعي هذه الصفحة، ولم يراجعها متحدث أصلي بعد.",
+          },
+          et: {
+            nav: ["Kuidas see töötab", "Privaatsus", "Küsimused"],
+            press: "Meist on kirjutanud Yle",
+            eyebrow: "Soomes elavatele lapsevanematele",
+            h1: "Kõik koolisõnumid.\nÜks e-kiri igal õhtul.",
+            lede: "Wilma, eVaka, huviringid ja muu, jaotatud selle järgi, mis toimub ja mida teha tuleb. Sinu keeles.",
+            prim: "Liitu tasuta",
+            micro: "5 minutit · midagi pole vaja installida",
+            video: "1-minutiline video (inglise keeles)",
+            alt: "Tahad täielikku privaatsust? Käivita see oma arvutis →",
+            trust: ["Tasuta", "Avatud lähtekoodiga", "Ainult lugemiseks"],
+            cap: "Näidiskokkuvõte. Pere on välja mõeldud.",
+            more: "Näita kogu kokkuvõtet",
+            less: "Näita vähem",
+            noteLabel: "Näidiskokkuvõte",
+            srcH: "Loeb rakendusi, mida sinu kool juba kasutab",
+            cty: "Näitan süsteeme riigile:",
+            countries: {"FI": "Soome", "SE": "Rootsi", "NL": "Holland", "OTHER": "Muu riik"},
+            soonH: {"SE": "Rootsis veel ei tööta", "NL": "Hollandis veel ei tööta", "OTHER": "Sinu riigis veel ei tööta"},
+            soonP: "Kirjuta meile, kus su lapsed koolis käivad ja milliseid rakendusi kool kasutab. Anname teada, kui see seal töötab.",
+            soonMail: "Kirjuta aadressil hello@parentrecap.com",
+            allSys: "Vaata kõiki toetatud süsteeme (inglise keeles) →",
+            whyH: "Liiga palju rakendusi. Enamasti soome keeles.",
+            whyP: "Matkavorm Wilmas, edasi lükatud mäng MyClubis, koogimüük WhatsAppis. Jääb üks märkamata ja lapsel pole vihmariideid.",
+            quote: "„See tundub kasulik eriti mitmekeelsete lapsevanemate vaatenurgast.“",
+            quoteBy: "Sari Haapakangas, tõlgitud soome keelest",
+            press2: "Loe Yle lugu (inglise keeles)",
+            howH: "Kuidas see töötab",
+            steps: [["Ühenda üks kord", "Logi Wilmasse sisse ja vali, mida lugeda. 5–10 minutit."], ["See loeb igal õhtul", "Kõik uus alates eilsest, ilma mürata."], ["Sa saad ühe e-kirja", "Iga lapse kohta: mis toimub, mida teha ja mis ajaks. Kalendrisündmused on manuses."]],
+            vid: "Parent Recap ühe minutiga (inglise keeles)",
+            startH: "Kaks viisi alustada. Mõlemad tasuta.",
+            startP: "Hiljem saad vahetada.",
+            rows: ["Aeg", "Loeb", "AI konto", "Küsi ChatGPT-s või Claude’is", "Sinu paroolid", "Hind"],
+            hosted: {"title": "Meie käitame selle sinu eest", "tag": "Arvutit pole vaja", "vals": ["5 minutit, üks vorm", "Wilma, eVaka, MyClub, Eepos", "Pole vaja", "Jah, ChatGPT-s", "Meie serveris Stockholmis, ainult Wilma lugemiseks", "Tasuta, kuni kohti jagub"], "cta": "Liitu tasuta"},
+            local: {"title": "Käivita oma arvutis", "tag": "Kõige privaatsem", "vals": ["Umbes 10 minutit", "Kõike seda, lisaks WhatsApp ja Gmail", "Claude Pro või Max või mis tahes ChatGPT pakett", "Jah, Claude Code’is, Claude Desktopis või Codexis", "Sinu arvuti paroolihoidlas", "Tasuta"], "cta": "Hangi paigaldusrida"},
+            instH: "Proovi oma arvutis",
+            instP: "Kleebi üks rida Terminali või PowerShelli. Avaneb seadistusleht, mis juhendab sind. Esimene kokkuvõte saabub juba seadistamise ajal.",
+            instNeed: "Vajad kodus Maci või Windowsiga arvutit, mis on õhtul sees või unerežiimis.",
+            readme: "Alusta GitHubist. Üksikasjad on README-s (inglise keeles) →",
+            privH: "Ainult lugemiseks. Kasutatakse ainult sinu kokkuvõtte jaoks.",
+            facts: [["arrow", "Ainult lugemiseks.", "Ei vasta, ei allkirjasta ega saada kunagi midagi."], ["lock", "Sinu parool.", "Sinu arvutis: selle paroolihoidlas. Meie käitatavas versioonis: failis, mida saab lugeda ainult sinu leibkond."], ["eye", "Mida AI näeb.", "Nimede, numbrite ja linkide asemel kohatäited. Tundlikud sõnumid jäetakse kõrvale."], ["check", "Avatud lähtekood.", "Igaüks saab koodi kontrollida."]],
+            privLimit: "See vähendab seda, mida AI näeb. See ei ole garantii.",
+            privMore: "Kas see on turvaline? Täielik vastus (inglise keeles) →",
+            maskA: "Mida kool saatis",
+            maskB: "Mida AI näeb",
+            slipA: "Õpetaja Virtanen: Aino unustas kehalise kasvatuse riided. Helista mulle numbril 040 123 4567.",
+            slipB: "<span class=\"ph\">[Õpetaja A]</span>: <span class=\"ph\">[Laps A]</span> unustas kehalise kasvatuse riided. Helista mulle numbril <span class=\"ph\">[telefon 1]</span>.",
+            agH: "Küsi ChatGPT-s meie pistikprogrammiga",
+            agP: "Lisa ChatGPT-sse Parent Recapi pistikprogramm ja küsi: „Mida Aino homme vajab?“ See vastab sinu kokkuvõtete põhjal. Meie käitatava versiooni jaoks.",
+            agBtn: "Lisa ChatGPT pistikprogramm →",
+            faqH: "Küsimused",
+            faq: [["Mis see maksab?", "Mitte midagi. Arvutiversioon kasutab sinu enda Claude’i või ChatGPT-d ning ChatGPT Free sobib ka."], ["Kas on turvaline anda talle oma Wilma kasutajatunnus?", "See ainult loeb. Sinu arvutis ei lahku parool sealt kunagi. Täielik vastus käsitleb ka meie käitatavat versiooni."], ["Millised koolid ja süsteemid?", "Wilma igas Soome linnas, kus seda kasutatakse, lisaks eVaka, Eepos, MyClub, Gmail ja WhatsAppi grupid."], ["Millised keeled?", "Soome, inglise ja hiina keel, mida on kontrollinud emakeelekõnelejad. Lisaks vene, ukraina, araabia, eesti, somaali, pärsia, türgi, kurdi (sorani ja kurmandži), vietnami, albaania, rootsi ja hispaania keel, mida pole veel kontrollitud. Iga lapsevanem valib oma keele."], ["Kas ChatGPT ei saa ise Wilmat lugeda?", "See ei saa igal õhtul Wilmasse sisse logida. Parent Recap teeb seda ja annab talle puhta kokkuvõtte."], ["Kas see loeb klassi WhatsAppi gruppi?", "Ainult arvutiversioonis ja ainult neid gruppe, mille sa valid."], ["Mis siis, kui kokkuvõttes on viga?", "Puuduta kokkuvõttes „see on vale“. Iga kokkuvõte loetleb ka, mida see luges."]],
+            finalH: "Juba täna õhtul üks e-kiri kõigi nende rakenduste asemel.",
+            f1: "Liitu tasuta",
+            f2: "Käivita oma arvutis",
+            fine: "Kinlace’ilt. Näidetes olevad leibkonnad, nimed ja sõnumid on välja mõeldud.",
+            links1: ["Privaatsus", "Kas see on turvaline?", "Toetatud süsteemid", "Meist"],
+            links2: ["Lähtekood", "MIT-litsents", "Tingimused", "Kontakt"],
+            brief: {"time": "21:03", "inbox": "Postkast", "to": "mulle · T, 23. sept", "t": "Sinu kokkuvõte kolmapäevaks", "kids": [["Aino · 3B", ["Neljapäeval matk Nuuksiosse: kaasa toidupakk ja vihmariided.", "Matemaatika kontrolltöö lükati esmaspäevale, 29. septembrile."]], ["Eero · Leppävaara PK-35 U10", ["Laupäevane mäng algab kell 10:30, mitte 11:00.", "Koogimüük sügispeol: klass palub kaasa tuua saiakesi."]]], "todoH": "Teha", "todo": [["Allkirjasta Wilmas matkaluba", "K"], ["Maksa klubi tasu, 45 €", "30. sept"], ["Pane end grupis „3B vanhemmat“ koogimüügi vahetusse kirja", "R"]], "ics": "📅 2 kalendrisündmust manuses", "foot": "Midagi valesti? Anna meile ühe puudutusega teada."},
+            aiNote: "Selle lehe tõlkis AI ja emakeelekõneleja pole seda veel üle vaadanud.",
+          },
+          so: {
+            nav: ["Sida uu u shaqeeyo", "Asturnaanta", "Su’aalo"],
+            press: "Waxaa lagu soo bandhigay Yle",
+            eyebrow: "Waalidiinta ku nool Finland",
+            h1: "Dhammaan fariimaha dugsiga.\nHal iimayl fiid kasta.",
+            lede: "Wilma, eVaka, kooxaha iyo wax kale, oo loo kala soocay waxa dhacaya iyo waxa aad samaynayso. Luuqaddaada.",
+            prim: "Is diiwaangeli bilaash",
+            micro: "5 daqiiqo · waxba ma rakibaysid",
+            video: "Muuqaal 1 daqiiqo ah (Ingiriisi)",
+            alt: "Ma rabtaa inuu gebi ahaanba qarsoodi ahaado? Ku shid kombiyuutarkaaga →",
+            trust: ["Bilaash", "Il furan", "Akhris keliya"],
+            cap: "Tusaale warbixin. Qoyska waa mala-awaal.",
+            more: "Tus warbixinta oo dhan",
+            less: "Tus wax yar",
+            noteLabel: "Tusaale warbixin",
+            srcH: "Wuxuu akhriyaa barnaamijyada dugsigaagu horeba u isticmaalo",
+            cty: "Nidaamyada lagu muujinayo:",
+            countries: {"FI": "Finland", "SE": "Iswiidhan", "NL": "Holland", "OTHER": "Waddan kale"},
+            soonH: {"SE": "Weli kama shaqeeyo Iswiidhan", "NL": "Weli kama shaqeeyo Holland", "OTHER": "Weli kama shaqeeyo waddankaaga"},
+            soonP: "Noo sheeg halka carruurtaadu dugsiga ka dhigtaan iyo barnaamijyada uu isticmaalo. Waan kuu soo qori doonnaa marka uu halkaas ka shaqeeyo.",
+            soonMail: "Ku soo qor hello@parentrecap.com",
+            allSys: "Arag dhammaan nidaamyada la taageero (Ingiriisi) →",
+            whyH: "Barnaamijyo aad u badan. Badankoodna waa Finnish.",
+            whyP: "Foom safar oo ku jira Wilma, ciyaar la beddelay oo ku jirta MyClub, iib keeg oo ku jira WhatsApp. Mid haddii aad seegto, ilmahaagu dhar roob ma haysto.",
+            quote: "“Waxay u muuqataa mid faa’iido leh, gaar ahaan marka laga eego waalidiinta luuqado badan ku hadla.”",
+            quoteBy: "Sari Haapakangas, laga turjumay Finnish",
+            press2: "Akhri warka Yle (Ingiriisi)",
+            howH: "Sida uu u shaqeeyo",
+            steps: [["Hal mar ku xir", "Gal Wilma oo dooro waxa la akhrinayo. 5–10 daqiiqo."], ["Fiid kasta ayuu akhriyaa", "Wax kasta oo cusub tan iyo shalay, buuqa la’aantiis."], ["Waxaad heshaa hal iimayl", "Ilmo kasta: waxa dhacaya, waxa la samaynayo, iyo goorta. Dhacdooyinka kalandarka waa ku lifaaqan yihiin."]],
+            vid: "Parent Recap hal daqiiqo gudaheed (Ingiriisi)",
+            startH: "Laba siyaabood oo lagu bilaabo. Labaduba waa bilaash.",
+            startP: "Hadhow waad beddeli kartaa.",
+            rows: ["Waqti", "Wuxuu akhriyaa", "Akoon AI", "Weydii ChatGPT ama Claude", "Furayaashaada sirta", "Qiimo"],
+            hosted: {"title": "Annaga ayaa kuu shidayna", "tag": "Kombiyuutar looma baahna", "vals": ["5 daqiiqo, hal foom", "Wilma, eVaka, MyClub, Eepos", "Midna", "Haa, ChatGPT gudihiisa", "Server-keenna ku yaal Stockholm, kaliya si loo akhriyo Wilma", "Bilaash inta boosaska jiraan"], "cta": "Is diiwaangeli bilaash"},
+            local: {"title": "Ku shid kombiyuutarkaaga", "tag": "Ugu qarsoodisan", "vals": ["Qiyaastii 10 daqiiqo", "Dhammaan, iyo weliba WhatsApp iyo Gmail", "Claude Pro ama Max, ama qorshe kasta oo ChatGPT", "Haa, Claude Code, Claude Desktop ama Codex gudahooda", "Kaydka furayaasha sirta ee kombiyuutarkaaga", "Bilaash"], "cta": "Hel sadarka rakibaadda"},
+            instH: "Ku tijaabi kombiyuutarkaaga",
+            instP: "Hal sadar ku dheji Terminal ama PowerShell. Bog rakibaad ayaa furmaya oo ku hagaya. Warbixintaada ugu horraysa waxay timaaddaa inta rakibaaddu socoto.",
+            instNeed: "Waxaad u baahan tahay Mac ama kombiyuutar Windows ah oo guriga yaal, oo fiidkii shidan ama hurda.",
+            readme: "Ka bilow GitHub. README (Ingiriisi) ayaa faahfaahinta haya →",
+            privH: "Akhris keliya. Waxaa loo isticmaalaa warbixintaada oo keliya.",
+            facts: [["arrow", "Akhris keliya.", "Weligii ma jawaabo, ma saxiixo, waxna ma diro."], ["lock", "Furahaaga sirta.", "Kombiyuutarkaaga: kaydkiisa furayaasha sirta. Nooca aan annagu shidno: fayl ay qoyskaaga oo keliya akhrin karaan."], ["eye", "Waxa AI-gu arko.", "Calaamado meel-hayeyaal ah ayaa beddela magacyada, lambarrada iyo xiriirrada. Fariimaha xasaasiga ah waa la celiyaa."], ["check", "Il furan.", "Qof kasta ayaa hubin kara koodka."]],
+            privLimit: "Wuxuu yareeyaa waxa AI-gu arko. Ma aha dammaanad.",
+            privMore: "Ma ammaan baa? Jawaabta buuxda (Ingiriisi) →",
+            maskA: "Waxa dugsigu soo diray",
+            maskB: "Waxa AI-gu arko",
+            slipA: "Macallin Virtanen: Aino waxay illowday dharkeedii jimicsiga. Iga soo wac 040 123 4567.",
+            slipB: "<span class=\"ph\">[Macallin A]</span>: <span class=\"ph\">[Ilmo A]</span> waxay illowday dharkeedii jimicsiga. Iga soo wac <span class=\"ph\">[taleefan 1]</span>.",
+            agH: "Ku weydii ChatGPT adigoo isticmaalaya plugin-keenna",
+            agP: "Ku dar plugin-ka Parent Recap ChatGPT oo weydii “Maxay Aino u baahan tahay berri?” Wuxuu kaaga jawaabaa warbixinnadaada. Waa nooca aan annagu shidno.",
+            agBtn: "Ku dar plugin-ka ChatGPT →",
+            faqH: "Su’aalo",
+            faq: [["Immisa ayuu ku kacaa?", "Waxba. Nooca kombiyuutarku wuxuu isticmaalaa Claude ama ChatGPT-gaaga, ChatGPT Free-na wuu shaqeeyaa."], ["Ma ammaan baa inaan siiyo galitaanka Wilma?", "Wuxuu sameeyaa akhris oo keliya. Kombiyuutarkaaga, furaha sirta weligii kama baxo. Jawaabta buuxda waxay sidoo kale sharraxdaa nooca aan annagu shidno."], ["Dugsiyadee iyo nidaamyadee?", "Wilma magaalo kasta oo Finland ah oo isticmaasha, iyo weliba eVaka, Eepos, MyClub, Gmail iyo kooxaha WhatsApp."], ["Luuqadee ayuu ku shaqeeyaa?", "Finnish, Ingiriisi iyo Shiinees, oo ay hubiyeen dad afkaas ku dhashay. Sidoo kale Ruush, Yukreeniyaan, Carabi, Estooniyaan, Soomaali, Faarsi, Turki, Kurdi (Soraani iyo Kurmaanji), Fiyetnaamiis, Albaaniyaan, Iswiidhish iyo Isbaanish, oo aan weli la hubin. Waalid kasta wuxuu doortaa luuqaddiisa."], ["ChatGPT miyuusan isagu akhrin karin Wilma?", "Ma geli karo Wilma fiid kasta. Parent Recap ayaa sidaas sameeya oo u dhiiba warbixin nadiif ah."], ["Ma akhriyaa kooxda WhatsApp ee fasalka?", "Nooca kombiyuutarka oo keliya, iyo kooxaha aad doorato oo keliya."], ["Maxaa dhacaya haddii warbixintu wax khaldo?", "Taabo “tani waa khalad” gudaha warbixinta. Warbixin kasta waxay sidoo kale liis garaysaa waxa ay akhriday."]],
+            finalH: "Caawa, hal iimayl halkii barnaamijyadaas oo dhan.",
+            f1: "Is diiwaangeli bilaash",
+            f2: "Ku shid kombiyuutarkaaga",
+            fine: "Waxaa sameeyay Kinlace. Qoysaska, magacyada iyo fariimaha tusaalooyinka ku jira waa mala-awaal.",
+            links1: ["Asturnaanta", "Ma ammaan baa?", "Nidaamyada la taageero", "Nagu saabsan"],
+            links2: ["Koodka isha", "Shatiga MIT", "Shuruudaha", "La xiriir"],
+            brief: {"time": "21:03", "inbox": "Sanduuqa fariimaha", "to": "aniga · Tal 23 Seb", "t": "Warbixintaada Arbacada", "kids": [["Aino · 3B", ["Safar Nuuksio ah Khamiista: cunto la sito iyo dhar roob.", "Imtixaanka xisaabta waxaa loo dhigay Isniinta 29 Sebtembar."]], ["Eero · Leppävaara PK-35 U10", ["Ciyaarta Sabtida waxay bilaabanaysaa 10:30, ma aha 11:00.", "Iib keeg ee xafladda dayrta: fasalku wuxuu codsanayaa rooti macaan."]]], "todoH": "Waxa la qabanayo", "todo": [["Ku saxiix oggolaanshaha safarka Wilma", "Arb"], ["Bixi lacagta kooxda, 45 €", "30 Seb"], ["Iska qor waqti iibka keegga ee “3B vanhemmat”", "Jim"]], "ics": "📅 2 dhacdo oo kalandar ah ayaa ku lifaaqan", "foot": "Wax khaldan ma jiraan? Hal taabasho noogu sheeg."},
+            aiNote: "Boggan waxaa turjumay AI, weli ma uusan hubin qof Soomaali ku dhashay.",
+          },
+          fa: {
+            nav: ["چطور کار می‌کند", "حریم خصوصی", "پرسش‌ها"],
+            press: "معرفی‌شده در Yle",
+            eyebrow: "برای والدین ساکن فنلاند",
+            h1: "همهٔ پیام‌های مدرسه.\nهر شب یک ایمیل.",
+            lede: "Wilma، eVaka، باشگاه‌ها و بیشتر، مرتب‌شده به برنامه‌ها و کارهایی که باید انجام دهید. به زبان خودتان.",
+            prim: "ثبت‌نام رایگان",
+            micro: "5 دقیقه · بدون نیاز به نصب",
+            video: "ویدیوی 1 دقیقه‌ای (به انگلیسی)",
+            alt: "می‌خواهید کاملاً خصوصی باشد؟ روی کامپیوتر خودتان اجرایش کنید ←",
+            trust: ["رایگان", "متن‌باز", "فقط خواندنی"],
+            cap: "نمونهٔ یک خلاصه. این خانواده ساختگی است.",
+            more: "نمایش کل خلاصه",
+            less: "نمایش کمتر",
+            noteLabel: "نمونهٔ خلاصه",
+            srcH: "اپ‌هایی را می‌خواند که مدرسهٔ شما همین حالا استفاده می‌کند",
+            cty: "نمایش سامانه‌ها برای",
+            countries: {"FI": "فنلاند", "SE": "سوئد", "NL": "هلند", "OTHER": "کشوری دیگر"},
+            soonH: {"SE": "هنوز در سوئد نیست", "NL": "هنوز در هلند نیست", "OTHER": "هنوز در کشور شما نیست"},
+            soonP: "به ما بگویید فرزندانتان کجا به مدرسه می‌روند و مدرسه از چه اپ‌هایی استفاده می‌کند. وقتی آنجا راه افتاد، برایتان می‌نویسیم.",
+            soonMail: "به hello@parentrecap.com بنویسید",
+            allSys: "همهٔ سامانه‌های پشتیبانی‌شده را ببینید (به انگلیسی) ←",
+            whyH: "اپ‌های خیلی زیاد. بیشترشان به فنلاندی.",
+            whyP: "یک فرم اردو در Wilma، یک مسابقهٔ جابه‌جاشده در MyClub، یک بازارچهٔ شیرینی در WhatsApp. یکی را از دست بدهید و بچه‌تان بی لباس بارانی می‌ماند.",
+            quote: "«به‌خصوص از دید والدین چندزبانه مفید به نظر می‌رسد.»",
+            quoteBy: "Sari Haapakangas، ترجمه از فنلاندی",
+            press2: "گزارش Yle را بخوانید (به انگلیسی)",
+            howH: "چطور کار می‌کند",
+            steps: [["یک بار وصل کنید", "وارد Wilma شوید و انتخاب کنید چه چیزهایی خوانده شود. 5–10 دقیقه."], ["هر شب می‌خواند", "هر چیز تازه از دیروز تا حالا، بدون حرف‌های اضافه."], ["یک ایمیل می‌گیرید", "برای هر فرزند: چه برنامه‌ای هست، چه باید کرد، تا کی. رویدادهای تقویم پیوست است."]],
+            vid: "Parent Recap در یک دقیقه (به انگلیسی)",
+            startH: "دو راه برای شروع. هر دو رایگان.",
+            startP: "بعداً می‌توانید عوضش کنید.",
+            rows: ["زمان", "چه می‌خواند", "حساب هوش مصنوعی", "پرسیدن در ChatGPT یا Claude", "رمزهای عبور شما", "هزینه"],
+            hosted: {"title": "ما برایتان اجرا می‌کنیم", "tag": "بدون نیاز به کامپیوتر", "vals": ["5 دقیقه، یک فرم", "Wilma، eVaka، MyClub، Eepos", "لازم نیست", "بله، در ChatGPT", "روی سرور ما در استکهلم، فقط برای خواندن Wilma", "رایگان تا وقتی جا هست"], "cta": "ثبت‌نام رایگان"},
+            local: {"title": "روی کامپیوتر خودتان اجرا کنید", "tag": "خصوصی‌ترین", "vals": ["حدود 10 دقیقه", "همه‌اش، به‌علاوهٔ WhatsApp و Gmail", "Claude Pro یا Max، یا هر طرح ChatGPT", "بله، در Claude Code، Claude Desktop یا Codex", "در انبار رمز عبور کامپیوترتان", "رایگان"], "cta": "دریافت خط نصب"},
+            instH: "روی کامپیوترتان امتحانش کنید",
+            instP: "یک خط را در Terminal یا PowerShell جای‌گذاری کنید. یک صفحهٔ راه‌اندازی باز می‌شود و راهنمایی‌تان می‌کند. اولین خلاصه‌تان در حین راه‌اندازی می‌رسد.",
+            instNeed: "به یک Mac یا کامپیوتر Windows در خانه نیاز دارید که شب‌ها روشن یا در حالت خواب باشد.",
+            readme: "از GitHub شروع کنید. جزئیات در README (به انگلیسی) است ←",
+            privH: "فقط خواندنی. فقط برای خلاصهٔ شما استفاده می‌شود.",
+            facts: [["arrow", "فقط خواندنی.", "هرگز پاسخ نمی‌دهد، امضا نمی‌کند و چیزی نمی‌فرستد."], ["lock", "رمز عبور شما.", "روی کامپیوتر خودتان: در انبار رمز عبور آن. نسخهٔ آنلاین: در فایلی که فقط خانوادهٔ شما می‌تواند بخواند."], ["eye", "آنچه هوش مصنوعی می‌بیند.", "به‌جای نام‌ها، شماره‌ها و پیوندها، جانگهدار. پیام‌های حساس کنار گذاشته می‌شوند."], ["check", "متن‌باز.", "هر کسی می‌تواند کد را بررسی کند."]],
+            privLimit: "آنچه هوش مصنوعی می‌بیند را کمتر می‌کند. اما تضمین نیست.",
+            privMore: "امن است؟ پاسخ کامل (به انگلیسی) ←",
+            maskA: "آنچه مدرسه فرستاد",
+            maskB: "آنچه هوش مصنوعی می‌بیند",
+            slipA: "معلم Virtanen: Aino لباس ورزشش را جا گذاشته. با شمارهٔ 040 123 4567 با من تماس بگیرید.",
+            slipB: "<span class=\"ph\">[معلم الف]</span>: <span class=\"ph\">[بچهٔ الف]</span> لباس ورزشش را جا گذاشته. با شمارهٔ <span class=\"ph\">[تلفن 1]</span> با من تماس بگیرید.",
+            agH: "در ChatGPT با افزونهٔ ما بپرسید",
+            agP: "افزونهٔ Parent Recap را به ChatGPT اضافه کنید و بپرسید «Aino فردا چه لازم دارد؟» از روی خلاصه‌های شما جواب می‌دهد. برای نسخهٔ آنلاین.",
+            agBtn: "افزودن افزونهٔ ChatGPT ←",
+            faqH: "پرسش‌ها",
+            faq: [["هزینه‌اش چقدر است؟", "هیچ. نسخهٔ کامپیوتری از Claude یا ChatGPT خودتان استفاده می‌کند و ChatGPT Free هم کار می‌کند."], ["دادن اطلاعات ورود Wilma به آن امن است؟", "فقط می‌خواند. روی کامپیوتر خودتان رمز عبور هرگز از آن بیرون نمی‌رود. پاسخ کامل نسخهٔ آنلاین را هم توضیح می‌دهد."], ["کدام مدرسه‌ها و سامانه‌ها؟", "Wilma در همهٔ شهرهای فنلاند که از آن استفاده می‌کنند، به‌علاوهٔ eVaka، Eepos، MyClub، Gmail و گروه‌های WhatsApp."], ["چه زبان‌هایی؟", "فنلاندی، انگلیسی و چینی، که اهل زبان بررسی‌شان کرده‌اند. همچنین روسی، اوکراینی، عربی، استونیایی، سومالیایی، فارسی، ترکی، کردی (سورانی و کرمانجی)، ویتنامی، آلبانیایی، سوئدی و اسپانیایی، که هنوز بررسی نشده‌اند. هر پدر یا مادر زبان خودش را انتخاب می‌کند."], ["ChatGPT خودش نمی‌تواند Wilma را بخواند؟", "نمی‌تواند هر شب وارد Wilma شود. Parent Recap این کار را می‌کند و یک خلاصهٔ مرتب به آن می‌دهد."], ["گروه WhatsApp کلاس را هم می‌خواند؟", "فقط در نسخهٔ کامپیوتری، و فقط گروه‌هایی که خودتان انتخاب کنید."], ["اگر خلاصه چیزی را اشتباه بگوید چه؟", "در خلاصه روی «این اشتباه است» بزنید. هر خلاصه همچنین فهرست می‌کند چه چیزهایی را خوانده است."]],
+            finalH: "از همین امشب، یک ایمیل به‌جای همهٔ آن اپ‌ها.",
+            f1: "ثبت‌نام رایگان",
+            f2: "روی کامپیوترتان اجرا کنید",
+            fine: "از Kinlace. خانواده‌ها، نام‌ها و پیام‌های نمونه ساختگی‌اند.",
+            links1: ["حریم خصوصی", "امن است؟", "سامانه‌های پشتیبانی‌شده", "دربارهٔ ما"],
+            links2: ["کد منبع", "مجوز MIT", "شرایط", "تماس"],
+            brief: {"time": "21:03", "inbox": "صندوق ورودی", "to": "به من · سه‌شنبه 23 سپتامبر", "t": "خلاصهٔ شما برای چهارشنبه", "kids": [["Aino · 3B", ["پنجشنبه اردو به Nuuksio: ناهار همراه و لباس بارانی.", "امتحان ریاضی به دوشنبه 29 سپتامبر منتقل شد."]], ["Eero · Leppävaara PK-35 U10", ["مسابقهٔ شنبه ساعت 10:30 شروع می‌شود، نه 11:00.", "بازارچهٔ شیرینی در جشن پاییزی: کلاس نان شیرین خواسته است."]]], "todoH": "کارها", "todo": [["رضایت‌نامهٔ اردو را در Wilma امضا کنید", "چهارشنبه"], ["حق عضویت باشگاه را بپردازید، 45 €", "30 سپتامبر"], ["در «3B vanhemmat» برای یک نوبت بازارچهٔ شیرینی اسم بنویسید", "جمعه"]], "ics": "📅 2 رویداد تقویم پیوست شده", "foot": "چیزی اشتباه است؟ با یک ضربه به ما بگویید."},
+            aiNote: "این صفحه را هوش مصنوعی ترجمه کرده و هنوز اهل زبان آن را بررسی نکرده است.",
+          },
+          tr: {
+            nav: ["Nasıl çalışır", "Gizlilik", "Sorular"],
+            press: "Yle’de yer aldı",
+            eyebrow: "Finlandiya’daki ebeveynler için",
+            h1: "Okuldan gelen tüm mesajlar.\nHer akşam tek bir e-posta.",
+            lede: "Wilma, eVaka, kulüpler ve daha fazlası: neler olduğu ve ne yapmanız gerektiği, düzenli bir şekilde. Kendi dilinizde.",
+            prim: "Ücretsiz kaydolun",
+            micro: "5 dakika · kurulum yok",
+            video: "1 dakikalık video (İngilizce)",
+            alt: "Tamamen gizli olsun mu? Kendi bilgisayarınızda çalıştırın →",
+            trust: ["Ücretsiz", "Açık kaynak", "Salt okunur"],
+            cap: "Örnek bir özet. Aile hayali.",
+            more: "Özetin tamamını göster",
+            less: "Daha az göster",
+            noteLabel: "Örnek özet",
+            srcH: "Okulunuzun zaten kullandığı uygulamaları okur",
+            cty: "Şu ülkenin sistemleri gösteriliyor:",
+            countries: {"FI": "Finlandiya", "SE": "İsveç", "NL": "Hollanda", "OTHER": "Başka bir ülke"},
+            soonH: {"SE": "Henüz İsveç’te yok", "NL": "Henüz Hollanda’da yok", "OTHER": "Henüz ülkenizde yok"},
+            soonP: "Çocuklarınızın hangi ülkede okula gittiğini ve okulun hangi uygulamaları kullandığını bize yazın. Orada çalışmaya başladığında size haber veririz.",
+            soonMail: "hello@parentrecap.com adresine yazın",
+            allSys: "Desteklenen tüm sistemleri görün (İngilizce) →",
+            whyH: "Çok fazla uygulama. Çoğu Fince.",
+            whyP: "Wilma’da bir gezi formu, MyClub’da ertelenen bir maç, WhatsApp’ta bir kermes. Birini kaçırırsanız çocuğunuz yağmurluksuz kalır.",
+            quote: "“Özellikle çok dilli ebeveynler açısından faydalı görünüyor.”",
+            quoteBy: "Sari Haapakangas, Finceden çevrilmiştir",
+            press2: "Yle haberini okuyun (İngilizce)",
+            howH: "Nasıl çalışır",
+            steps: [["Bir kez bağlanın", "Wilma’ya giriş yapın ve neyin okunacağını seçin. 5–10 dakika."], ["Her akşam okur", "Dünden bu yana gelen her şey, gereksizler hariç."], ["Tek bir e-posta alırsınız", "Her çocuk için: neler var, ne yapılacak, ne zamana kadar. Takvim etkinlikleri ekte."]],
+            vid: "Bir dakikada Parent Recap (İngilizce)",
+            startH: "Başlamanın iki yolu. İkisi de ücretsiz.",
+            startP: "Sonra değiştirebilirsiniz.",
+            rows: ["Süre", "Okuduğu", "Yapay zekâ hesabı", "ChatGPT’ye veya Claude’a sorun", "Şifreleriniz", "Ücret"],
+            hosted: {"title": "Biz sizin için çalıştırırız", "tag": "Bilgisayar gerekmez", "vals": ["5 dakika, tek form", "Wilma, eVaka, MyClub, Eepos", "Gerekmez", "Evet, ChatGPT’de", "Stockholm’deki sunucumuzda, yalnızca Wilma’yı okumak için", "Yer kaldıkça ücretsiz"], "cta": "Ücretsiz kaydolun"},
+            local: {"title": "Kendi bilgisayarınızda çalıştırın", "tag": "En gizli seçenek", "vals": ["Yaklaşık 10 dakika", "Hepsi, ayrıca WhatsApp ve Gmail", "Claude Pro veya Max ya da herhangi bir ChatGPT planı", "Evet, Claude Code, Claude Desktop veya Codex’te", "Bilgisayarınızın şifre deposunda", "Ücretsiz"], "cta": "Kurulum satırını alın"},
+            instH: "Bilgisayarınızda deneyin",
+            instP: "Terminal’e veya PowerShell’e tek bir satır yapıştırın. Bir kurulum sayfası açılır ve size yol gösterir. İlk özetiniz kurulum sırasında gelir.",
+            instNeed: "Evde, akşamları açık ya da uyku modunda olan bir Mac veya Windows bilgisayar gerekir.",
+            readme: "GitHub’dan başlayın. Ayrıntılar README’de (İngilizce) →",
+            privH: "Salt okunur. Yalnızca özetiniz için kullanılır.",
+            facts: [["arrow", "Salt okunur.", "Asla yanıt vermez, imzalamaz, göndermez."], ["lock", "Şifreniz.", "Kendi bilgisayarınızda: şifre deposunda. Bizim sunucumuzda: yalnızca hanenizin okuyabildiği bir dosyada."], ["eye", "Yapay zekânın gördüğü.", "İsimler, numaralar ve bağlantılar yerine yer tutucular. Hassas mesajlar gönderilmez."], ["check", "Açık kaynak.", "Kodu herkes inceleyebilir."]],
+            privLimit: "Yapay zekânın gördüklerini azaltır. Bu bir garanti değildir.",
+            privMore: "Güvenli mi? Ayrıntılı yanıt (İngilizce) →",
+            maskA: "Okulun gönderdiği",
+            maskB: "Yapay zekânın gördüğü",
+            slipA: "Virtanen Öğretmen: Aino beden eğitimi kıyafetini unuttu. Beni 040 123 4567 numarasından arayın.",
+            slipB: "<span class=\"ph\">[Öğretmen A]</span>: <span class=\"ph\">[Çocuk A]</span> beden eğitimi kıyafetini unuttu. Beni <span class=\"ph\">[telefon 1]</span> numarasından arayın.",
+            agH: "Eklentimizle ChatGPT’ye sorun",
+            agP: "Parent Recap eklentisini ChatGPT’ye ekleyin ve “Aino’nun yarın neye ihtiyacı var?” diye sorun. Özetlerinize dayanarak yanıt verir. Bizim çalıştırdığımız sürüm için.",
+            agBtn: "ChatGPT eklentisini ekleyin →",
+            faqH: "Sorular",
+            faq: [["Ücreti ne kadar?", "Hiçbir şey. Bilgisayar sürümü kendi Claude veya ChatGPT hesabınızı kullanır, ChatGPT Free da yeterli."], ["Wilma giriş bilgilerimi vermek güvenli mi?", "Yalnızca okur. Kendi bilgisayarınızda şifre bilgisayardan hiç çıkmaz. Ayrıntılı yanıt bizim çalıştırdığımız sürümü de anlatır."], ["Hangi okullar ve sistemler?", "Wilma’yı kullanan tüm Fin şehirlerinde Wilma, ayrıca eVaka, Eepos, MyClub, Gmail ve WhatsApp grupları."], ["Hangi diller?", "Fince, İngilizce ve Çince, ana dili konuşanlar tarafından kontrol edildi. Ayrıca Rusça, Ukraynaca, Arapça, Estonca, Somalice, Farsça, Türkçe, Kürtçe (Sorani ve Kurmanci), Vietnamca, Arnavutça, İsveççe ve İspanyolca var, bunlar henüz kontrol edilmedi. Her ebeveyn kendi dilini seçer."], ["ChatGPT Wilma’yı kendisi okuyamaz mı?", "Her akşam Wilma’ya giriş yapamaz. Parent Recap bunu yapar ve ona temiz bir özet verir."], ["Sınıfın WhatsApp grubunu okur mu?", "Yalnızca bilgisayar sürümünde ve yalnızca seçtiğiniz grupları."], ["Özette bir hata olursa?", "Özetteki “bu yanlış” düğmesine dokunun. Her özet neleri okuduğunu da listeler."]],
+            finalH: "Bu akşam, onca uygulama yerine tek bir e-posta.",
+            f1: "Ücretsiz kaydolun",
+            f2: "Bilgisayarınızda çalıştırın",
+            fine: "Kinlace tarafından. Örneklerdeki aileler, isimler ve mesajlar hayalidir.",
+            links1: ["Gizlilik", "Güvenli mi?", "Desteklenen sistemler", "Hakkında"],
+            links2: ["Kaynak kodu", "MIT lisansı", "Koşullar", "İletişim"],
+            brief: {"time": "21:03", "inbox": "Gelen Kutusu", "to": "bana · Sal 23 Eyl", "t": "Çarşamba için özetiniz", "kids": [["Aino · 3B", ["Perşembe Nuuksio gezisi: yanınıza yemek ve yağmurluk alın.", "Matematik sınavı 29 Eylül Pazartesi’ye ertelendi."]], ["Eero · Leppävaara PK-35 U10", ["Cumartesi maçı 11:00’de değil, 10:30’da başlıyor.", "Sonbahar şenliğindeki kermes: sınıf çörek istiyor."]]], "todoH": "Yapılacaklar", "todo": [["Wilma’da gezi iznini imzalayın", "Çar"], ["Kulüp ücretini ödeyin, 45 €", "30 Eyl"], ["“3B vanhemmat” grubunda kermes için bir saate yazılın", "Cum"]], "ics": "📅 2 takvim etkinliği ekte", "foot": "Bir yanlışlık mı var? Tek dokunuşla bize bildirin."},
+            aiNote: "Bu sayfa yapay zekâ ile çevrildi ve henüz ana dili Türkçe olan biri tarafından kontrol edilmedi.",
+          },
+          ckb: {
+            nav: ["چۆن کار دەکات", "تایبەتمەندی", "پرسیارەکان"],
+            press: "وەک لە Yle باسکراوە",
+            eyebrow: "بۆ دایکان و باوکان لە فینلەند",
+            h1: "هەموو نامەکانی قوتابخانە.\nهەموو ئێوارەیەک یەک ئیمەیڵ.",
+            lede: "Wilma، eVaka، یانەکان و زیاتر، ڕێکخراو بەپێی ئەوەی چی هەیە و چی بکەیت. بە زمانی خۆت.",
+            prim: "بەخۆڕایی تۆمار بکە",
+            micro: "5 خولەک · پێویست بە دامەزراندن ناکات",
+            video: "ڤیدیۆیەکی 1 خولەکی (بە ئینگلیزی)",
+            alt: "دەتەوێت تەواو تایبەت بێت؟ لەسەر کۆمپیوتەری خۆت کاری پێ بکە ←",
+            trust: ["بەخۆڕایی", "سەرچاوە کراوە", "تەنیا خوێندنەوە"],
+            cap: "نموونەیەکی پوختە. ئەم خێزانە ڕاستەقینە نییە.",
+            more: "هەموو پوختەکە پیشان بدە",
+            less: "کەمتر پیشان بدە",
+            noteLabel: "نموونەی پوختە",
+            srcH: "ئەو ئەپانە دەخوێنێتەوە کە قوتابخانەکەت ئێستا بەکاریان دەهێنێت",
+            cty: "پیشاندانی سیستەمەکان بۆ",
+            countries: {"FI": "فینلەند", "SE": "سوید", "NL": "هۆڵەندا", "OTHER": "وڵاتێکی تر"},
+            soonH: {"SE": "هێشتا لە سوید نییە", "NL": "هێشتا لە هۆڵەندا نییە", "OTHER": "هێشتا لە وڵاتەکەت نییە"},
+            soonP: "پێمان بڵێ منداڵەکانت لە کوێ دەخوێنن و قوتابخانەکە چ ئەپێک بەکار دەهێنێت. کاتێک لەوێ کار بکات بۆت دەنووسین.",
+            soonMail: "بنووسە بۆ hello@parentrecap.com",
+            allSys: "هەموو سیستەمە پشتگیریکراوەکان ببینە (بە ئینگلیزی) ←",
+            whyH: "ئەپی زۆر زۆر. زۆربەیان بە فینلەندی.",
+            whyP: "فۆرمی گەشتێک لە Wilma، یارییەک کە کاتەکەی گۆڕاوە لە MyClub، فرۆشی شیرینی لە WhatsApp. یەکێکیان لەدەست بدە و منداڵەکەت بێ جلی باران دەمێنێتەوە.",
+            quote: "«بەتایبەتی لە ڕوانگەی دایک و باوکە فرەزمانەکانەوە بەسوود دیارە.»",
+            quoteBy: "Sari Haapakangas، وەرگێڕدراو لە فینلەندییەوە",
+            press2: "ڕاپۆرتەکەی Yle بخوێنەوە (بە ئینگلیزی)",
+            howH: "چۆن کار دەکات",
+            steps: [["یەک جار پەیوەستی بکە", "بچۆ ژوورەوەی Wilma و هەڵبژێرە چی بخوێنرێتەوە. 5–10 خولەک."], ["هەموو ئێوارەیەک دەخوێنێتەوە", "هەموو شتێکی نوێ لە دوێنێوە، بەبێ قسەی زیادە."], ["یەک ئیمەیڵ وەردەگریت", "بۆ هەر منداڵێک: چی هەیە، چی بکەیت، تا کەی. ڕووداوەکانی ساڵنامە هاوپێچن."]],
+            vid: "Parent Recap لە یەک خولەکدا (بە ئینگلیزی)",
+            startH: "دوو ڕێگا بۆ دەستپێکردن. هەردووکیان بەخۆڕایین.",
+            startP: "دواتر دەتوانیت بیگۆڕیت.",
+            rows: ["کات", "چی دەخوێنێتەوە", "هەژماری زیرەکی دەستکرد", "پرسیار لە ChatGPT یان Claude", "وشە نهێنییەکانت", "تێچوون"],
+            hosted: {"title": "ئێمە بۆت کاری پێ دەکەین", "tag": "پێویستت بە کۆمپیوتەر نییە", "vals": ["5 خولەک، یەک فۆرم", "Wilma، eVaka، MyClub، Eepos", "هیچ", "بەڵێ، لە ChatGPT", "لەسەر سێرڤەرەکەمان لە ستۆکهۆڵم، تەنیا بۆ خوێندنەوەی Wilma", "بەخۆڕایی تا جێگا ماوە"], "cta": "بەخۆڕایی تۆمار بکە"},
+            local: {"title": "لەسەر کۆمپیوتەری خۆت کاری پێ بکە", "tag": "تایبەتترین", "vals": ["نزیکەی 10 خولەک", "هەمووی، لەگەڵ WhatsApp و Gmail", "Claude Pro یان Max، یان هەر پلانێکی ChatGPT", "بەڵێ، لە Claude Code، Claude Desktop یان Codex", "لە کۆگای وشەی نهێنیی کۆمپیوتەرەکەت", "بەخۆڕایی"], "cta": "هێڵی دامەزراندن وەربگرە"},
+            instH: "لەسەر کۆمپیوتەرەکەت تاقی بکەرەوە",
+            instP: "یەک هێڵ بلکێنە ناو Terminal یان PowerShell. پەڕەیەکی ڕێکخستن دەکرێتەوە و ڕێنماییت دەکات. یەکەم پوختەکەت لە کاتی ڕێکخستندا دەگات.",
+            instNeed: "پێویستت بە Mac یان کۆمپیوتەرێکی Windows لە ماڵەوە هەیە، کە ئێواران هەڵکرابێت یان لە دۆخی خەودا بێت.",
+            readme: "لە GitHub دەست پێ بکە. وردەکارییەکان لە README دان (بە ئینگلیزی) ←",
+            privH: "تەنیا خوێندنەوە. تەنیا بۆ پوختەکەت بەکاردێت.",
+            facts: [["arrow", "تەنیا خوێندنەوە.", "هەرگیز وەڵام ناداتەوە، واژۆ ناکات و هیچ نانێرێت."], ["lock", "وشەی نهێنییەکەت.", "لەسەر کۆمپیوتەرەکەت: لە کۆگای وشەی نهێنییەکەیدا. وەشانی سەر سێرڤەر: لە فایلێکدا کە تەنیا خێزانەکەت دەتوانێت بیخوێنێتەوە."], ["eye", "ئەوەی زیرەکی دەستکرد دەیبینێت.", "نیشانەی جێگرەوە لە جیاتی ناو، ژمارە و بەستەر. نامە هەستیارەکان ڕادەگیرێن."], ["check", "سەرچاوە کراوە.", "هەر کەسێک دەتوانێت کۆدەکە بپشکنێت."]],
+            privLimit: "ئەوەی زیرەکی دەستکرد دەیبینێت کەم دەکاتەوە. بەڵام گەرەنتی نییە.",
+            privMore: "ئایا پارێزراوە؟ وەڵامی تەواو (بە ئینگلیزی) ←",
+            maskA: "ئەوەی قوتابخانە ناردی",
+            maskB: "ئەوەی زیرەکی دەستکرد دەیبینێت",
+            slipA: "مامۆستا Virtanen: Aino جلی وەرزشییەکەی لەبیر کردووە. لە 040 123 4567 پەیوەندیم پێوە بکە.",
+            slipB: "<span class=\"ph\">[مامۆستا ئ]</span>: <span class=\"ph\">[منداڵ ئ]</span> جلی وەرزشییەکەی لەبیر کردووە. لە <span class=\"ph\">[تەلەفۆن 1]</span> پەیوەندیم پێوە بکە.",
+            agH: "لە ChatGPT بە پلەگینەکەمان پرسیار بکە",
+            agP: "پلەگینی Parent Recap بۆ ChatGPT زیاد بکە و بپرسە «Aino سبەی پێویستی بە چییە؟» لە پوختەکانتەوە وەڵام دەداتەوە. بۆ وەشانی سەر سێرڤەر.",
+            agBtn: "پلەگینی ChatGPT زیاد بکە ←",
+            faqH: "پرسیارەکان",
+            faq: [["تێچوونی چەندە؟", "هیچ. وەشانی کۆمپیوتەر Claude یان ChatGPT ی خۆت بەکار دەهێنێت، و ChatGPT Free بەسە."], ["ئایا پارێزراوە زانیاریی چوونەژوورەوەی Wilma ی پێ بدەم؟", "تەنیا دەخوێنێتەوە. لەسەر کۆمپیوتەرەکەت وشەی نهێنی هەرگیز لێی دەرناچێت. وەڵامی تەواو باسی وەشانی سەر سێرڤەریش دەکات."], ["کام قوتابخانە و سیستەمانە؟", "Wilma لە هەموو شارێکی فینلەند کە بەکاری دەهێنێت، لەگەڵ eVaka، Eepos، MyClub، Gmail و گرووپەکانی WhatsApp."], ["چ زمانێک؟", "فینلەندی، ئینگلیزی و چینی، کە قسەکەرانی ڕەسەن پشکنیویانە. هەروەها ڕووسی، ئۆکراینی، عەرەبی، ئیستۆنی، سۆماڵی، فارسی، تورکی، کوردی (سۆرانی و کورمانجی)، ڤیەتنامی، ئەلبانی، سویدی و ئیسپانی، کە هێشتا نەپشکنراون. هەر دایک یان باوکێک زمانی خۆی هەڵدەبژێرێت."], ["ئایا ChatGPT خۆی ناتوانێت Wilma بخوێنێتەوە؟", "ناتوانێت هەموو ئێوارەیەک بچێتە ژوورەوەی Wilma. Parent Recap ئەوە دەکات و پوختەیەکی ڕێکوپێکی دەداتێ."], ["ئایا گرووپی پۆل لە WhatsApp دەخوێنێتەوە؟", "تەنیا لە وەشانی کۆمپیوتەر، و تەنیا ئەو گرووپانەی خۆت هەڵیاندەبژێریت."], ["ئەگەر پوختەیەک شتێکی هەڵە بڵێت چی؟", "لە پوختەکەدا «ئەمە هەڵەیە» دابگرە. هەر پوختەیەک ئەوەش دەنووسێت کە چی خوێندۆتەوە."]],
+            finalH: "ئەم ئێوارەیە، یەک ئیمەیڵ لە جیاتی هەموو ئەو ئەپانە.",
+            f1: "بەخۆڕایی تۆمار بکە",
+            f2: "لەسەر کۆمپیوتەرەکەت کاری پێ بکە",
+            fine: "لەلایەن Kinlace. خێزان، ناو و نامەکانی ناو نموونەکان ڕاستەقینە نین.",
+            links1: ["تایبەتمەندی", "ئایا پارێزراوە؟", "سیستەمە پشتگیریکراوەکان", "دەربارە"],
+            links2: ["کۆدی سەرچاوە", "مۆڵەتی MIT", "مەرجەکان", "پەیوەندی"],
+            brief: {"time": "21:03", "inbox": "هاتووەکان", "to": "بۆ من · سێشەممە 23ی ئەیلوول", "t": "پوختەکەت بۆ چوارشەممە", "kids": [["Aino · 3B", ["پێنجشەممە گەشت بۆ Nuuksio: نانی نیوەڕۆ لەگەڵ خۆی و جلی باران.", "تاقیکردنەوەی بیرکاری گوازرایەوە بۆ دووشەممە 29ی ئەیلوول."]], ["Eero · Leppävaara PK-35 U10", ["یارییەکەی شەممە کاتژمێر 10:30 دەست پێ دەکات، نەک 11:00.", "فرۆشی شیرینی لە ئاهەنگی پاییز: پۆلەکە داوای کولێرەی شیرین دەکات."]]], "todoH": "کارەکان", "todo": [["مۆڵەتی گەشتەکە لە Wilma واژۆ بکە", "چوارشەممە"], ["کرێی یانەکە بدە، 45 €", "30ی ئەیلوول"], ["لە «3B vanhemmat» ناو بنووسە بۆ نۆرەیەک لە فرۆشی شیرینی", "هەینی"]], "ics": "📅 2 ڕووداوی ساڵنامە هاوپێچ کراون", "foot": "شتێک هەڵەیە؟ بە یەک دەستلێدان پێمان بڵێ."},
+            aiNote: "ئەم پەڕەیە زیرەکی دەستکرد وەریگێڕاوە و هێشتا قسەکەرێکی ڕەسەن نەیپشکنیوە.",
+          },
+          kmr: {
+            nav: ["Çawa dixebite", "Nepenî", "Pirs"],
+            press: "Li ser Yle hate nîşandan",
+            eyebrow: "Ji bo dêûbavên li Fînlendayê",
+            h1: "Hemû peyamên dibistanê.\nHer êvar yek e-name.",
+            lede: "Wilma, eVaka, klub û yên din, li gorî tiştên ku dibin û karên ku divê tu bikî rêzkirî. Bi zimanê te.",
+            prim: "Belaş tomar bibe",
+            micro: "5 deqe · tiştek nayê sazkirin",
+            video: "Vîdyoya 1 deqeyî (bi îngilîzî)",
+            alt: "Tu dixwazî bi tevahî taybet be? Li ser komputera xwe bixebitîne →",
+            trust: ["Belaş", "Çavkaniya vekirî", "Tenê xwendin"],
+            cap: "Kurteyek mînak. Malbat ne rast e.",
+            more: "Hemû kurteyê nîşan bide",
+            less: "Kêmtir nîşan bide",
+            noteLabel: "Kurteya mînak",
+            srcH: "Appên ku dibistana te jixwe bi kar tîne dixwîne",
+            cty: "Pergalên vî welatî tên nîşandan:",
+            countries: {"FI": "Fînlenda", "SE": "Swêd", "NL": "Holenda", "OTHER": "Welatekî din"},
+            soonH: {"SE": "Hêj li Swêdê tune", "NL": "Hêj li Holendayê tune", "OTHER": "Hêj li welatê te tune"},
+            soonP: "Ji me re binivîse zarokên te li ku diçin dibistanê û dibistan kîjan appan bi kar tîne. Gava ku li wir bixebite, em ê ji te re binivîsin.",
+            soonMail: "Ji hello@parentrecap.com re binivîse",
+            allSys: "Hemû pergalên piştgirîkirî bibîne (bi îngilîzî) →",
+            whyH: "Gelek app. Piraniya wan bi fînî.",
+            whyP: "Formeke gerê di Wilma de, maçeke guhertî di MyClub de, firotana şîraniyan di WhatsApp de. Yekê ji bîr bike û zaroka te bê cilên baranê dimîne.",
+            quote: "“Bi taybetî ji aliyê dêûbavên pirzimanî ve bikêr xuya dike.”",
+            quoteBy: "Sari Haapakangas, ji fînî hatiye wergerandin",
+            press2: "Nûçeya Yle bixwîne (bi îngilîzî)",
+            howH: "Çawa dixebite",
+            steps: [["Carekê girê bide", "Têkeve Wilma û hilbijêre ka çi were xwendin. 5–10 deqe."], ["Her êvar dixwîne", "Her tiştê nû ji duh ve, bê tiştên bêwate."], ["Tu yek e-name distînî", "Ji bo her zarokî: çi heye, çi divê were kirin, heta kengê. Bûyerên salnameyê pêvekirî ne."]],
+            vid: "Parent Recap di yek deqeyê de (bi îngilîzî)",
+            startH: "Du rê ji bo destpêkê. Herdu jî belaş in.",
+            startP: "Tu dikarî paşê biguherînî.",
+            rows: ["Dem", "Çi dixwîne", "Hesabê AI", "Ji ChatGPT an Claude bipirse", "Şîfreyên te", "Biha"],
+            hosted: {"title": "Em ji bo te dixebitînin", "tag": "Komputer ne pêwîst e", "vals": ["5 deqe, yek form", "Wilma, eVaka, MyClub, Eepos", "Ne pêwîst e", "Erê, di ChatGPT de", "Li ser servera me ya li Stockholmê, tenê ji bo xwendina Wilma", "Belaş heta ku cih hebin"], "cta": "Belaş tomar bibe"},
+            local: {"title": "Li ser komputera xwe bixebitîne", "tag": "Herî taybet", "vals": ["Nêzîkî 10 deqe", "Hemû, bi WhatsApp û Gmail re", "Claude Pro an Max, an her plana ChatGPT", "Erê, di Claude Code, Claude Desktop an Codex de", "Di embara şîfreyan a komputera te de", "Belaş"], "cta": "Rêza sazkirinê bistîne"},
+            instH: "Li ser komputera xwe biceribîne",
+            instP: "Yek rêzê têxe Terminal an PowerShell. Rûpeleke sazkirinê vedibe û rê nîşanî te dide. Kurteya te ya yekem di dema sazkirinê de tê.",
+            instNeed: "Ji te re Mac an komputereke Windows li malê pêwîst e, ku êvarê vekirî an di xewê de be.",
+            readme: "Ji GitHub dest pê bike. Hûrgilî di README de ne (bi îngilîzî) →",
+            privH: "Tenê xwendin. Tenê ji bo kurteya te tê bikaranîn.",
+            facts: [["arrow", "Tenê xwendin.", "Qet bersiv nade, îmze nake û tiştekî naşîne."], ["lock", "Şîfreya te.", "Li ser komputera te: di embara şîfreyan a wê de. Guhertoya me: di pelekê de ku tenê malbata te dikare bixwîne."], ["eye", "AI çi dibîne.", "Li şûna nav, hejmar û girêdanan nîşanên cihgir. Peyamên hestiyar nayên şandin."], ["check", "Çavkaniya vekirî.", "Her kes dikare kodê kontrol bike."]],
+            privLimit: "Ew tiştên ku AI dibîne kêm dike. Ev ne garantî ye.",
+            privMore: "Ewle ye? Bersiva tevahî (bi îngilîzî) →",
+            maskA: "Tiştê ku dibistanê şand",
+            maskB: "Tiştê ku AI dibîne",
+            slipA: "Mamoste Virtanen: Aino cilên xwe yên werzişê ji bîr kirine. Ji min re telefon bikin: 040 123 4567.",
+            slipB: "<span class=\"ph\">[Mamoste A]</span>: <span class=\"ph\">[Zarok A]</span> cilên xwe yên werzişê ji bîr kirine. Ji min re telefon bikin: <span class=\"ph\">[telefon 1]</span>.",
+            agH: "Bi pêveka me ji ChatGPT bipirse",
+            agP: "Pêveka Parent Recap li ChatGPT zêde bike û bipirse “Sibê Aino çi hewce dike?” Ew ji kurteyên te bersiv dide. Ji bo guhertoya ku em dixebitînin.",
+            agBtn: "Pêveka ChatGPT zêde bike →",
+            faqH: "Pirs",
+            faq: [["Bihayê wê çiqas e?", "Tiştek. Guhertoya komputerê Claude an ChatGPT ya te bi kar tîne, û ChatGPT Free jî dixebite."], ["Ewle ye ku ez têketina xwe ya Wilma bidim?", "Ew tenê dixwîne. Li ser komputera te şîfre qet jê dernakeve. Bersiva tevahî guhertoya me jî vedibêje."], ["Kîjan dibistan û pergal?", "Wilma li her bajarê Fînlendayê ku wê bi kar tîne, û her wiha eVaka, Eepos, MyClub, Gmail û komên WhatsApp."], ["Kîjan ziman?", "Fînî, îngilîzî û çînî, ji aliyê axêverên zikmakî ve hatine kontrolkirin. Her wiha rûsî, ukraynî, erebî, estonî, somalî, farisî, tirkî, kurdî (soranî û kurmancî), vietnamî, albanî, swêdî û spanî, hêj nehatine kontrolkirin. Her dê an bav zimanê xwe hildibijêre."], ["Ma ChatGPT bi xwe nikare Wilma bixwîne?", "Ew nikare her êvar têkeve Wilma. Parent Recap vê dike û kurteyeke paqij dide wê."], ["Ew koma WhatsApp ya polê dixwîne?", "Tenê di guhertoya komputerê de, û tenê komên ku tu hildibijêrî."], ["Heke kurte tiştekî şaş bibêje?", "Di kurteyê de li “ev şaş e” bitikîne. Her kurte herwiha tiştên ku xwendine rêz dike."]],
+            finalH: "Îşev, li şûna hemû wan appan yek e-name.",
+            f1: "Belaş tomar bibe",
+            f2: "Li ser komputera xwe bixebitîne",
+            fine: "Ji aliyê Kinlace ve. Malbat, nav û peyamên di mînakan de ne rast in.",
+            links1: ["Nepenî", "Ewle ye?", "Pergalên piştgirîkirî", "Derbarê me de"],
+            links2: ["Koda çavkaniyê", "Lîsansa MIT", "Merc", "Têkilî"],
+            brief: {"time": "21:03", "inbox": "Qutiya hatî", "to": "ji min re · Sêş 23 Îlon", "t": "Kurteya te ji bo Çarşemê", "kids": [["Aino · 3B", ["Pêncşemê gera Nuuksio: xwarina bi xwe re û cilên baranê.", "Ezmûna matematîkê hate guhertin bo Duşemê 29ê Îlonê."]], ["Eero · Leppävaara PK-35 U10", ["Maça Şemiyê di 10:30 de dest pê dike, ne di 11:00 de.", "Firotana şîraniyan di şahiya payîzê de: pol nanê şîrîn dixwaze."]]], "todoH": "Karên kirinê", "todo": [["Destûra gerê di Wilma de îmze bike", "Çarş"], ["Heqê klubê bide, 45 €", "30 Îlon"], ["Di “3B vanhemmat” de ji bo firotana şîraniyan demekê hilbijêre", "În"]], "ics": "📅 2 bûyerên salnameyê pêvekirî ne", "foot": "Tiştek şaş e? Bi yek tikandinê ji me re bibêje."},
+            aiNote: "Ev rûpel ji aliyê AI ve hatiye wergerandin û hêj ji aliyê axêvereke zikmakî ve nehatiye kontrolkirin.",
+          },
+          vi: {
+            nav: ["Cách hoạt động", "Quyền riêng tư", "Câu hỏi"],
+            press: "Đã lên Yle",
+            eyebrow: "Dành cho phụ huynh ở Phần Lan",
+            h1: "Mọi tin nhắn từ trường.\nMột email mỗi tối.",
+            lede: "Wilma, eVaka, câu lạc bộ và nhiều nữa, được sắp xếp thành việc sắp diễn ra và việc cần làm. Bằng ngôn ngữ của bạn.",
+            prim: "Đăng ký miễn phí",
+            micro: "5 phút · không cần cài đặt",
+            video: "Video 1 phút (bằng tiếng Anh)",
+            alt: "Muốn hoàn toàn riêng tư? Chạy trên máy tính của bạn →",
+            trust: ["Miễn phí", "Mã nguồn mở", "Chỉ đọc"],
+            cap: "Một bản tóm tắt mẫu. Gia đình trong ví dụ là hư cấu.",
+            more: "Xem toàn bộ bản tóm tắt",
+            less: "Thu gọn",
+            noteLabel: "Bản tóm tắt mẫu",
+            srcH: "Đọc các ứng dụng trường bạn đang dùng",
+            cty: "Hệ thống tại",
+            countries: {"FI": "Phần Lan", "SE": "Thụy Điển", "NL": "Hà Lan", "OTHER": "Quốc gia khác"},
+            soonH: {"SE": "Chưa có ở Thụy Điển", "NL": "Chưa có ở Hà Lan", "OTHER": "Chưa có ở nước bạn"},
+            soonP: "Hãy cho chúng tôi biết con bạn học ở đâu và trường dùng ứng dụng nào. Chúng tôi sẽ báo khi dịch vụ có ở đó.",
+            soonMail: "Viết cho hello@parentrecap.com",
+            allSys: "Xem tất cả hệ thống được hỗ trợ (bằng tiếng Anh) →",
+            whyH: "Quá nhiều ứng dụng. Phần lớn bằng tiếng Phần Lan.",
+            whyP: "Một phiếu đi dã ngoại trong Wilma, một trận đấu đổi giờ trong MyClub, một buổi bán bánh trong WhatsApp. Bỏ lỡ một tin là con bạn không có áo mưa.",
+            quote: "“Có vẻ hữu ích, đặc biệt là với các phụ huynh đa ngôn ngữ.”",
+            quoteBy: "Sari Haapakangas, dịch từ tiếng Phần Lan",
+            press2: "Đọc bài của Yle (bằng tiếng Anh)",
+            howH: "Cách hoạt động",
+            steps: [["Kết nối một lần", "Đăng nhập Wilma và chọn những gì cần đọc. 5–10 phút."], ["Đọc mỗi tối", "Mọi thứ mới từ hôm qua, đã lọc bớt tin không cần thiết."], ["Bạn nhận một email", "Theo từng con: có gì, cần làm gì, hạn khi nào. Kèm sự kiện lịch."]],
+            vid: "Parent Recap trong một phút (bằng tiếng Anh)",
+            startH: "Hai cách bắt đầu. Cả hai đều miễn phí.",
+            startP: "Bạn có thể đổi sau.",
+            rows: ["Thời gian", "Đọc", "Tài khoản AI", "Hỏi trong ChatGPT hoặc Claude", "Mật khẩu của bạn", "Chi phí"],
+            hosted: {"title": "Chúng tôi chạy giúp bạn", "tag": "Không cần máy tính", "vals": ["5 phút, một biểu mẫu", "Wilma, eVaka, MyClub, Eepos", "Không cần", "Có, trong ChatGPT", "Trên máy chủ của chúng tôi ở Stockholm, chỉ để đọc Wilma", "Miễn phí khi còn chỗ"], "cta": "Đăng ký miễn phí"},
+            local: {"title": "Chạy trên máy tính của bạn", "tag": "Riêng tư nhất", "vals": ["Khoảng 10 phút", "Tất cả, thêm cả WhatsApp và Gmail", "Claude Pro hoặc Max, hoặc bất kỳ gói ChatGPT nào", "Có, trong Claude Code, Claude Desktop hoặc Codex", "Trong kho mật khẩu của máy tính", "Miễn phí"], "cta": "Lấy dòng lệnh cài đặt"},
+            instH: "Dùng thử trên máy tính của bạn",
+            instP: "Dán một dòng vào Terminal hoặc PowerShell. Một trang thiết lập sẽ mở ra và hướng dẫn bạn. Bản tóm tắt đầu tiên đến ngay trong lúc thiết lập.",
+            instNeed: "Bạn cần một máy Mac hoặc PC Windows ở nhà, bật hoặc ở chế độ ngủ vào buổi tối.",
+            readme: "Bắt đầu từ GitHub. README (bằng tiếng Anh) có đầy đủ chi tiết →",
+            privH: "Chỉ đọc. Chỉ dùng cho bản tóm tắt của bạn.",
+            facts: [["arrow", "Chỉ đọc.", "Không bao giờ trả lời, ký hay gửi gì."], ["lock", "Mật khẩu của bạn.", "Trên máy tính của bạn: trong kho mật khẩu của máy. Bản do chúng tôi chạy: trong một tệp chỉ gia đình bạn đọc được."], ["eye", "Những gì AI thấy.", "Ký hiệu thay cho tên, số điện thoại và đường link. Tin nhắn nhạy cảm được giữ lại."], ["check", "Mã nguồn mở.", "Ai cũng có thể kiểm tra mã."]],
+            privLimit: "Cách này giảm những gì AI thấy. Đây không phải là cam kết tuyệt đối.",
+            privMore: "Có an toàn không? Câu trả lời đầy đủ (bằng tiếng Anh) →",
+            maskA: "Những gì trường gửi",
+            maskB: "Những gì AI thấy",
+            slipA: "Cô Virtanen: Aino quên đồ thể dục. Gọi cho cô qua số 040 123 4567.",
+            slipB: "<span class=\"ph\">[Giáo viên A]</span>: <span class=\"ph\">[Bé A]</span> quên đồ thể dục. Gọi cho cô qua số <span class=\"ph\">[điện thoại 1]</span>.",
+            agH: "Hỏi trong ChatGPT với plugin của chúng tôi",
+            agP: "Thêm plugin Parent Recap vào ChatGPT và hỏi “Ngày mai Aino cần mang gì?” Plugin trả lời dựa trên các bản tóm tắt của bạn. Dành cho bản do chúng tôi chạy.",
+            agBtn: "Thêm plugin ChatGPT →",
+            faqH: "Câu hỏi",
+            faq: [["Chi phí bao nhiêu?", "Không mất gì. Bản chạy trên máy tính dùng Claude hoặc ChatGPT của chính bạn, và ChatGPT Free cũng dùng được."], ["Đưa thông tin đăng nhập Wilma có an toàn không?", "Nó chỉ đọc. Trên máy tính của bạn, mật khẩu không bao giờ rời khỏi máy. Câu trả lời đầy đủ có nói cả về bản do chúng tôi chạy."], ["Hỗ trợ trường và hệ thống nào?", "Wilma ở mọi thành phố Phần Lan có dùng, cùng eVaka, Eepos, MyClub, Gmail và nhóm WhatsApp."], ["Có những ngôn ngữ nào?", "Tiếng Phần Lan, tiếng Anh và tiếng Trung, đã được người bản ngữ kiểm tra. Ngoài ra có tiếng Nga, Ukraina, Ả Rập, Estonia, Somali, Ba Tư, Thổ Nhĩ Kỳ, Kurd (Sorani và Kurmanji), Việt, Albania, Thụy Điển và Tây Ban Nha, chưa được kiểm tra. Mỗi phụ huynh tự chọn ngôn ngữ của mình."], ["ChatGPT không tự đọc Wilma được sao?", "Nó không thể đăng nhập Wilma mỗi tối. Parent Recap làm việc đó và đưa cho nó một bản tóm tắt gọn gàng."], ["Nó có đọc nhóm WhatsApp của lớp không?", "Chỉ bản chạy trên máy tính, và chỉ những nhóm bạn chọn."], ["Nếu bản tóm tắt có chỗ sai thì sao?", "Bấm “cái này sai” trong bản tóm tắt. Mỗi bản tóm tắt cũng ghi rõ những gì đã đọc."]],
+            finalH: "Tối nay, một email thay cho tất cả những ứng dụng đó.",
+            f1: "Đăng ký miễn phí",
+            f2: "Chạy trên máy tính của bạn",
+            fine: "Do Kinlace thực hiện. Các gia đình, tên và tin nhắn trong ví dụ đều là hư cấu.",
+            links1: ["Quyền riêng tư", "Có an toàn không?", "Hệ thống được hỗ trợ", "Giới thiệu"],
+            links2: ["Mã nguồn", "Giấy phép MIT", "Điều khoản", "Liên hệ"],
+            brief: {"time": "21:03", "inbox": "Hộp thư đến", "to": "đến tôi · Th 3, 23/9", "t": "Bản tóm tắt cho thứ Tư", "kids": [["Aino · 3B", ["Thứ Năm đi dã ngoại Nuuksio: mang đồ ăn trưa và áo mưa.", "Bài kiểm tra toán dời sang thứ Hai, 29/9."]], ["Eero · Leppävaara PK-35 U10", ["Trận đấu thứ Bảy bắt đầu lúc 10:30, không phải 11:00.", "Bán bánh ở tiệc mùa thu: lớp nhờ mang bánh mì ngọt."]]], "todoH": "Việc cần làm", "todo": [["Ký giấy đồng ý cho đi dã ngoại trong Wilma", "Th 4"], ["Đóng phí câu lạc bộ, 45 €", "30/9"], ["Đăng ký một ca bán bánh trong “3B vanhemmat”", "Th 6"]], "ics": "📅 Kèm 2 sự kiện lịch", "foot": "Có gì sai? Báo cho chúng tôi chỉ với một lần bấm."},
+            aiNote: "Trang này được AI dịch và chưa được người bản ngữ kiểm tra.",
+          },
+          sq: {
+            nav: ["Si funksionon", "Privatësia", "Pyetje"],
+            press: "Siç u shfaq në Yle",
+            eyebrow: "Për prindërit në Finlandë",
+            h1: "Të gjitha mesazhet e shkollës.\nNjë email çdo mbrëmje.",
+            lede: "Wilma, eVaka, klubet dhe të tjera, të renditura në çfarë ka dhe çfarë duhet bërë. Në gjuhën tënde.",
+            prim: "Regjistrohu falas",
+            micro: "5 minuta · asgjë për të instaluar",
+            video: "Video 1-minutëshe (në anglisht)",
+            alt: "E do plotësisht private? Përdore në kompjuterin tënd →",
+            trust: ["Falas", "Burim i hapur", "Vetëm lexim"],
+            cap: "Një përmbledhje shembull. Familja është e sajuar.",
+            more: "Shfaq gjithë përmbledhjen",
+            less: "Shfaq më pak",
+            noteLabel: "Përmbledhje shembull",
+            srcH: "Lexon aplikacionet që shkolla jote përdor tashmë",
+            cty: "Sistemet sipas vendit:",
+            countries: {"FI": "Finlanda", "SE": "Suedia", "NL": "Holanda", "OTHER": "Një vend tjetër"},
+            soonH: {"SE": "Ende jo në Suedi", "NL": "Ende jo në Holandë", "OTHER": "Ende jo në vendin tënd"},
+            soonP: "Na trego ku shkojnë në shkollë fëmijët e tu dhe cilat aplikacione përdor shkolla. Do të të shkruajmë kur të funksionojë atje.",
+            soonMail: "Shkruaj te hello@parentrecap.com",
+            allSys: "Shiko të gjitha sistemet e mbështetura (në anglisht) →",
+            whyH: "Shumë aplikacione. Kryesisht në finlandisht.",
+            whyP: "Një formular ekskursioni në Wilma, një ndeshje e zhvendosur në MyClub, një shitje ëmbëlsirash në WhatsApp. Të humbet një dhe fëmija yt mbetet pa rroba shiu.",
+            quote: "„Duket i dobishëm sidomos nga këndvështrimi i prindërve shumëgjuhësh.“",
+            quoteBy: "Sari Haapakangas, përkthyer nga finlandishtja",
+            press2: "Lexo artikullin e Yle (në anglisht)",
+            howH: "Si funksionon",
+            steps: [["Lidhe një herë", "Hyr në Wilma dhe zgjidh çfarë të lexojë. 5–10 minuta."], ["Lexon çdo mbrëmje", "Gjithçka e re që nga dje, pa zhurmën."], ["Merr një email", "Për çdo fëmijë: çfarë ka, çfarë duhet bërë dhe deri kur. Me ngjarjet e kalendarit bashkëngjitur."]],
+            vid: "Parent Recap në një minutë (në anglisht)",
+            startH: "Dy mënyra për të filluar. Të dyja falas.",
+            startP: "Mund ta ndryshosh më vonë.",
+            rows: ["Koha", "Lexon", "Llogaria e AI", "Pyet në ChatGPT ose Claude", "Fjalëkalimet e tua", "Kostoja"],
+            hosted: {"title": "E mbajmë ne për ty", "tag": "Pa nevojë për kompjuter", "vals": ["5 minuta, një formular", "Wilma, eVaka, MyClub, Eepos", "Asnjë", "Po, në ChatGPT", "Në serverin tonë në Stokholm, vetëm për të lexuar Wilma", "Falas deri sa të mbarojnë vendet"], "cta": "Regjistrohu falas"},
+            local: {"title": "Përdore në kompjuterin tënd", "tag": "Më privati", "vals": ["Rreth 10 minuta", "Të gjitha, plus WhatsApp dhe Gmail", "Claude Pro ose Max, ose çdo plan ChatGPT", "Po, në Claude Code, Claude Desktop ose Codex", "Në ruajtësen e fjalëkalimeve të kompjuterit tënd", "Falas"], "cta": "Merr rreshtin e instalimit"},
+            instH: "Provoje në kompjuterin tënd",
+            instP: "Ngjit një rresht në Terminal ose PowerShell. Hapet një faqe konfigurimi që të udhëzon. Përmbledhja jote e parë vjen gjatë konfigurimit.",
+            instNeed: "Të duhet një Mac ose PC me Windows në shtëpi, i ndezur ose në gjumë në mbrëmje.",
+            readme: "Fillo nga GitHub. README (në anglisht) ka hollësitë →",
+            privH: "Vetëm lexim. Përdoret vetëm për përmbledhjen tënde.",
+            facts: [["arrow", "Vetëm lexim.", "Nuk përgjigjet, nuk nënshkruan dhe nuk dërgon kurrë."], ["lock", "Fjalëkalimi yt.", "Në kompjuterin tënd: në ruajtësen e tij të fjalëkalimeve. Në versionin tonë: në një skedar që e lexon vetëm familja jote."], ["eye", "Çfarë sheh AI.", "Shenja zëvendësuese në vend të emrave, numrave dhe lidhjeve. Mesazhet e ndjeshme mbahen mënjanë."], ["check", "Burim i hapur.", "Kushdo mund ta kontrollojë kodin."]],
+            privLimit: "Zvogëlon atë që sheh AI. Nuk është garanci.",
+            privMore: "A është i sigurt? Përgjigjja e plotë (në anglisht) →",
+            maskA: "Çfarë dërgoi shkolla",
+            maskB: "Çfarë sheh AI",
+            slipA: "Mësuesja Virtanen: Aino harroi rrobat e edukimit fizik. Më telefononi në 040 123 4567.",
+            slipB: "<span class=\"ph\">[Mësuesja A]</span>: <span class=\"ph\">[Vajza A]</span> harroi rrobat e edukimit fizik. Më telefononi në <span class=\"ph\">[telefoni 1]</span>.",
+            agH: "Pyet në ChatGPT me shtojcën tonë",
+            agP: "Shto shtojcën Parent Recap në ChatGPT dhe pyet „Çfarë i duhet Ainos nesër?“ Përgjigjet nga përmbledhjet e tua. Për versionin që e mbajmë ne.",
+            agBtn: "Shto shtojcën e ChatGPT →",
+            faqH: "Pyetje",
+            faq: [["Sa kushton?", "Asgjë. Versioni për kompjuter përdor Claude ose ChatGPT tënd, dhe ChatGPT Free mjafton."], ["A është e sigurt t’i jap të dhënat e hyrjes në Wilma?", "Vetëm lexon. Në kompjuterin tënd fjalëkalimi nuk largohet kurrë prej tij. Përgjigjja e plotë flet edhe për versionin tonë."], ["Cilat shkolla dhe sisteme?", "Wilma në çdo qytet finlandez që e përdor, plus eVaka, Eepos, MyClub, Gmail dhe grupet e WhatsApp."], ["Cilat gjuhë?", "Finlandisht, anglisht dhe kinezisht, të kontrolluara nga folës amtarë. Gjithashtu rusisht, ukrainisht, arabisht, estonisht, somalisht, persisht, turqisht, kurdisht (sorani dhe kurmanxhi), vietnamisht, shqip, suedisht dhe spanjisht, ende pa u kontrolluar. Çdo prind zgjedh gjuhën e vet."], ["A nuk mund ta lexojë ChatGPT vetë Wilma-n?", "Nuk mund të hyjë në Wilma çdo mbrëmje. Parent Recap e bën këtë dhe i jep një përmbledhje të pastër."], ["A e lexon grupin e WhatsApp të klasës?", "Vetëm versioni për kompjuter, dhe vetëm grupet që zgjedh ti."], ["Po sikur një përmbledhje të ketë gabim?", "Prek „kjo është gabim“ në përmbledhje. Çdo përmbledhje tregon edhe çfarë ka lexuar."]],
+            finalH: "Sonte, një email në vend të gjithë atyre aplikacioneve.",
+            f1: "Regjistrohu falas",
+            f2: "Përdore në kompjuterin tënd",
+            fine: "Nga Kinlace. Familjet, emrat dhe mesazhet në shembuj janë të sajuara.",
+            links1: ["Privatësia", "A është i sigurt?", "Sistemet e mbështetura", "Rreth nesh"],
+            links2: ["Kodi burim", "Licenca MIT", "Kushtet", "Kontakt"],
+            brief: {"time": "21:03", "inbox": "Mesazhet hyrëse", "to": "për mua · mar, 23 sht", "t": "Përmbledhja jote për të mërkurën", "kids": [["Aino · 3B", ["Ekskursion në Nuuksio të enjten: drekë me vete dhe rroba shiu.", "Provimi i matematikës u shty për të hënën, 29 shtator."]], ["Eero · Leppävaara PK-35 U10", ["Ndeshja e së shtunës fillon në 10:30, jo në 11:00.", "Shitje ëmbëlsirash në festën e vjeshtës: klasa kërkon simite."]]], "todoH": "Për t’u bërë", "todo": [["Nënshkruaj lejen për ekskursionin në Wilma", "mër"], ["Paguaj tarifën e klubit, 45 €", "30 sht"], ["Regjistrohu për një turn te shitja e ëmbëlsirave në „3B vanhemmat“", "pre"]], "ics": "📅 2 ngjarje kalendari të bashkëngjitura", "foot": "Diçka nuk shkon? Na trego me një prekje."},
+            aiNote: "Kjo faqe u përkthye nga AI dhe ende nuk është kontrolluar nga një folës amtar.",
+          },
+          sv: {
+            nav: ["Så funkar det", "Integritet", "Frågor"],
+            press: "Uppmärksammad av Yle",
+            eyebrow: "För föräldrar i Finland",
+            h1: "Alla meddelanden från skolan.\nEtt mejl varje kväll.",
+            lede: "Wilma, eVaka, klubbar och mer, sorterat efter vad som händer och vad du behöver göra. På ditt språk.",
+            prim: "Registrera dig gratis",
+            micro: "5 minuter · inget att installera",
+            video: "Video på 1 minut (på engelska)",
+            alt: "Vill du ha det helt privat? Kör det på din egen dator →",
+            trust: ["Gratis", "Öppen källkod", "Bara läsning"],
+            cap: "Ett exempel på en sammanfattning. Familjen är påhittad.",
+            more: "Visa hela sammanfattningen",
+            less: "Visa mindre",
+            noteLabel: "Exempel på sammanfattning",
+            srcH: "Läser apparna som din skola redan använder",
+            cty: "Visar system för",
+            countries: {"FI": "Finland", "SE": "Sverige", "NL": "Nederländerna", "OTHER": "Ett annat land"},
+            soonH: {"SE": "Inte i Sverige än", "NL": "Inte i Nederländerna än", "OTHER": "Inte i ditt land än"},
+            soonP: "Berätta var dina barn går i skolan och vilka appar skolan använder. Vi hör av oss när det fungerar där.",
+            soonMail: "Skriv till hello@parentrecap.com",
+            allSys: "Se alla system som stöds (på engelska) →",
+            whyH: "För många appar. Mest på finska.",
+            whyP: "En utflyktsblankett i Wilma, en flyttad match i MyClub, en bakförsäljning i WhatsApp. Missar du en står ditt barn utan regnkläder.",
+            quote: "”Det verkar användbart, särskilt ur flerspråkiga föräldrars perspektiv.”",
+            quoteBy: "Sari Haapakangas, översatt från finska",
+            press2: "Läs Yles artikel (på engelska)",
+            howH: "Så funkar det",
+            steps: [["Koppla in en gång", "Logga in i Wilma och välj vad som ska läsas. 5–10 minuter."], ["Det läser varje kväll", "Allt nytt sedan i går, utan bruset."], ["Du får ett mejl", "Per barn: vad som händer, vad du ska göra och till när. Kalenderhändelser bifogade."]],
+            vid: "Parent Recap på en minut (på engelska)",
+            startH: "Två sätt att börja. Båda gratis.",
+            startP: "Du kan byta senare.",
+            rows: ["Tid", "Läser", "AI-konto", "Fråga i ChatGPT eller Claude", "Dina lösenord", "Kostnad"],
+            hosted: {"title": "Vi kör det åt dig", "tag": "Ingen dator behövs", "vals": ["5 minuter, ett formulär", "Wilma, eVaka, MyClub, Eepos", "Inget", "Ja, i ChatGPT", "På vår server i Stockholm, bara för att läsa Wilma", "Gratis så länge platserna räcker"], "cta": "Registrera dig gratis"},
+            local: {"title": "Kör det på din egen dator", "tag": "Mest privat", "vals": ["Cirka 10 minuter", "Allt det, plus WhatsApp och Gmail", "Claude Pro eller Max, eller valfri ChatGPT-plan", "Ja, i Claude Code, Claude Desktop eller Codex", "I datorns lösenordsförråd", "Gratis"], "cta": "Hämta installationsraden"},
+            instH: "Testa på din dator",
+            instP: "Klistra in en rad i Terminal eller PowerShell. En inställningssida öppnas och guidar dig. Din första sammanfattning kommer redan under installationen.",
+            instNeed: "Du behöver en Mac eller Windows-dator hemma som är på eller i viloläge på kvällen.",
+            readme: "Börja på GitHub. README (på engelska) har detaljerna →",
+            privH: "Bara läsning. Används bara till din sammanfattning.",
+            facts: [["arrow", "Bara läsning.", "Svarar, skriver under eller skickar aldrig något."], ["lock", "Ditt lösenord.", "På din dator: i dess lösenordsförråd. Hos oss: i en fil som bara ditt hushåll kan läsa."], ["eye", "Vad AI:n ser.", "Platshållare i stället för namn, nummer och länkar. Känsliga meddelanden hålls tillbaka."], ["check", "Öppen källkod.", "Vem som helst kan granska koden."]],
+            privLimit: "Det minskar vad AI:n ser. Det är ingen garanti.",
+            privMore: "Är det säkert? Hela svaret (på engelska) →",
+            maskA: "Vad skolan skickade",
+            maskB: "Vad AI:n ser",
+            slipA: "Lärare Virtanen: Aino glömde sina gympakläder. Ring mig på 040 123 4567.",
+            slipB: "<span class=\"ph\">[Lärare A]</span>: <span class=\"ph\">[Barn A]</span> glömde sina gympakläder. Ring mig på <span class=\"ph\">[telefon 1]</span>.",
+            agH: "Fråga i ChatGPT med vårt plugin",
+            agP: "Lägg till Parent Recap-pluginet i ChatGPT och fråga ”Vad behöver Aino i morgon?” Det svarar utifrån dina sammanfattningar. För versionen vi kör åt dig.",
+            agBtn: "Lägg till ChatGPT-pluginet →",
+            faqH: "Frågor",
+            faq: [["Vad kostar det?", "Ingenting. Datorversionen använder din egen Claude eller ChatGPT, och ChatGPT Free fungerar."], ["Är det säkert att ge den min Wilma-inloggning?", "Den läser bara. På din dator lämnar lösenordet aldrig datorn. Hela svaret tar också upp versionen vi kör åt dig."], ["Vilka skolor och system?", "Wilma i alla finska städer som använder det, plus eVaka, Eepos, MyClub, Gmail och WhatsApp-grupper."], ["Vilka språk?", "Finska, engelska och kinesiska, granskade av modersmålstalare. Dessutom ryska, ukrainska, arabiska, estniska, somaliska, persiska, turkiska, kurdiska (sorani och kurmanji), vietnamesiska, albanska, svenska och spanska, som inte är granskade än. Varje förälder väljer sitt eget."], ["Kan inte ChatGPT läsa Wilma själv?", "Den kan inte logga in i Wilma varje kväll. Parent Recap gör det och ger den en ren sammanfattning."], ["Läser den klassens WhatsApp-grupp?", "Bara i datorversionen, och bara de grupper du väljer."], ["Vad händer om en sammanfattning har fel?", "Tryck på ”det här är fel” i sammanfattningen. Varje sammanfattning listar också vad den har läst."]],
+            finalH: "I kväll ett mejl i stället för alla de där apparna.",
+            f1: "Registrera dig gratis",
+            f2: "Kör det på din dator",
+            fine: "Av Kinlace. Hushållen, namnen och meddelandena i exemplen är påhittade.",
+            links1: ["Integritet", "Är det säkert?", "System som stöds", "Om oss"],
+            links2: ["Källkod", "MIT-licens", "Villkor", "Kontakt"],
+            brief: {"time": "21:03", "inbox": "Inkorg", "to": "till mig · tis 23 sep", "t": "Din sammanfattning för onsdag", "kids": [["Aino · 3B", ["Utflykt till Nuuksio på torsdag: matsäck och regnkläder.", "Matteprovet flyttat till måndag 29 september."]], ["Eero · Leppävaara PK-35 U10", ["Lördagens match börjar 10.30, inte 11.00.", "Bakförsäljning på höstfesten: klassen ber om bullar."]]], "todoH": "Att göra", "todo": [["Skriv under utflyktstillståndet i Wilma", "ons"], ["Betala klubbavgiften, 45 €", "30 sep"], ["Anmäl dig till ett bakpass i ”3B vanhemmat”", "fre"]], "ics": "📅 2 kalenderhändelser bifogade", "foot": "Något fel? Säg till med ett tryck."},
+            aiNote: "Den här sidan är översatt av AI och inte granskad av en modersmålstalare än.",
+          },
+          es: {
+            nav: ["Cómo funciona", "Privacidad", "Preguntas"],
+            press: "Como se vio en Yle",
+            eyebrow: "Para familias en Finlandia",
+            h1: "Todos los mensajes del colegio.\nUn correo cada noche.",
+            lede: "Wilma, eVaka, clubes y más, ordenado en lo que hay y lo que tienes que hacer. En tu idioma.",
+            prim: "Regístrate gratis",
+            micro: "5 minutos · nada que instalar",
+            video: "Vídeo de 1 minuto (en inglés)",
+            alt: "¿Lo quieres totalmente privado? Úsalo en tu propio ordenador →",
+            trust: ["Gratis", "Código abierto", "Solo lectura"],
+            cap: "Un resumen de ejemplo. La familia es inventada.",
+            more: "Ver el resumen completo",
+            less: "Ver menos",
+            noteLabel: "Resumen de ejemplo",
+            srcH: "Lee las apps que ya usa tu colegio",
+            cty: "Sistemas de",
+            countries: {"FI": "Finlandia", "SE": "Suecia", "NL": "Países Bajos", "OTHER": "Otro país"},
+            soonH: {"SE": "Aún no está en Suecia", "NL": "Aún no está en los Países Bajos", "OTHER": "Aún no está en tu país"},
+            soonP: "Cuéntanos dónde van al colegio tus hijos y qué apps usa. Te escribiremos cuando funcione allí.",
+            soonMail: "Escribe a hello@parentrecap.com",
+            allSys: "Ver todos los sistemas compatibles (en inglés) →",
+            whyH: "Demasiadas apps. Casi todo en finés.",
+            whyP: "Un permiso de excursión en Wilma, un partido cambiado en MyClub, una venta de pasteles en WhatsApp. Se te pasa uno y tu hijo se queda sin ropa de lluvia.",
+            quote: "«Parece útil sobre todo desde el punto de vista de las familias multilingües».",
+            quoteBy: "Sari Haapakangas, traducido del finés",
+            press2: "Lee el artículo de Yle (en inglés)",
+            howH: "Cómo funciona",
+            steps: [["Conéctalo una vez", "Inicia sesión en Wilma y elige qué leer. 5–10 minutos."], ["Lee cada noche", "Todo lo nuevo desde ayer, sin el ruido."], ["Recibes un correo", "Por cada hijo: qué hay, qué hacer y para cuándo. Con los eventos de calendario adjuntos."]],
+            vid: "Parent Recap en un minuto (en inglés)",
+            startH: "Dos formas de empezar. Las dos gratis.",
+            startP: "Puedes cambiar más adelante.",
+            rows: ["Tiempo", "Lee", "Cuenta de IA", "Pregunta en ChatGPT o Claude", "Tus contraseñas", "Precio"],
+            hosted: {"title": "Lo gestionamos por ti", "tag": "Sin ordenador", "vals": ["5 minutos, un formulario", "Wilma, eVaka, MyClub, Eepos", "Ninguna", "Sí, en ChatGPT", "En nuestro servidor en Estocolmo, solo para leer Wilma", "Gratis mientras queden plazas"], "cta": "Regístrate gratis"},
+            local: {"title": "Úsalo en tu propio ordenador", "tag": "Lo más privado", "vals": ["Unos 10 minutos", "Todo, más WhatsApp y Gmail", "Claude Pro o Max, o cualquier plan de ChatGPT", "Sí, en Claude Code, Claude Desktop o Codex", "En el almacén de contraseñas de tu ordenador", "Gratis"], "cta": "Obtén la línea de instalación"},
+            instH: "Pruébalo en tu ordenador",
+            instP: "Pega una línea en Terminal o PowerShell. Se abre una página de configuración que te guía. Tu primer resumen llega durante la configuración.",
+            instNeed: "Necesitas un Mac o un PC con Windows en casa, encendido o en reposo por la noche.",
+            readme: "Empieza en GitHub. El README (en inglés) tiene los detalles →",
+            privH: "Solo lectura. Se usa solo para tu resumen.",
+            facts: [["arrow", "Solo lectura.", "Nunca responde, firma ni envía nada."], ["lock", "Tu contraseña.", "En tu ordenador: en su almacén de contraseñas. En la versión gestionada: en un archivo que solo tu familia puede leer."], ["eye", "Lo que ve la IA.", "Marcadores en lugar de nombres, números y enlaces. Los mensajes delicados se quedan fuera."], ["check", "Código abierto.", "Cualquiera puede revisar el código."]],
+            privLimit: "Reduce lo que ve la IA. No es una garantía.",
+            privMore: "¿Es seguro? La respuesta completa (en inglés) →",
+            maskA: "Lo que envió el colegio",
+            maskB: "Lo que ve la IA",
+            slipA: "Profesora Virtanen: Aino se olvidó la ropa de gimnasia. Llámame al 040 123 4567.",
+            slipB: "<span class=\"ph\">[Profesora A]</span>: <span class=\"ph\">[Niña A]</span> se olvidó la ropa de gimnasia. Llámame al <span class=\"ph\">[teléfono 1]</span>.",
+            agH: "Pregunta en ChatGPT con nuestro plugin",
+            agP: "Añade el plugin de Parent Recap a ChatGPT y pregunta «¿Qué necesita Aino mañana?». Responde a partir de tus resúmenes. Para la versión gestionada.",
+            agBtn: "Añadir el plugin de ChatGPT →",
+            faqH: "Preguntas",
+            faq: [["¿Cuánto cuesta?", "Nada. La versión de ordenador usa tu propio Claude o ChatGPT, y ChatGPT Free sirve."], ["¿Es seguro darle mi usuario de Wilma?", "Solo lee. En tu ordenador, la contraseña nunca sale de él. La respuesta completa también explica la versión gestionada."], ["¿Qué colegios y sistemas?", "Wilma en todas las ciudades finlandesas que lo usan, además de eVaka, Eepos, MyClub, Gmail y grupos de WhatsApp."], ["¿Qué idiomas?", "Finés, inglés y chino, revisados por hablantes nativos. También ruso, ucraniano, árabe, estonio, somalí, persa, turco, kurdo (sorani y kurmanji), vietnamita, albanés, sueco y español, aún sin revisar. Cada madre o padre elige el suyo."], ["¿No puede ChatGPT leer Wilma por sí solo?", "No puede iniciar sesión en Wilma cada noche. Parent Recap lo hace y le pasa un resumen limpio."], ["¿Lee el grupo de WhatsApp de la clase?", "Solo en la versión de ordenador, y solo los grupos que elijas."], ["¿Y si un resumen tiene un error?", "Toca «esto está mal» en el resumen. Cada resumen también indica qué ha leído."]],
+            finalH: "Esta noche, un correo en lugar de todas esas apps.",
+            f1: "Regístrate gratis",
+            f2: "Úsalo en tu ordenador",
+            fine: "Por Kinlace. Las familias, los nombres y los mensajes de los ejemplos son inventados.",
+            links1: ["Privacidad", "¿Es seguro?", "Sistemas compatibles", "Acerca de"],
+            links2: ["Código fuente", "Licencia MIT", "Condiciones", "Contacto"],
+            brief: {"time": "21:03", "inbox": "Recibidos", "to": "para mí · mar 23 sept", "t": "Tu resumen para el miércoles", "kids": [["Aino · 3B", ["Excursión a Nuuksio el jueves: comida para llevar y ropa de lluvia.", "El examen de matemáticas pasa al lunes 29 de septiembre."]], ["Eero · Leppävaara PK-35 U10", ["El partido del sábado empieza a las 10:30, no a las 11:00.", "Venta de pasteles en la fiesta de otoño: la clase pide bollos."]]], "todoH": "Pendiente", "todo": [["Firmar el permiso de la excursión en Wilma", "mié"], ["Pagar la cuota del club, 45 €", "30 sept"], ["Apuntarse a un turno de la venta de pasteles en «3B vanhemmat»", "vie"]], "ics": "📅 2 eventos de calendario adjuntos", "foot": "¿Algo está mal? Avísanos con un toque."},
+            aiNote: "Esta página la ha traducido una IA y todavía no la ha revisado un hablante nativo.",
+          },
         };
         const HTML_LANG = { en: "en", fi: "fi", zh: "zh-Hans" };
+        const RTL = ["ar", "fa", "ckb"];
+        // The globe button shows the current language when it is one of the menu's.
+        const SHORT = { zh: "中文", ru: "Русский", uk: "Українська", ar: "العربية", et: "Eesti", so: "Soomaali", fa: "فارسی", tr: "Türkçe", ckb: "کوردی", kmr: "Kurdî", vi: "Tiếng Việt", sq: "Shqip", sv: "Svenska", es: "Español" };
         // The answer pages live at /answers/<page>/ in English and /answers/<page>/fi/ or /zh/.
-        const answer = (page) => "/answers/" + page + "/" + (lang === "en" ? "" : lang + "/");
+        const answer = (page) => "/answers/" + page + "/" + (DOC_LANGS.includes(lang) && lang !== "en" ? lang + "/" : "");
         const $ = (id) => document.getElementById(id);
         const join = () => JOIN + "?lang=" + lang;
 
@@ -648,7 +1559,7 @@
             st[os].map((x, i) =>
               "<li>" + x +
               (i === 1
-                ? '<div class="cmd"><code id="t-line">' + LINE[os].replace(/&/g, "&amp;").replace(/</g, "&lt;") +
+                ? '<div class="cmd"><code id="t-line" dir="ltr">' + LINE[os].replace(/&/g, "&amp;").replace(/</g, "&lt;") +
                   '</code><button type="button" data-copy>' + st.copy + "</button></div>"
                 : "") +
               "</li>").join("") +
@@ -657,13 +1568,16 @@
         }
         function render() {
           const t = T[lang];
-          document.documentElement.lang = HTML_LANG[lang];
+          document.documentElement.lang = HTML_LANG[lang] || lang;
+          document.documentElement.dir = RTL.includes(lang) ? "rtl" : "ltr";
           document.querySelectorAll(".seg button[data-l]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
           $("more-icon").innerHTML = I.globe;
           $("more-chev").innerHTML = I.chev;
-          $("more-cur").textContent = lang === "zh" ? "中文" : "";
-          $("more").classList.toggle("cur", lang === "zh");
-          $("t-alsoBrief").textContent = t.alsoBrief;
+          $("more-cur").textContent = SHORT[lang] || "";
+          $("more").classList.toggle("cur", !!SHORT[lang]);
+          // The page in the other 13 languages is an AI translation: say so.
+          $("ainote").hidden = !t.aiNote;
+          $("t-aiNote").textContent = t.aiNote || "";
           ["n-how", "n-priv", "n-faq"].forEach((id, i) => ($(id).textContent = t.nav[i]));
           ["press", "eyebrow", "h1", "lede", "micro", "video", "cap", "srcH", "cty", "whyH", "whyP", "quote", "quoteBy", "press2", "howH", "vid", "startH", "startP", "instH", "instP", "instNeed", "readme", "privH", "privLimit", "privMore", "agH", "agP", "agBtn", "faqH", "finalH", "fine"]
             .forEach((k) => ($("t-" + k).textContent = t[k]));
@@ -675,7 +1589,7 @@
           $("note").setAttribute("aria-label", t.noteLabel);
           $("note-in").innerHTML =
             '<div class="sb" aria-hidden="true"><span>' + b.time + '</span><span class="island"></span><span class="ic"><span class="bat"><i></i></span></span></div>' +
-            '<div class="mbar" aria-hidden="true">‹ ' + b.inbox + "</div>" +
+            '<div class="mbar" aria-hidden="true">' + (RTL.includes(lang) ? "› " : "‹ ") + b.inbox + "</div>" +
             '<div class="mhead"><p class="t">' + b.t + '</p><div class="from"><span class="av" aria-hidden="true">PR</span><span><b>Parent Recap</b><br><span class="muted">' + b.to +
             '</span></span><span class="muted small">' + b.time + "</span></div></div>" +
             '<div class="mbody">' +
@@ -689,7 +1603,7 @@
           $("cty").innerHTML = Object.entries(t.countries).map(([k, v]) => '<option value="' + k + '"' + (k === country ? " selected" : "") + ">" + v + "</option>").join("");
           sources(t);
           $("t-steps").innerHTML = t.steps.map(([h, p], i) => '<li><span class="n">' + (i + 1) + "</span><h3>" + h + '</h3><p class="muted" style="margin-top:6px">' + p + "</p></li>").join("");
-          // The video is in Chinese and English; Finnish readers get the English one.
+          // The video is in Chinese and English; readers in every other language get the English one.
           const v = lang === "zh" ? "zh" : "en";
           const video = $("vid");
           video.setAttribute("aria-label", t.vid);
@@ -704,13 +1618,14 @@
             '</dl><a class="btn ' + (rec ? "fill" : "line") + '" href="' + href + '">' + c.cta + "</a></div>";
           $("paths").innerHTML = card(t.hosted, "hosted", join(), true) + card(t.local, "local", "#install", false);
           install();
-          $("t-readme").href = README[lang][0] + "#" + README[lang][1];
+          $("t-readme").href = (README[lang] || README.en)[0] + "#" + (README[lang] || README.en)[1];
           $("t-agBtn").href = CHATGPT;
           $("t-facts").innerHTML = t.facts.map(([ic, h, p]) => "<li>" + I[ic] + "<p><b>" + h + "</b> " + p + "</p></li>").join("");
           $("t-privMore").href = answer("is-it-safe");
           document.querySelectorAll("#apps svg[role]").forEach((svg) => svg.setAttribute("aria-label", t.whyH));
-          $("t-mask").setAttribute("aria-label", t.slipA + " → " + t.slipB.replace(/<[^>]+>/g, ""));
-          $("t-mask").innerHTML = '<div class="slip"><small>' + t.maskA + "</small>" + t.slipA + '</div><div class="slip"><small>' + t.maskB + "</small>" + t.slipB + "</div>";
+          $("t-mask").setAttribute("aria-label", t.slipA + (RTL.includes(lang) ? " ← " : " → ") + t.slipB.replace(/<[^>]+>/g, ""));
+          // The phone number keeps its digit groups in order on right-to-left pages.
+          $("t-mask").innerHTML = '<div class="slip"><small>' + t.maskA + "</small>" + t.slipA.replace("040 123 4567", '<bdi dir="ltr">040 123 4567</bdi>') + '</div><div class="slip"><small>' + t.maskB + "</small>" + t.slipB + "</div>";
           $("t-faq").innerHTML = t.faq.map(([q, a]) => "<details><summary>" + q + I.chev + "</summary><p>" + a + "</p></details>").join("");
           $("f-1").textContent = t.f1;
           $("f-1").href = join();
@@ -794,12 +1709,14 @@
           if (!l) {
             try {
               const s = localStorage.getItem("pr-lang");
-              if (T[s]) l = s;
+              if (Object.hasOwn(T, s)) l = s;
             } catch (e) {}
           }
           if (!l) {
-            const n = (navigator.language || "en").slice(0, 2);
-            l = T[n] ? n : "en";
+            const tag = (navigator.language || "en").toLowerCase();
+            let n = tag.split("-")[0];
+            if (n === "ku") n = /-(arab|iq|ir)\b/.test(tag) ? "ckb" : "kmr";
+            l = Object.hasOwn(T, n) ? n : "en";
           }
           setLang(l, false);
           // The text is filled in above, so a link to a section (#install) lands
