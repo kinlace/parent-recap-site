@@ -58,7 +58,7 @@
       <h1>Privacy Policy · Homework Sidekick</h1>
       <p class="meta">Last updated: 23 December 2026</p>
       <h2>In short</h2>
-      <p>Homework Sidekick does not collect or share any personal data. The MCP server that makes the printable worksheet and the review calendar keeps each generated file only for a short time and deletes it automatically after 24 hours.</p>
+      <p>Homework Sidekick does not collect or share any personal data. The MCP server that makes the printable worksheet, the mock exam and the review calendar keeps what it generates only for a short time and deletes it automatically after 24 hours.</p>
       <h2>What it is</h2>
       <p>Homework Sidekick is a set of instructions for AI assistants (an Agent Skill), offered as a ChatGPT plugin and a Claude plugin. They contain only instruction text, reference notes and two small scripts that run inside the AI assistant's own sandbox (to make a printable worksheet and a calendar file). The ChatGPT plugin and the Claude plugin also connect to the Homework Sidekick MCP server, which we run, to make the printable worksheet and the review calendar. See "MCP server" below.</p>
       <h2>What we collect</h2>
@@ -71,7 +71,7 @@
       <h2>MCP server</h2>
       <p>On a phone, or where there is no code sandbox, the AI assistant uses the Homework Sidekick MCP server to make the printable worksheet and the review calendar. The server has two tools:</p>
       <ul>
-        <li>Practice sheet: receives only the practice problems the AI assistant sends, with their answers, trap answers and notes for parents.</li>
+        <li>Practice sheet and mock exam: receives only the questions the AI assistant sends, with their answers, trap answers, notes for parents and short reminders for the child. For a mock exam the server keeps two copies for 24 hours: the printable exam and the data for the answer page.</li>
         <li>Review calendar: receives only the review cards the AI assistant sends (topic, question and key point), plus the start day and the reminder time.</li>
       </ul>
       <ul>
@@ -83,6 +83,14 @@
         <li>The AI assistant is instructed not to put a child's name in any problem or review card.</li>
       </ul>
       <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></p>
+      <h2>Answer page for a mock exam</h2>
+      <p>Before a test, the parent can forward a link to the child. It opens a plain web page on our server, where the child answers a mock exam and checks the answers. The page has no chat, AI, sign-in, cookies or analytics.</p>
+      <ul>
+        <li>The link must be opened within 24 hours. After that, our copy of the exam is deleted.</li>
+        <li>When the link is opened, the whole exam, with its answers, moves into the address of the page (the part after "#", which browsers do not send to a server). It therefore stays in the browser's history and in any link that is forwarded, and the page keeps working after 24 hours. Anyone who has that link can read the exam and its answers.</li>
+        <li>What the child types, and the points, are saved only in that browser's local storage on that device. We never receive them. "Aloita alusta" ("Börja om") on the page or clearing the browser's site data removes them.</li>
+        <li>The review link and the calendar reminder are made in the browser. They contain the full link to the exam and the numbers of the missed questions. If the calendar syncs, for example with iCloud or Google, that calendar service gets a copy.</li>
+      </ul>
       <h2>Content you send to the AI</h2>
       <p>Homework photos, Wilma messages and text you enter go directly to your own ChatGPT or Claude account and are processed, stored and deleted by OpenAI or Anthropic under their own privacy policies. We never see that content. Chat history, memory and model-training settings are managed in your ChatGPT or Claude settings.</p>
       <p><a href="https://openai.com/policies/privacy-policy/">OpenAI Privacy Policy</a> · <a href="https://www.anthropic.com/legal/privacy">Anthropic Privacy Policy</a></p>
@@ -92,7 +100,7 @@
         <li>You never need to give your child's name, birth date, ID number or address, and the assistant is instructed not to ask for them.</li>
       </ul>
       <h2>Children</h2>
-      <p>Homework Sidekick is designed for parents. It is not directed at children and does not target children under 13. Children work on paper with a parent's help and need no screen or account. ChatGPT requires users to be 13 or older (with parental consent for minors); Claude requires users to be 18 or older.</p>
+      <p>Homework Sidekick is designed for parents. It is not directed at children and does not target children under 13. For everyday homework the child works on paper with a parent's help. For a mock exam the parent may forward the answer page described above, a plain web page without a chat, AI or an account; the exam can also be printed. The child never needs to use the AI assistant. ChatGPT requires users to be 13 or older (with parental consent for minors); Claude requires users to be 18 or older.</p>
       <h2>Language</h2>
       <p>This policy is also available in Chinese and Finnish. If the versions differ, the English version applies.</p>
       <h2>Publisher and contact</h2>
@@ -102,7 +110,7 @@
       <h1>隐私说明 · 辅导锦囊</h1>
       <p class="meta">最后更新：2026 年 12 月 23 日</p>
       <h2>一句话</h2>
-      <p>辅导锦囊不收集、不分享你的任何个人信息。生成打印小卷和复习日历的服务器只临时保存生成的文件，24 小时后自动删除。</p>
+      <p>辅导锦囊不收集、不分享你的任何个人信息。生成打印小卷、模拟卷和复习日历的服务器只临时保存生成的内容，24 小时后自动删除。</p>
       <h2>这是什么</h2>
       <p>辅导锦囊是一组写给 AI 助手的说明，有两种形式：一个 ChatGPT 插件和一个 Claude 插件。里面只有说明文字、参考资料和两个在 AI 助手自己的运行环境里执行的小程序（生成打印小卷和日历文件）。ChatGPT 插件和 Claude 插件还会连接我们运行的辅导锦囊服务器，用它生成打印小卷和复习日历，见下面“服务器”一节。</p>
       <h2>我们收集什么</h2>
@@ -115,7 +123,7 @@
       <h2>服务器</h2>
       <p>在手机上或没有代码运行环境时，AI 助手会用辅导锦囊服务器生成打印小卷和复习日历。服务器有两个工具：</p>
       <ul>
-        <li>打印小卷：只接收 AI 助手发来的练习题，包括题目、答案、易错答案和给家长的提示。</li>
+        <li>打印小卷和模拟卷：只接收 AI 助手发来的题目，包括答案、易错答案、给家长的提示和给孩子的简短提醒。模拟卷会保存两份，都是 24 小时：可打印的卷子，和答题网页要用的数据。</li>
         <li>复习日历：只接收 AI 助手发来的复习卡，包括知识点、问题和要点，以及开始日期和提醒时间。</li>
       </ul>
       <ul>
@@ -127,6 +135,14 @@
         <li>AI 助手被要求不要在题目或复习卡里写孩子的名字。</li>
       </ul>
       <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隐私政策</a></p>
+      <h2>模拟卷的答题网页</h2>
+      <p>考试前，家长可以把一个链接转发给孩子。它打开的是我们服务器上的一个普通网页，孩子在上面做模拟卷、自己对答案。网页没有聊天，没有 AI，不用登录，不设置 Cookie，也没有统计代码。</p>
+      <ul>
+        <li>链接要在 24 小时内打开，之后我们保存的那一份就删除了。</li>
+        <li>打开链接后，整份卷子和答案都在这个网页的网址里（"#"后面的部分，浏览器不会把它发给服务器）。所以它会留在浏览器的历史记录里，也会跟着转发出去的网址走；24 小时以后网页仍然能用。拿到这个网址的人都能看到题目和答案。</li>
+        <li>孩子填的答案和分数只保存在那台设备的那个浏览器里（本地存储），我们收不到。点网页上的"Aloita alusta"（瑞典语"Börja om"），或清除浏览器的网站数据，就会删掉。</li>
+        <li>重做错题的链接和日历提醒是在浏览器里生成的，里面有整份卷子的网址和没做对的题号。日历如果会同步（例如 iCloud 或 Google），那个日历服务也会存一份。</li>
+      </ul>
       <h2>你发给 AI 的内容</h2>
       <p>你上传的作业照片、Wilma 消息和输入的文字，直接发给你自己的 ChatGPT 或 Claude，由 OpenAI 或 Anthropic 按各自的隐私政策处理、保存和删除。我们看不到这些内容。对话记录、记忆、是否用于训练模型，请在 ChatGPT 或 Claude 的设置里管理。</p>
       <p><a href="https://openai.com/policies/privacy-policy/">OpenAI 隐私政策</a> · <a href="https://www.anthropic.com/legal/privacy">Anthropic 隐私政策</a></p>
@@ -136,7 +152,7 @@
         <li>不需要提供孩子的姓名、生日、身份证号或住址，AI 助手也被要求不要索要这些信息。</li>
       </ul>
       <h2>儿童</h2>
-      <p>辅导锦囊面向家长，不面向儿童，不针对 13 岁以下的儿童。孩子在纸上做题，由家长口头辅导，不需要屏幕或账号。ChatGPT 要求用户满 13 岁（未成年需监护人同意），Claude 要求用户满 18 岁。</p>
+      <p>辅导锦囊面向家长，不面向儿童，不针对 13 岁以下的儿童。平时的作业，孩子在纸上做，由家长口头辅导。模拟卷可以由家长转发上面说的答题网页，那是普通网页，没有聊天，没有 AI，也不用账号；也可以打印出来做。孩子不需要使用 AI 助手。ChatGPT 要求用户满 13 岁（未成年需监护人同意），Claude 要求用户满 18 岁。</p>
       <h2>语言</h2>
       <p>本说明另有英文版和芬兰语版，各版本不一致时以英文版为准。</p>
       <h2>发布方和联系</h2>
@@ -146,7 +162,7 @@
       <h1>Tietosuojaseloste · Homework Sidekick</h1>
       <p class="meta">Päivitetty viimeksi 23.12.2026</p>
       <h2>Lyhyesti</h2>
-      <p>Homework Sidekick ei kerää eikä jaa henkilötietojasi. MCP-palvelin, joka tekee tulostettavat harjoitustehtävät ja kertauskalenterin, säilyttää jokaisen tiedoston vain hetken ja poistaa sen automaattisesti 24 tunnin kuluttua.</p>
+      <p>Homework Sidekick ei kerää eikä jaa henkilötietojasi. MCP-palvelin, joka tekee tulostettavat harjoitustehtävät, harjoituskokeen ja kertauskalenterin, säilyttää tekemänsä sisällön vain hetken ja poistaa sen automaattisesti 24 tunnin kuluttua.</p>
       <h2>Mikä se on</h2>
       <p>Homework Sidekick on joukko ohjeita tekoälyavustajille. Se on saatavilla ChatGPT-lisäosana ja Claude-lisäosana. Ne sisältävät vain ohjetekstiä, taustamateriaalia ja kaksi pientä ohjelmaa, jotka ajetaan tekoälyavustajan omassa ympäristössä (tulostettavan harjoitustehtävän ja kalenteritiedoston tekemiseen). ChatGPT- ja Claude-lisäosat käyttävät lisäksi ylläpitämäämme Homework Sidekick -MCP-palvelinta harjoitustehtävien ja kertauskalenterin tekemiseen. Katso kohta ”MCP-palvelin”.</p>
       <h2>Mitä keräämme</h2>
@@ -159,7 +175,7 @@
       <h2>MCP-palvelin</h2>
       <p>Puhelimessa tai kun koodiympäristöä ei ole, tekoälyavustaja tekee harjoitustehtävät ja kertauskalenterin Homework Sidekick -MCP-palvelimella. Palvelimella on kaksi työkalua:</p>
       <ul>
-        <li>Harjoitustehtävät: vastaanottaa vain tekoälyavustajan lähettämät harjoitustehtävät vastauksineen, tyypillisine virhevastauksineen ja vanhemmille tarkoitettuine vihjeineen.</li>
+        <li>Harjoitustehtävät ja harjoituskoe: vastaanottaa vain tekoälyavustajan lähettämät tehtävät vastauksineen, tyypillisine virhevastauksineen, vanhemmille tarkoitettuine vihjeineen ja lapselle tarkoitettuine lyhyine muistutuksineen. Harjoituskokeesta palvelin säilyttää 24 tuntia kaksi kopiota: tulostettavan kokeen ja vastaussivun tiedot.</li>
         <li>Kertauskalenteri: vastaanottaa vain tekoälyavustajan lähettämät kertauskortit (aihe, kysymys ja ydinasia) sekä aloituspäivän ja muistutuksen kellonajan.</li>
       </ul>
       <ul>
@@ -171,6 +187,14 @@
         <li>Tekoälyavustajaa on ohjeistettu olemaan kirjoittamatta lapsen nimeä tehtäviin tai kertauskortteihin.</li>
       </ul>
       <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflaren tietosuojakäytäntö</a></p>
+      <h2>Harjoituskokeen vastaussivu</h2>
+      <p>Ennen koetta vanhempi voi lähettää lapselle linkin. Se avaa palvelimellamme tavallisen verkkosivun, jolla lapsi vastaa harjoituskokeeseen ja tarkistaa vastauksensa. Sivulla ei ole keskustelua, tekoälyä, kirjautumista, evästeitä eikä analytiikkaa.</p>
+      <ul>
+        <li>Linkki on avattava 24 tunnin kuluessa. Sen jälkeen oma kopiomme kokeesta on poistettu.</li>
+        <li>Kun linkki avataan, koko koe vastauksineen siirtyy sivun osoitteeseen (#-merkin jälkeiseen osaan, jota selain ei lähetä palvelimelle). Siksi se jää selaimen historiaan ja kulkee mukana, jos osoite lähetetään eteenpäin, ja sivu toimii vielä 24 tunnin jälkeenkin. Jokainen, jolla on osoite, voi lukea kokeen ja sen vastaukset.</li>
+        <li>Lapsen kirjoittamat vastaukset ja pisteet tallentuvat vain kyseisen laitteen selaimeen (paikalliseen tallennustilaan). Emme saa niitä. Ne poistuvat, kun sivulla valitaan ”Aloita alusta” (”Börja om”) tai selaimen sivustotiedot tyhjennetään.</li>
+        <li>Kertauslinkki ja kalenterimuistutus tehdään selaimessa. Niissä on kokeen koko osoite ja kerrattavien tehtävien numerot. Jos kalenteri synkronoituu esimerkiksi iCloudiin tai Googleen, kyseinen kalenteripalvelu saa niistä kopion.</li>
+      </ul>
       <h2>Tekoälylle lähettämäsi sisältö</h2>
       <p>Lataamasi läksykuvat, Wilma-viestit ja kirjoittamasi teksti menevät suoraan omalle ChatGPT- tai Claude-tilillesi, ja OpenAI tai Anthropic käsittelee, säilyttää ja poistaa ne omien tietosuojakäytäntöjensä mukaisesti. Emme näe tätä sisältöä. Keskusteluhistoriaa, muistia ja mallin koulutusta koskevia asetuksia hallitaan ChatGPT:n tai Clauden asetuksissa.</p>
       <p><a href="https://openai.com/policies/privacy-policy/">OpenAI:n tietosuojakäytäntö</a> · <a href="https://www.anthropic.com/legal/privacy">Anthropicin tietosuojakäytäntö</a></p>
@@ -180,7 +204,7 @@
         <li>Lapsen nimeä, syntymäaikaa, henkilötunnusta tai osoitetta ei tarvita koskaan, ja avustajaa on ohjeistettu olemaan kysymättä niitä.</li>
       </ul>
       <h2>Lapset</h2>
-      <p>Homework Sidekick on tarkoitettu vanhemmille. Sitä ei ole suunnattu lapsille eikä alle 13-vuotiaille. Lapsi tekee tehtävät paperilla vanhemman avulla, eikä tarvitse näyttöä tai käyttäjätiliä. ChatGPT edellyttää, että käyttäjä on vähintään 13-vuotias (alaikäiseltä huoltajan suostumus), ja Claude, että käyttäjä on vähintään 18-vuotias.</p>
+      <p>Homework Sidekick on tarkoitettu vanhemmille. Sitä ei ole suunnattu lapsille eikä alle 13-vuotiaille. Läksyt lapsi tekee paperilla vanhemman avulla. Harjoituskoetta varten vanhempi voi lähettää lapselle edellä kuvatun vastaussivun, joka on tavallinen verkkosivu ilman keskustelua, tekoälyä tai käyttäjätiliä. Kokeen voi myös tulostaa. Lapsen ei tarvitse käyttää tekoälyavustajaa. ChatGPT edellyttää, että käyttäjä on vähintään 13-vuotias (alaikäiseltä huoltajan suostumus), ja Claude, että käyttäjä on vähintään 18-vuotias.</p>
       <h2>Kieli</h2>
       <p>Tämä seloste on saatavilla myös englanniksi ja kiinaksi. Jos kieliversiot poikkeavat toisistaan, sovelletaan englanninkielistä versiota.</p>
       <h2>Julkaisija ja yhteystiedot</h2>
