@@ -60,18 +60,18 @@
       <h2>In short</h2>
       <p>Homework Sidekick does not collect or share any personal data. The MCP server that makes the practice page, the printable worksheet, the mock exam and the review calendar keeps what it generates only for a short time and deletes it automatically after 24 hours.</p>
       <h2>What it is</h2>
-      <p>Homework Sidekick is a set of instructions for AI assistants (an Agent Skill), offered as a ChatGPT plugin and a Claude plugin. They contain only instruction text, reference notes and two small scripts that run inside the AI assistant's own sandbox (to make a printable worksheet and a calendar file). The ChatGPT plugin and the Claude plugin also connect to the Homework Sidekick MCP server, which we run, to make the printable worksheet and the review calendar. See "MCP server" below.</p>
+      <p>Homework Sidekick is a set of instructions for AI assistants (an Agent Skill), offered as a ChatGPT plugin and a Claude plugin. They contain only instruction text, reference notes and two small scripts that run inside the AI assistant's own sandbox (to make a printable worksheet and a calendar file). The ChatGPT plugin and the Claude plugin also connect to the Homework Sidekick MCP server, which we run. See "MCP server" below.</p>
       <h2>What we collect</h2>
       <ul>
-        <li>No personal data. There is no database, user account or backend.</li>
+        <li>No personal data. There are no user accounts.</li>
         <li>Apart from the problems and review cards the AI assistant sends to the MCP server, the plugin and its scripts send no data to us or to any third party.</li>
         <li>Apart from the files the MCP server generates, which are deleted automatically after 24 hours, we keep no data.</li>
         <li>This page and the Homework Sidekick page have no analytics, advertising or tracking code, and set no cookies. Other pages on parentrecap.com count visits without cookies (PostHog, EU servers); see the <a href="/privacy/">Parent Recap privacy page</a>. The host (GitHub Pages) may keep basic access logs under its own policy.</li>
       </ul>
       <h2>MCP server</h2>
-      <p>On a phone, or where there is no code sandbox, the AI assistant uses the Homework Sidekick MCP server to make the printable worksheet and the review calendar. The server has two tools:</p>
+      <p>The AI assistant uses our server to make the practice page, the printable version and the review calendar. It has two tools:</p>
       <ul>
-        <li>Practice sheet and mock exam: receives only the questions the AI assistant sends, with their answers, trap answers, notes for parents and short reminders for the child. The server keeps two copies for 24 hours: the printable version and the data for the answer page.</li>
+        <li>Practice sheet and mock exam: receives only the content of the sheet: title, date, languages, instructions, keywords, questions, points, answers, typical wrong answers, notes for parents and short reminders for the child. The server keeps two copies for 24 hours: the printable version and the data for the answer page.</li>
         <li>Review calendar: receives only the review cards the AI assistant sends (topic, question and key point), plus the start day and the reminder time.</li>
       </ul>
       <ul>
@@ -87,8 +87,8 @@
       <p>The parent can forward a link to the child. It opens a plain web page on our server, where the child does a few practice questions or a mock exam and checks the answers. The page has no chat, AI, sign-in, cookies or analytics.</p>
       <ul>
         <li>The link must be opened within 24 hours. After that, our copy of the questions is deleted.</li>
-        <li>When the link is opened, the whole set of questions, with the answers, moves into the address of the page (the part after "#", which browsers do not send to a server). It therefore stays in the browser's history and in any link that is forwarded, and the page keeps working after 24 hours. Anyone who has that link can read the questions and the answers.</li>
-        <li>What the child types, and the marks, are saved only in that browser's local storage on that device. We never receive them. "Aloita alusta" ("Börja om") on the page or clearing the browser's site data removes them.</li>
+        <li>When the link is opened, the whole set of questions, with the answers, moves into the address of the page (the part after "#", which browsers do not send to a server). It therefore stays in the browser's history and in any link that is forwarded, and the page keeps working after 24 hours. Anyone who has that link can read all of it, including the notes for parents and the reminders for the child.</li>
+        <li>What the child types, and the points, are saved only in that browser's local storage on that device. We never receive them. Clearing the browser's site data removes them.</li>
         <li>The review link and the calendar reminder are made in the browser. They contain the full link to the page and the numbers of the missed questions. If the calendar syncs, for example with iCloud or Google, that calendar service gets a copy. If you choose Google Calendar on the page, the reminder is sent to Google as soon as you tap the button. It includes the link to the page, unless the link is too long for it.</li>
       </ul>
       <h2>Content you send to the AI</h2>
@@ -112,18 +112,18 @@
       <h2>一句话</h2>
       <p>辅导锦囊不收集、不分享你的任何个人信息。生成练习网页、打印小卷、模拟卷和复习日历的服务器只临时保存生成的内容，24 小时后自动删除。</p>
       <h2>这是什么</h2>
-      <p>辅导锦囊是一组写给 AI 助手的说明，有两种形式：一个 ChatGPT 插件和一个 Claude 插件。里面只有说明文字、参考资料和两个在 AI 助手自己的运行环境里执行的小程序（生成打印小卷和日历文件）。ChatGPT 插件和 Claude 插件还会连接我们运行的辅导锦囊服务器，用它生成打印小卷和复习日历，见下面“服务器”一节。</p>
+      <p>辅导锦囊是一组写给 AI 助手的说明，有两种形式：一个 ChatGPT 插件和一个 Claude 插件。里面只有说明文字、参考资料和两个在 AI 助手自己的运行环境里执行的小程序（生成打印小卷和日历文件）。ChatGPT 插件和 Claude 插件还会连接我们运行的辅导锦囊服务器，见下面“服务器”一节。</p>
       <h2>我们收集什么</h2>
       <ul>
-        <li>不收集任何个人信息。没有数据库、账号系统或后台。</li>
+        <li>不收集任何个人信息，也没有账号。</li>
         <li>除了 AI 助手发给服务器的题目和复习卡，插件和小程序不会把任何数据发给我们或任何第三方。</li>
         <li>除了服务器生成的文件（24 小时后自动删除），我们不保存数据。</li>
         <li>本页面和辅导锦囊的介绍页没有统计、广告或追踪代码，不设置 Cookie。parentrecap.com 的其他页面会统计访问量，不使用 Cookie（PostHog，欧盟服务器），详见 <a href="/privacy/">Parent Recap 隐私说明</a>。托管平台 GitHub Pages 可能按自己的政策记录基础访问日志。</li>
       </ul>
       <h2>服务器</h2>
-      <p>在手机上或没有代码运行环境时，AI 助手会用辅导锦囊服务器生成打印小卷和复习日历。服务器有两个工具：</p>
+      <p>AI 助手用我们的服务器生成练习网页、打印版和复习日历。服务器有两个工具：</p>
       <ul>
-        <li>打印小卷和模拟卷：只接收 AI 助手发来的题目，包括答案、易错答案、给家长的提示和给孩子的简短提醒。每次会保存两份，都是 24 小时：打印版，和答题网页要用的数据。</li>
+        <li>打印小卷和模拟卷：只接收这份练习的内容：标题、日期、语言、说明、关键词、题目、分数、答案、易错答案、给家长的提示和给孩子的简短提醒。每次会保存两份，都是 24 小时：打印版，和答题网页要用的数据。</li>
         <li>复习日历：只接收 AI 助手发来的复习卡，包括知识点、问题和要点，以及开始日期和提醒时间。</li>
       </ul>
       <ul>
@@ -139,8 +139,8 @@
       <p>家长可以把一个链接转发给孩子。它打开的是我们服务器上的一个普通网页，孩子在上面做几道练习题或一份模拟卷，自己对答案。网页没有聊天，没有 AI，不用登录，不设置 Cookie，也没有统计代码。</p>
       <ul>
         <li>链接要在 24 小时内打开，之后我们保存的那一份就删除了。</li>
-        <li>打开链接后，全部题目和答案都在这个网页的网址里（"#"后面的部分，浏览器不会把它发给服务器）。所以它会留在浏览器的历史记录里，也会跟着转发出去的网址走；24 小时以后网页仍然能用。拿到这个网址的人都能看到题目和答案。</li>
-        <li>孩子填的答案和对错标记只保存在那台设备的那个浏览器里（本地存储），我们收不到。点网页上的"Aloita alusta"（瑞典语"Börja om"），或清除浏览器的网站数据，就会删掉。</li>
+        <li>打开链接后，全部题目和答案都在这个网页的网址里（"#"后面的部分，浏览器不会把它发给服务器）。所以它会留在浏览器的历史记录里，也会跟着转发出去的网址走；24 小时以后网页仍然能用。拿到这个网址的人都能看到全部内容，包括给家长的提示和给孩子的提醒。</li>
+        <li>孩子填的答案和得分只保存在那台设备的那个浏览器里（本地存储），我们收不到。清除浏览器的网站数据就会删掉。</li>
         <li>重做错题的链接和日历提醒是在浏览器里生成的，里面有这个网页的完整网址和没做对的题号。日历如果会同步（例如 iCloud 或 Google），那个日历服务也会存一份。如果在网页上选 Google 日历，一点按钮，提醒内容就会发给 Google，里面有这个网页的网址（网址太长时除外）。</li>
       </ul>
       <h2>你发给 AI 的内容</h2>
@@ -164,18 +164,18 @@
       <h2>Lyhyesti</h2>
       <p>Homework Sidekick ei kerää eikä jaa henkilötietojasi. MCP-palvelin, joka tekee harjoitussivun, tulostettavat harjoitustehtävät, harjoituskokeen ja kertauskalenterin, säilyttää tekemänsä sisällön vain hetken ja poistaa sen automaattisesti 24 tunnin kuluttua.</p>
       <h2>Mikä se on</h2>
-      <p>Homework Sidekick on joukko ohjeita tekoälyavustajille. Se on saatavilla ChatGPT-lisäosana ja Claude-lisäosana. Ne sisältävät vain ohjetekstiä, taustamateriaalia ja kaksi pientä ohjelmaa, jotka ajetaan tekoälyavustajan omassa ympäristössä (tulostettavan harjoitustehtävän ja kalenteritiedoston tekemiseen). ChatGPT- ja Claude-lisäosat käyttävät lisäksi ylläpitämäämme Homework Sidekick -MCP-palvelinta harjoitustehtävien ja kertauskalenterin tekemiseen. Katso kohta ”MCP-palvelin”.</p>
+      <p>Homework Sidekick on joukko ohjeita tekoälyavustajille. Se on saatavilla ChatGPT-lisäosana ja Claude-lisäosana. Ne sisältävät vain ohjetekstiä, taustamateriaalia ja kaksi pientä ohjelmaa, jotka ajetaan tekoälyavustajan omassa ympäristössä (tulostettavan harjoitustehtävän ja kalenteritiedoston tekemiseen). ChatGPT- ja Claude-lisäosat käyttävät lisäksi ylläpitämäämme Homework Sidekick -MCP-palvelinta. Katso kohta ”MCP-palvelin”.</p>
       <h2>Mitä keräämme</h2>
       <ul>
-        <li>Emme kerää henkilötietoja. Meillä ei ole tietokantaa, käyttäjätilejä eikä taustajärjestelmää.</li>
+        <li>Emme kerää henkilötietoja. Käyttäjätilejä ei ole.</li>
         <li>Tekoälyavustajan MCP-palvelimelle lähettämiä tehtäviä ja kertauskortteja lukuun ottamatta lisäosa ja sen ohjelmat eivät lähetä tietoja meille eivätkä kolmansille osapuolille.</li>
         <li>MCP-palvelimen tekemiä tiedostoja lukuun ottamatta, jotka poistetaan automaattisesti 24 tunnin kuluttua, emme säilytä tietoja.</li>
         <li>Tällä sivulla ja Homework Sidekickin esittelysivulla ei ole analytiikkaa, mainontaa eikä seurantakoodia, eivätkä ne aseta evästeitä. Muilla parentrecap.comin sivuilla lasketaan käynnit ilman evästeitä (PostHog, EU:n palvelimet). Lisätietoja on <a href="/privacy/">Parent Recapin tietosuojasivulla</a>. Palveluntarjoaja GitHub Pages voi tallentaa perustason käyttölokeja omien käytäntöjensä mukaisesti.</li>
       </ul>
       <h2>MCP-palvelin</h2>
-      <p>Puhelimessa tai kun koodiympäristöä ei ole, tekoälyavustaja tekee harjoitustehtävät ja kertauskalenterin Homework Sidekick -MCP-palvelimella. Palvelimella on kaksi työkalua:</p>
+      <p>Tekoälyavustaja tekee harjoitussivun, tulostettavan version ja kertauskalenterin palvelimellamme. Palvelimella on kaksi työkalua:</p>
       <ul>
-        <li>Harjoitustehtävät ja harjoituskoe: vastaanottaa vain tekoälyavustajan lähettämät tehtävät vastauksineen, tyypillisine virhevastauksineen, vanhemmille tarkoitettuine vihjeineen ja lapselle tarkoitettuine lyhyine muistutuksineen. Palvelin säilyttää 24 tuntia kaksi kopiota: tulostettavan version ja vastaussivun tiedot.</li>
+        <li>Harjoitustehtävät ja harjoituskoe: vastaanottaa vain harjoituksen sisällön: otsikon, päivämäärän, kielet, ohjeet, avainsanat, tehtävät, pisteet, vastaukset, tyypilliset virhevastaukset, vihjeet vanhemmille ja lyhyet muistutukset lapselle. Palvelin säilyttää 24 tuntia kaksi kopiota: tulostettavan version ja vastaussivun tiedot.</li>
         <li>Kertauskalenteri: vastaanottaa vain tekoälyavustajan lähettämät kertauskortit (aihe, kysymys ja ydinasia) sekä aloituspäivän ja muistutuksen kellonajan.</li>
       </ul>
       <ul>
@@ -191,8 +191,8 @@
       <p>Vanhempi voi lähettää lapselle linkin. Se avaa palvelimellamme tavallisen verkkosivun, jolla lapsi tekee muutaman harjoitustehtävän tai harjoituskokeen ja tarkistaa vastauksensa. Sivulla ei ole keskustelua, tekoälyä, kirjautumista, evästeitä eikä analytiikkaa.</p>
       <ul>
         <li>Linkki on avattava 24 tunnin kuluessa. Sen jälkeen oma kopiomme tehtävistä on poistettu.</li>
-        <li>Kun linkki avataan, kaikki tehtävät vastauksineen siirtyvät sivun osoitteeseen (#-merkin jälkeiseen osaan, jota selain ei lähetä palvelimelle). Siksi ne jäävät selaimen historiaan ja kulkevat mukana, jos osoite lähetetään eteenpäin, ja sivu toimii vielä 24 tunnin jälkeenkin. Jokainen, jolla on osoite, voi lukea tehtävät ja vastaukset.</li>
-        <li>Lapsen kirjoittamat vastaukset ja merkinnät tallentuvat vain kyseisen laitteen selaimeen (paikalliseen tallennustilaan). Emme saa niitä. Ne poistuvat, kun sivulla valitaan ”Aloita alusta” (”Börja om”) tai selaimen sivustotiedot tyhjennetään.</li>
+        <li>Kun linkki avataan, kaikki tehtävät vastauksineen siirtyvät sivun osoitteeseen (#-merkin jälkeiseen osaan, jota selain ei lähetä palvelimelle). Siksi ne jäävät selaimen historiaan ja kulkevat mukana, jos osoite lähetetään eteenpäin, ja sivu toimii vielä 24 tunnin jälkeenkin. Jokainen, jolla on osoite, voi lukea kaiken, myös vihjeet vanhemmille ja muistutukset lapselle.</li>
+        <li>Lapsen kirjoittamat vastaukset ja pisteet tallentuvat vain kyseisen laitteen selaimeen (paikalliseen tallennustilaan). Emme saa niitä. Ne poistuvat, kun selaimen sivustotiedot tyhjennetään.</li>
         <li>Kertauslinkki ja kalenterimuistutus tehdään selaimessa. Niissä on sivun koko osoite ja kerrattavien tehtävien numerot. Jos kalenteri synkronoituu esimerkiksi iCloudiin tai Googleen, kyseinen kalenteripalvelu saa niistä kopion. Jos valitset sivulla Google-kalenterin, muistutus lähetetään Googlelle heti, kun painat nappia. Siinä on sivun osoite, ellei osoite ole liian pitkä.</li>
       </ul>
       <h2>Tekoälylle lähettämäsi sisältö</h2>
