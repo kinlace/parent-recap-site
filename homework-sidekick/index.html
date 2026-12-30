@@ -27,6 +27,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 var(--sans)
 h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
 h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .wrap{max-width:1120px;margin:auto;padding-inline:20px}
+h1,h2,h3{overflow-wrap:break-word}
 h1{font-size:clamp(36px,4.6vw,58px);line-height:1.18;font-weight:600}
 h2{font-size:clamp(27px,3vw,40px);line-height:1.28;font-weight:600}
 h3{font-size:20px;line-height:1.4;font-weight:650}
@@ -37,9 +38,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .top{border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink);text-decoration:none}.brand svg{width:32px;height:32px;flex:none}
-.langs{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
-.langs button{font:400 14px var(--sans);color:var(--ink);background:none;border:0;min-height:44px;padding:0 10px;cursor:pointer;white-space:nowrap}
-.langs button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.langs button:focus-visible{outline-offset:-3px}
+.pick{position:relative;min-width:0}
+.pick-b svg{flex:none}.pick-b span{overflow:hidden;text-overflow:ellipsis}
+.pick-b{max-width:100%;display:flex;align-items:center;gap:8px;font:500 15px var(--sans);color:var(--ink);background:none;border:1px solid var(--line2);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.pick-b[aria-expanded=true]{border-color:var(--ink)}
+.pick-p{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:20;width:min(440px,calc(100vw - 32px));max-height:min(520px,calc(100vh - 110px));overflow-y:auto;overscroll-behavior:contain;background:var(--page);border:1px solid var(--line);border-radius:14px;box-shadow:var(--lift);padding:12px}
+.pick-p input{width:100%;font:16px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--line2);border-radius:9px;min-height:44px;padding:0 12px}
+.pick-l{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px}
+.pick-l button{font:400 16px/1.4 var(--sans);text-align:start;color:var(--ink);background:none;border:0;border-radius:8px;min-height:44px;padding:4px 12px;cursor:pointer}
+.pick-l button:hover{background:var(--paper2)}.pick-l button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.ainote{background:var(--paper2);color:var(--muted);font-size:14px;text-align:center;padding:8px 20px}
+[data-tall] h1,[data-tall] h2{line-height:1.45;font-family:var(--sans)}[data-tall] h1{font-size:clamp(32px,4vw,50px)}
+:lang(ja) h1,:lang(ja) h2{word-break:auto-phrase}:lang(ko){word-break:keep-all}
+[data-page=ur]{line-height:2.1}[data-page=ur] h1,[data-page=ur] h2{line-height:1.8}[data-page=ur] :is(h3,summary,.gloss b,.steps li){line-height:2}
+[dir=rtl] .gloss{right:auto;left:0}[dir=rtl] .gloss:before{left:auto;right:112px}[dir=rtl] .ans ol{padding:0 1.3em 0 0}[dir=rtl] footer p:first-child a{padding:8px 0 8px 18px}
+.q[lang],.hand{direction:ltr;text-align:left}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;font-weight:600;text-decoration:none;text-align:center;background:var(--accent);color:var(--on)}
 .btn:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}
 .link{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border:1.5px solid var(--line2);border-radius:10px;color:var(--ink);font-weight:600;text-decoration:none}.link:hover{border-color:var(--ink)}
@@ -49,7 +62,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 /* hero: one worksheet, one word */
 .hero{background:var(--sky);padding:36px 0 72px;overflow:hidden;position:relative;isolation:isolate}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(95% 38% at 50% 70%,var(--glow),transparent 70%)}
-.hero .wrap{display:grid;gap:60px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:60px;align-items:center}
 .hero .lede{margin-top:22px}.hero .fine{margin-top:12px}
 .sheet{position:relative;max-width:500px;width:100%;margin:auto;background:var(--page);border-radius:6px;box-shadow:var(--lift);padding:32px 28px 88px;transform:rotate(1.4deg);border:1px solid var(--edge)}
 .sheet .no{font:600 15px var(--serif);color:var(--muted)}
@@ -57,8 +70,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 mark{background:var(--mark);color:inherit;padding:2px 6px;margin:0 -2px;border-radius:5px}
 .hand{font:400 30px/1.3 var(--hand);color:var(--accent);margin-top:20px;display:flex;align-items:center;gap:18px}
 .pts{font-size:26px;color:var(--red);white-space:nowrap}
-.demo{display:grid;width:100%;max-width:500px;margin:auto}.demo .sheet{grid-area:1/1;margin:0}.demo .sheet[hidden]{display:block!important;visibility:hidden}
-.subj{grid-row:2;display:flex;justify-content:center;gap:4px;margin-top:76px}.subj button{font:500 15px var(--sans);color:var(--muted);background:none;border:0;border-radius:99px;padding:9px 14px;cursor:pointer}.subj button[aria-pressed=true]{color:var(--ink);background:var(--page);box-shadow:inset 0 0 0 1px var(--line)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:500px;margin:auto}.demo .sheet{grid-area:1/1;margin:0}.demo .sheet[hidden]{display:block!important;visibility:hidden}
+.subj{grid-row:2;display:flex;flex-wrap:wrap;min-width:0;justify-content:center;gap:4px;margin-top:76px}.subj button{font:500 15px var(--sans);color:var(--muted);background:none;border:0;border-radius:99px;padding:9px 14px;cursor:pointer}.subj button[aria-pressed=true]{color:var(--ink);background:var(--page);box-shadow:inset 0 0 0 1px var(--line)}
 .hand svg{width:32px;height:32px;color:var(--red);flex:none}
 .gloss{position:absolute;right:0;bottom:-54px;background:var(--ink);color:var(--paper);border-radius:16px;padding:15px 22px;transform:rotate(-1.4deg);box-shadow:var(--lift);max-width:310px}
 .gloss b{display:block;font-size:22px;line-height:1.4}.gloss>span{font-size:16px;opacity:.88}
@@ -90,22 +103,24 @@ details[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
 footer{background:var(--paper2);padding:30px 0 44px;font-size:14px;color:var(--muted)}footer .wrap{display:grid;gap:8px}footer a{color:inherit}footer p:first-child a{display:inline-block;padding:8px 18px 8px 0}
 .dl-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);max-width:min(90vw,420px);background:#10294a;color:#fff;border-radius:12px;padding:12px 18px;opacity:0;pointer-events:none}.dl-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:900px){
-.hero{padding:72px 0 80px}.hero:before{background:radial-gradient(55% 60% at 78% 40%,var(--glow),transparent 70%)}.hero .wrap{grid-template-columns:1.18fr 1fr;gap:56px}
-.sheet{padding:34px 30px 60px}.gloss{right:-14px;bottom:-48px}.gloss:before{left:34px}
+.hero{padding:72px 0 80px}.hero:before{background:radial-gradient(55% 60% at 78% 40%,var(--glow),transparent 70%)}.hero .wrap{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:56px}
+.sheet{padding:34px 30px 60px}.gloss{right:-14px;bottom:-48px}.gloss:before{left:34px}[dir=rtl] .gloss{left:-14px}[dir=rtl] .gloss:before{right:34px}
 section{padding:104px 0}
 .moments ol{grid-template-columns:repeat(3,1fr);gap:40px}.moments li{padding:22px 0 0;border-top:3px solid var(--lamp)}
 .child .wrap{grid-template-columns:1fr 1.25fr;gap:72px}
 .steps{grid-template-columns:repeat(3,1fr);gap:36px}.steps li{grid-template-columns:1fr;align-content:start}
 .faq{padding-top:0}.end{padding-block:104px 160px}}
-@media (max-width:420px){.top .wrap{gap:6px}.brand{gap:8px;white-space:nowrap}.brand .nm{font-size:15px}.langs button{padding:0 7px;font-size:13px}}
-@media (max-width:374px){.wrap{padding-inline:16px}.brand svg{width:26px;height:26px}.brand{gap:6px}.brand .nm{font-size:13px}.langs button{padding:0 4px;font-size:12px}}
+@media (max-width:420px){.top .wrap{gap:6px}.brand{gap:8px;white-space:nowrap}.brand .nm{font-size:15px}.pick-b{padding:0 10px;font-size:14px}}
+@media (max-width:374px){.wrap{padding-inline:16px}.brand svg{width:26px;height:26px}.brand{gap:6px}.brand .nm{font-size:13px}.pick-b{padding:0 8px}}
 @media print{.end{background:none;color:inherit}}
 </style>
 </head>
 <body>
+<template id="pick"><button type="button" class="pick-b" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span></span></button><div class="pick-p" hidden><input type="search" aria-label="Search languages" placeholder="Search" autocomplete="off"><div class="pick-l"><button type="button" data-set="en" lang="en" data-n="English">English</button><button type="button" data-set="zh" lang="zh-Hans" data-n="Chinese Simplified">中文（简体）</button><button type="button" data-set="fi" lang="fi" data-n="Finnish">Suomi</button><button type="button" data-set="am" lang="am" data-n="Amharic">አማርኛ</button><button type="button" data-set="ar" lang="ar" data-n="Arabic">العربية</button><button type="button" data-set="bg" lang="bg" data-n="Bulgarian">Български</button><button type="button" data-set="bn" lang="bn" data-n="Bengali Bangla">বাংলা</button><button type="button" data-set="ckb" lang="ckb" data-n="Kurdish Sorani">کوردی (سۆرانی)</button><button type="button" data-set="cs" lang="cs" data-n="Czech">Čeština</button><button type="button" data-set="da" lang="da" data-n="Danish">Dansk</button><button type="button" data-set="de" lang="de" data-n="German">Deutsch</button><button type="button" data-set="el" lang="el" data-n="Greek">Ελληνικά</button><button type="button" data-set="es" lang="es" data-n="Spanish">Español</button><button type="button" data-set="et" lang="et" data-n="Estonian">Eesti</button><button type="button" data-set="fa" lang="fa" data-n="Persian Farsi Dari">فارسی</button><button type="button" data-set="fr" lang="fr" data-n="French">Français</button><button type="button" data-set="he" lang="he" data-n="Hebrew">עברית</button><button type="button" data-set="hi" lang="hi" data-n="Hindi">हिन्दी</button><button type="button" data-set="hr" lang="hr" data-n="Croatian Bosnian">Hrvatski</button><button type="button" data-set="hu" lang="hu" data-n="Hungarian">Magyar</button><button type="button" data-set="id" lang="id" data-n="Indonesian Malay">Bahasa Indonesia</button><button type="button" data-set="it" lang="it" data-n="Italian">Italiano</button><button type="button" data-set="ja" lang="ja" data-n="Japanese">日本語</button><button type="button" data-set="kmr" lang="kmr" data-n="Kurdish Kurmanji">Kurdî (Kurmancî)</button><button type="button" data-set="ko" lang="ko" data-n="Korean">한국어</button><button type="button" data-set="lt" lang="lt" data-n="Lithuanian">Lietuvių</button><button type="button" data-set="lv" lang="lv" data-n="Latvian">Latviešu</button><button type="button" data-set="nb" lang="nb" data-n="Norwegian">Norsk</button><button type="button" data-set="ne" lang="ne" data-n="Nepali">नेपाली</button><button type="button" data-set="nl" lang="nl" data-n="Dutch Flemish">Nederlands</button><button type="button" data-set="pa" lang="pa" data-n="Punjabi">ਪੰਜਾਬੀ</button><button type="button" data-set="pl" lang="pl" data-n="Polish">Polski</button><button type="button" data-set="pt" lang="pt" data-n="Portuguese">Português</button><button type="button" data-set="ro" lang="ro" data-n="Romanian Moldovan">Română</button><button type="button" data-set="ru" lang="ru" data-n="Russian">Русский</button><button type="button" data-set="so" lang="so" data-n="Somali">Soomaali</button><button type="button" data-set="sq" lang="sq" data-n="Albanian">Shqip</button><button type="button" data-set="sr" lang="sr" data-n="Serbian">Српски</button><button type="button" data-set="sv" lang="sv" data-n="Swedish">Svenska</button><button type="button" data-set="sw" lang="sw" data-n="Swahili">Kiswahili</button><button type="button" data-set="ta" lang="ta" data-n="Tamil">தமிழ்</button><button type="button" data-set="th" lang="th" data-n="Thai">ไทย</button><button type="button" data-set="tl" lang="tl" data-n="Filipino Tagalog">Filipino</button><button type="button" data-set="tr" lang="tr" data-n="Turkish">Türkçe</button><button type="button" data-set="uk" lang="uk" data-n="Ukrainian">Українська</button><button type="button" data-set="ur" lang="ur" data-n="Urdu">اردو</button><button type="button" data-set="vi" lang="vi" data-n="Vietnamese">Tiếng Việt</button><button type="button" data-set="zh-Hant" lang="zh-Hant" data-n="Chinese Traditional">中文（繁體）</button></div></div></template>
+<p class="ainote" hidden></p>
 <div data-page="en" lang="en">
 <header class="top"><div class="wrap"><a class="brand" href="#en"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#2b2622"/><path d="M66 290L66 202A78 78 0 0 1 144 124L152 124A28 28 0 0 1 152 180L144 180A22 22 0 0 0 122 202L122 290A28 28 0 0 1 66 290ZM446 222L446 310A78 78 0 0 1 368 388L360 388A28 28 0 0 1 360 332L368 332A22 22 0 0 0 390 310L390 222A28 28 0 0 1 446 222Z" fill="#f4eee3"/><path d="M168.1 224.2Q170.9 198.4 196.8 197L328.7 190.1Q354.6 188.7 351.8 214.6L343.9 287.8Q341.1 313.6 315.2 315L183.3 321.9Q157.4 323.3 160.2 297.4Z" fill="#efa24a"/></svg><span class="nm">Homework Sidekick</span></a>
-<div class="langs" role="group" aria-label="Language / 语言 / Kieli"><button type="button" data-set="en" lang="en">English</button><button type="button" data-set="zh" lang="zh-CN">中文</button><button type="button" data-set="fi" lang="fi">Suomi</button></div></div></header>
+<div class="pick"></div></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <div><h1>They know it.<br>Just not in this language.</h1>
@@ -165,7 +180,7 @@ section{padding:104px 0}
 </div>
 <div data-page="zh" lang="zh-CN" hidden>
 <header class="top"><div class="wrap"><a class="brand" href="#zh"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#2b2622"/><path d="M66 290L66 202A78 78 0 0 1 144 124L152 124A28 28 0 0 1 152 180L144 180A22 22 0 0 0 122 202L122 290A28 28 0 0 1 66 290ZM446 222L446 310A78 78 0 0 1 368 388L360 388A28 28 0 0 1 360 332L368 332A22 22 0 0 0 390 310L390 222A28 28 0 0 1 446 222Z" fill="#f4eee3"/><path d="M168.1 224.2Q170.9 198.4 196.8 197L328.7 190.1Q354.6 188.7 351.8 214.6L343.9 287.8Q341.1 313.6 315.2 315L183.3 321.9Q157.4 323.3 160.2 297.4Z" fill="#efa24a"/></svg><span class="nm">辅导锦囊</span></a>
-<div class="langs" role="group" aria-label="Language / 语言 / Kieli"><button type="button" data-set="en" lang="en">English</button><button type="button" data-set="zh" lang="zh-CN">中文</button><button type="button" data-set="fi" lang="fi">Suomi</button></div></div></header>
+<div class="pick"></div></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <div><h1>题不难，<br>难在语言。</h1>
@@ -225,7 +240,7 @@ section{padding:104px 0}
 </div>
 <div data-page="fi" lang="fi" hidden>
 <header class="top"><div class="wrap"><a class="brand" href="#fi"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#2b2622"/><path d="M66 290L66 202A78 78 0 0 1 144 124L152 124A28 28 0 0 1 152 180L144 180A22 22 0 0 0 122 202L122 290A28 28 0 0 1 66 290ZM446 222L446 310A78 78 0 0 1 368 388L360 388A28 28 0 0 1 360 332L368 332A22 22 0 0 0 390 310L390 222A28 28 0 0 1 446 222Z" fill="#f4eee3"/><path d="M168.1 224.2Q170.9 198.4 196.8 197L328.7 190.1Q354.6 188.7 351.8 214.6L343.9 287.8Q341.1 313.6 315.2 315L183.3 321.9Q157.4 323.3 160.2 297.4Z" fill="#efa24a"/></svg><span class="nm">Homework Sidekick</span></a>
-<div class="langs" role="group" aria-label="Language / 语言 / Kieli"><button type="button" data-set="en" lang="en">English</button><button type="button" data-set="zh" lang="zh-CN">中文</button><button type="button" data-set="fi" lang="fi">Suomi</button></div></div></header>
+<div class="pick"></div></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <div><h1>Asia on tuttu,<br>kieli ei vielä.</h1>
@@ -285,58 +300,135 @@ section{padding:104px 0}
 </div>
 <script>
 (function () {
-  var langs = ["en", "zh", "fi"];
-  var titles = { en: "Homework Sidekick", zh: "辅导锦囊", fi: "Homework Sidekick" };
-  var htmlLang = { en: "en", zh: "zh-CN", fi: "fi" };
-  window.MSG = function () {
-    var l = document.documentElement.getAttribute("data-page-lang") || "en";
-    return {
-      en: { nodl: "This browser can't download here. Open this page in a computer browser and try again.", fail: "The download didn't work. Try again, or open this page in a computer browser." },
-      zh: { nodl: "这个浏览器里没法直接下载。请用电脑浏览器打开本页再点一次。", fail: "下载没成功，请再点一次；还不行就换电脑浏览器打开本页。" },
-      fi: { nodl: "Tässä selaimessa lataus ei onnistu. Avaa sivu tietokoneen selaimessa ja yritä uudelleen.", fail: "Lataus ei onnistunut. Yritä uudelleen tai avaa sivu tietokoneen selaimessa." }
-    }[l];
+  // English, Chinese and Finnish are in this page. Every other language is a list of the same
+  // texts in i18n/<code>.json, put into a copy of the English page.
+  var BUILT_IN = ["en", "zh", "fi"], RTL = ["ar", "ckb", "fa", "he", "ur"];
+  var TALL = ["am", "ar", "bn", "ckb", "fa", "he", "hi", "ja", "ko", "ne", "pa", "ta", "th", "ur", "vi", "zh-Hant"];
+  var UNITS = 'main h1,main h2,main h3,main summary,main a.btn,main a.link,main span.w,main div.gloss,main button[data-s],main p:not(.q):not(.hand),main li';
+  var pages = {}, extras = {}, current = "en", wanted = "en";
+  var langs = [].map.call(document.getElementById("pick").content.querySelectorAll("[data-set]"), function (b) { return b.getAttribute("data-set"); });
+  var MSGS = {
+    en: { nodl: "This browser can't download here. Open this page in a computer browser and try again.", fail: "The download didn't work. Try again, or open this page in a computer browser." },
+    zh: { nodl: "这个浏览器里没法直接下载。请用电脑浏览器打开本页再点一次。", fail: "下载没成功，请再点一次；还不行就换电脑浏览器打开本页。" },
+    fi: { nodl: "Tässä selaimessa lataus ei onnistu. Avaa sivu tietokoneen selaimessa ja yritä uudelleen.", fail: "Lataus ei onnistunut. Yritä uudelleen tai avaa sivu tietokoneen selaimessa." }
   };
-  document.querySelectorAll(".demo").forEach(function (d) {
-    var b = d.querySelectorAll(".subj button");
+  window.MSG = function () { return MSGS[current] || extras[current] || MSGS.en; };
+
+  function setup(page) {
+    var d = page.querySelector(".demo"), b = d.querySelectorAll(".subj button");
     b.forEach(function (x) { x.addEventListener("click", function () {
       b.forEach(function (y) { y.setAttribute("aria-pressed", String(y === x)); });
       d.querySelectorAll(".sheet").forEach(function (s) { s.hidden = s.dataset.s !== x.dataset.s; });
     }); });
-  });
-  function show(l) {
-    document.querySelectorAll("[data-page]").forEach(function (b) { b.hidden = b.getAttribute("data-page") !== l; });
-    document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set") === l)); });
-    document.documentElement.lang = htmlLang[l];
-    document.documentElement.setAttribute("data-page-lang", l);
-    document.title = titles[l];
-  }
-  document.querySelectorAll(".langs button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var l = b.getAttribute("data-set");
-      show(l);
-      try { history.replaceState(null, "", "#" + l); } catch (e) {}
-      try { localStorage.setItem("hs-lang", l); } catch (e) {}
-      window.scrollTo(0, 0);
+    // A second click on the same link changes no hash, so open its fold here too.
+    page.querySelectorAll('a[href^="#try-"]').forEach(function (a) { a.addEventListener("click", function () { setTimeout(follow); }); });
+    var pick = page.querySelector(".pick");
+    pick.replaceChildren(document.getElementById("pick").content.cloneNode(true));
+    var open = pick.querySelector(".pick-b"), panel = pick.querySelector(".pick-p"), find = pick.querySelector("input"), items = pick.querySelectorAll("[data-set]");
+    var toggle = function (on) {
+      panel.hidden = !on; open.setAttribute("aria-expanded", String(on));
+      if (!on) return;
+      find.value = ""; filter();
+      if (matchMedia("(hover:hover)").matches) find.focus();
+    };
+    var filter = function () {
+      var q = find.value.trim().toLowerCase();
+      items.forEach(function (x) { x.hidden = (x.textContent + " " + x.dataset.n).toLowerCase().indexOf(q) < 0; });
+    };
+    open.addEventListener("click", function () { toggle(panel.hidden); });
+    find.addEventListener("input", filter);
+    find.addEventListener("keydown", function (e) {
+      var first = pick.querySelector("[data-set]:not([hidden])");
+      if (e.key === "Enter" && first) first.click();
     });
-  });
-  var h = (location.hash || "").slice(1);
-  var saved = null;
-  try { saved = localStorage.getItem("hs-lang"); } catch (e) {}
-  var nav = (navigator.language || "").toLowerCase();
-  var start = langs.indexOf(h) >= 0 ? h : langs.indexOf(saved) >= 0 ? saved
-    : nav.indexOf("zh") === 0 ? "zh" : nav.indexOf("fi") === 0 ? "fi" : "en";
-  show(start);
+    pick.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { toggle(false); open.focus(); } });
+    document.addEventListener("click", function (e) { if (!pick.contains(e.target)) toggle(false); });
+    items.forEach(function (x) { x.addEventListener("click", function () {
+      var l = x.getAttribute("data-set");
+      toggle(false);
+      try { localStorage.setItem("hs-lang", l); } catch (e) {}
+      show(l).then(function (ok) {
+        if (!ok) return;
+        try { history.replaceState(null, "", "#" + l); } catch (e) {}
+        window.scrollTo(0, 0);
+      });
+    }); });
+  }
+
+  function build(l, data) {
+    var page = pages.en.cloneNode(true);
+    var units = [].filter.call(page.querySelectorAll(UNITS), function (n) { return !(n.tagName === "LI" && n.querySelector("p,h3,span.w")); })
+      .filter(function (n) { return !n.closest(".gloss") || n.matches(".gloss"); }).concat([].slice.call(page.querySelectorAll("footer p")));
+    if (units.length !== data.units.length) throw new Error("i18n/" + l + ".json does not fit this page");
+    units.forEach(function (n, i) { n.innerHTML = data.units[i]; });
+    var x = data.extras;
+    page.querySelector(".phone img").alt = x.imgAlt;
+    page.querySelector(".subj").setAttribute("aria-label", x.subjects);
+    page.querySelector(".pts").setAttribute("aria-label", x.oneOfTwo);
+    page.querySelectorAll('svg[role="img"]').forEach(function (n) { n.setAttribute("aria-label", x.wrong); });
+    page.querySelectorAll("[id]").forEach(function (n) { n.id = n.id.replace(/-en$/, "-" + l); });
+    page.querySelectorAll('a[href^="#"]').forEach(function (a) { a.setAttribute("href", a.getAttribute("href").replace(/en$/, l)); });
+    page.setAttribute("data-page", l); page.lang = l; page.dir = RTL.indexOf(l) >= 0 ? "rtl" : "ltr";
+    if (TALL.indexOf(l) >= 0) page.setAttribute("data-tall", "");
+    page.hidden = true;
+    extras[l] = x; pages[l] = page;
+    pages.en.after(page);
+    setup(page);
+  }
+
+  function display(l) {
+    current = l;
+    Object.keys(pages).forEach(function (k) { pages[k].hidden = k !== l; });
+    var page = pages[l], name = "";
+    page.querySelectorAll("[data-set]").forEach(function (b) {
+      var on = b.getAttribute("data-set") === l;
+      b.setAttribute("aria-pressed", String(on)); if (on) name = b.textContent.replace(/[（(].*/, "").trim();
+    });
+    page.querySelector(".pick-b span").textContent = l === "zh-Hant" ? "繁體中文" : name;
+    var note = document.querySelector(".ainote");
+    note.hidden = !extras[l]; note.textContent = extras[l] ? extras[l].aiNote : "";
+    note.lang = l; note.dir = page.dir || "ltr";
+    document.documentElement.lang = page.lang;
+    document.title = l === "zh" ? "辅导锦囊" : "Homework Sidekick";
+  }
+
+  // Resolves to true once the language is on screen; a text that can't be loaded gives English.
+  function show(l) {
+    wanted = l;
+    if (pages[l]) { display(l); return Promise.resolve(true); }
+    return fetch("i18n/" + l + ".json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (!pages[l]) build(l, d); if (wanted !== l) return false; display(l); return true; })
+      .catch(function (e) { console.warn("language not loaded", l, e); if (wanted === l) display(pages[current] ? current : "en"); return false; });
+  }
+
+  function fromBrowser() {
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    var other = { no: "nb", nn: "nb", fil: "tl", ku: "kmr", bs: "hr", iw: "he", "in": "id", prs: "fa", ms: "id", mo: "ro" };
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase(), b = t.split("-")[0];
+      if (b === "zh") return /hant|-tw|-hk|-mo/.test(t) ? "zh-Hant" : "zh";
+      b = other[b] || b;
+      if (langs.indexOf(b) >= 0) return b;
+    }
+    return "en";
+  }
+
   // Anchors such as #install-en live inside one language; open that language for them.
   function follow() {
     var x = (location.hash || "").slice(1);
-    if (langs.indexOf(x) >= 0) { show(x); return; }
-    var m = /-(en|zh|fi)$/.exec(x);
-    if (m) { show(m[1]); var t = document.getElementById(x); if (t) { if (t.tagName === "DETAILS") t.open = true; t.scrollIntoView(); } }
+    if (langs.indexOf(x) >= 0) { show(x); return true; }
+    var m = /^(install|try|faq)-(.+)$/.exec(x);
+    if (!m || langs.indexOf(m[2]) < 0) return false;
+    show(m[2]).then(function () { var t = document.getElementById(x); if (t) { if (t.tagName === "DETAILS") t.open = true; t.scrollIntoView(); } });
+    return true;
   }
-  follow();
+
+  BUILT_IN.forEach(function (l) { pages[l] = document.querySelector('[data-page="' + l + '"]'); });
+  BUILT_IN.forEach(function (l) { setup(pages[l]); });
+  var saved = null;
+  try { saved = localStorage.getItem("hs-lang"); } catch (e) {}
+  if (!follow()) show(langs.indexOf(saved) >= 0 ? saved : fromBrowser());
   window.addEventListener("hashchange", follow);
-  // A second click on the same link changes no hash, so open its fold here too.
-  document.querySelectorAll('a[href^="#try-"]').forEach(function (a) { a.addEventListener("click", function () { setTimeout(follow); }); });
 })();
 </script>
 <script>
@@ -357,9 +449,9 @@ section{padding:104px 0}
   document.body.appendChild(toast);
   let timer;
   const say = msg => { toast.textContent = msg; toast.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 6000); };
-  for (const a of document.querySelectorAll('a[download]')) {
-    a.addEventListener('click', async e => {
-      if (!inViewer) return;
+  document.addEventListener('click', async e => {
+      const a = e.target.closest('a[download]');
+      if (!a || !inViewer) return;
       e.preventDefault();
       if (!downloads) { say(MSG().nodl); return; }
       const href = a.getAttribute('href');
@@ -374,8 +466,7 @@ section{padding:104px 0}
         say(MSG().fail);
         console.warn('download failed', err);
       }
-    });
-  }
+  });
 }
 </script>
 
